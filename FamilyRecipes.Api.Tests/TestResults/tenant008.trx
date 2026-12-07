@@ -1,0 +1,435 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="2fe4e89c-cbd2-4455-b909-9bb45dbb934e" name="kasae@DESKTOP-V3GVIBO 2026-12-05 15:42:53" runUser="DESKTOP-V3GVIBO\kasae" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-05T15:42:53.7877410+03:00" queuing="2026-12-05T15:42:53.7877416+03:00" start="2026-12-05T15:42:52.2902840+03:00" finish="2026-12-05T15:42:53.8278015+03:00" />
+  <TestSettings name="default" id="e60afec0-3eb5-4800-8fde-befb8747fa97">
+    <Deployment runDeploymentRoot="kasae_DESKTOP-V3GVIBO_2026-12-05_15_42_53" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b542e49d-0af3-4a73-963c-8f0af022ac0d" testId="63e4be64-490f-377c-de1e-dd844f1e81b5" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 250, from: &quot;мл&quot;, to: &quot;л&quot;, expected: 0,25)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0000025" startTime="2026-12-05T15:42:53.7762247+03:00" endTime="2026-12-05T15:42:53.7762513+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b542e49d-0af3-4a73-963c-8f0af022ac0d" />
+    <UnitTestResult executionId="5f9af0ac-f8a5-45b9-ba89-67db9bdd616d" testId="5b1a1893-ed69-8ae1-05c7-9b05a8175bd1" testName="FamilyRecipes.Api.Tests.TenantImportModelTests.IngredientPriceHistory_UsesCanonicalSourceBatchIdAndNoShadowBatchId" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0034265" startTime="2026-12-05T15:42:53.7278801+03:00" endTime="2026-12-05T15:42:53.7317438+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5f9af0ac-f8a5-45b9-ba89-67db9bdd616d" />
+    <UnitTestResult executionId="05a38e6d-94b7-46c9-997b-29f6f3e25622" testId="4b01ec4f-b001-f5ba-5388-64a690c3f55e" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 2,5, from: &quot;кг&quot;, to: &quot;г&quot;, expected: 2500)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0022305" startTime="2026-12-05T15:42:53.7753275+03:00" endTime="2026-12-05T15:42:53.7753482+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="05a38e6d-94b7-46c9-997b-29f6f3e25622" />
+    <UnitTestResult executionId="a5a55666-bbf2-4c82-bb8b-d9c50a23f175" testId="9b8cdfb7-8a70-d228-1c9e-b4bbb9470f4f" testName="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_respects_three_occurrences_per_dish_and_repeats_within_batch" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0483417" startTime="2026-12-05T15:42:53.6628108+03:00" endTime="2026-12-05T15:42:53.7108038+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a5a55666-bbf2-4c82-bb8b-d9c50a23f175">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.SeedFamily(FamilyRecipesContext db, Boolean twoMembers) in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 23&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_respects_three_occurrences_per_dish_and_repeats_within_batch() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 76&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_respects_three_occurrences_per_dish_and_repeats_within_batch() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 86&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c253d7db-b968-4dd6-bdd7-e1c96ad2e165" testId="2628bd1b-ca73-6d66-fe9f-d8af514ebef7" testName="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regenerates_unlocked_week_and_keeps_its_shape" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0029503" startTime="2026-12-05T15:42:53.7744389+03:00" endTime="2026-12-05T15:42:53.7744663+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c253d7db-b968-4dd6-bdd7-e1c96ad2e165">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Seed(FamilyRecipesContext db, Int32 breakfasts, Int32 soups, Int32 dinners) in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 15&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regenerates_unlocked_week_and_keeps_its_shape() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 20&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regenerates_unlocked_week_and_keeps_its_shape() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 20&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b2e7f927-08b8-49bf-bd59-798bb4a411f2" testId="e27f517c-760a-0c80-d6b5-8b6ffa48e702" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Does_not_convert_incompatible_or_unknown_units(from: &quot;кг&quot;, to: &quot;л&quot;)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0001385" startTime="2026-12-05T15:42:53.7752592+03:00" endTime="2026-12-05T15:42:53.7752804+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2e7f927-08b8-49bf-bd59-798bb4a411f2" />
+    <UnitTestResult executionId="1629630d-2652-4a98-8e92-061e91befc95" testId="58190ced-f6b1-ea97-0085-61cf9db7fff5" testName="FamilyRecipes.Api.Tests.TenantImportModelTests.ImportEntities_AreTenantFilteredAndBatchKeyIsComposite" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0008391" startTime="2026-12-05T15:42:53.7326713+03:00" endTime="2026-12-05T15:42:53.7333349+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1629630d-2652-4a98-8e92-061e91befc95" />
+    <UnitTestResult executionId="c6e226a7-1233-4d8c-aa0d-05c4ce5e4593" testId="a1d3ec39-533e-9afd-3bf7-14f5607ecd48" testName="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Insufficient_breakfast_options_fails_instead_of_silently_repeating" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0207856" startTime="2026-12-05T15:42:53.6527431+03:00" endTime="2026-12-05T15:42:53.6619267+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c6e226a7-1233-4d8c-aa0d-05c4ce5e4593">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.SeedFamily(FamilyRecipesContext db, Boolean twoMembers) in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 23&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Insufficient_breakfast_options_fails_instead_of_silently_repeating() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 95&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Insufficient_breakfast_options_fails_instead_of_silently_repeating() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 102&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="56d81b24-c6fd-4620-9702-2fdb35161214" testId="579e11dd-9fbf-fd88-513d-46acf2cbc667" testName="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_boundary_respects_confirmed_history_in_the_new_month" computerName="DESKTOP-V3GVIBO" duration="00:00:00.9120998" startTime="2026-12-05T15:42:52.7155140+03:00" endTime="2026-12-05T15:42:53.6395472+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="56d81b24-c6fd-4620-9702-2fdb35161214">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.SeedFamily(FamilyRecipesContext db, Boolean twoMembers) in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 23&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_boundary_respects_confirmed_history_in_the_new_month() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 111&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_boundary_respects_confirmed_history_in_the_new_month() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 124&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a8528876-1a85-4d16-8312-cd97175e9b3a" testId="69a456e1-42a0-cac4-705d-27347a9b4d0b" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Shopping_aggregates_units_subtracts_compatible_pantry_and_uses_price_unit" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0119180" startTime="2026-12-05T15:42:53.7763152+03:00" endTime="2026-12-05T15:42:53.7848126+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a8528876-1a85-4d16-8312-cd97175e9b3a" />
+    <UnitTestResult executionId="db4d1591-8bca-4769-ab27-3bbd5760ffa2" testId="168bfb89-345d-8c66-3138-290cf3ab1752" testName="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_one_locked_soup_batch" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0037845" startTime="2026-12-05T15:42:53.7740524+03:00" endTime="2026-12-05T15:42:53.7740831+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="db4d1591-8bca-4769-ab27-3bbd5760ffa2">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Seed(FamilyRecipesContext db, Int32 breakfasts, Int32 soups, Int32 dinners) in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 15&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_one_locked_soup_batch() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 22&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_one_locked_soup_batch() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 22&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8a4efd96-c50b-4417-9de2-416f22d9d807" testId="65413bb9-cccd-f1ce-c02e-8989c07bd466" testName="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Week_uses_reheating_batches_and_member_specific_portions" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0050089" startTime="2026-12-05T15:42:53.7112152+03:00" endTime="2026-12-05T15:42:53.7162076+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a4efd96-c50b-4417-9de2-416f22d9d807">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.SeedFamily(FamilyRecipesContext db, Boolean twoMembers) in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 23&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Week_uses_reheating_batches_and_member_specific_portions() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 45&#xD;
+   at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Week_uses_reheating_batches_and_member_specific_portions() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs:line 67&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="148d7e1a-f011-43c6-8aae-0c62ecd54f9e" testId="dd8db228-7491-7bf5-46a6-6d76035808ec" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 1,5, from: &quot;л&quot;, to: &quot;мл&quot;, expected: 1500)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0000043" startTime="2026-12-05T15:42:53.7754306+03:00" endTime="2026-12-05T15:42:53.7754494+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="148d7e1a-f011-43c6-8aae-0c62ecd54f9e" />
+    <UnitTestResult executionId="1eac90ac-cbe8-4989-af80-740fe8f00ca5" testId="08518466-2af0-d8e8-5da5-ae92771f8b40" testName="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_multiple_locked_batches_and_dinner_pair" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0057200" startTime="2026-12-05T15:42:53.7454639+03:00" endTime="2026-12-05T15:42:53.7517498+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1eac90ac-cbe8-4989-af80-740fe8f00ca5">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Seed(FamilyRecipesContext db, Int32 breakfasts, Int32 soups, Int32 dinners) in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 15&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_multiple_locked_batches_and_dinner_pair() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 24&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_multiple_locked_batches_and_dinner_pair() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 24&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1c09b283-4d1d-4d7a-a292-f374b7c07820" testId="192fab06-59d7-0ed5-b9cf-7ef9af7d871a" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 500, from: &quot;г&quot;, to: &quot;кг&quot;, expected: 0,5)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0002322" startTime="2026-12-05T15:42:53.7753795+03:00" endTime="2026-12-05T15:42:53.7753991+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1c09b283-4d1d-4d7a-a292-f374b7c07820" />
+    <UnitTestResult executionId="0a6c83dd-a367-4bee-a33a-938538698e66" testId="cd96dc3e-f55c-a210-b2b4-12537b9e29be" testName="FamilyRecipes.Api.Tests.TenantImportModelTests.TenantChildRelationships_UseCompositeHouseholdForeignKeys" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0010047" startTime="2026-12-05T15:42:53.7325611+03:00" endTime="2026-12-05T15:42:53.7325990+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0a6c83dd-a367-4bee-a33a-938538698e66" />
+    <UnitTestResult executionId="af796cbe-b97f-4d35-b0de-3d0b25679157" testId="6e7ebd63-cc2d-3417-f963-a58529a0f456" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Does_not_convert_incompatible_or_unknown_units(from: &quot;шт&quot;, to: &quot;г&quot;)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0021230" startTime="2026-12-05T15:42:53.7751808+03:00" endTime="2026-12-05T15:42:53.7752090+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af796cbe-b97f-4d35-b0de-3d0b25679157" />
+    <UnitTestResult executionId="13121f0d-3e5e-425b-96d5-88bb71c5e4a6" testId="3a2a46eb-f66b-da73-671b-79d98b50ea28" testName="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Locked_batches_work_across_a_calendar_month_boundary" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0029369" startTime="2026-12-05T15:42:53.7747880+03:00" endTime="2026-12-05T15:42:53.7748192+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="13121f0d-3e5e-425b-96d5-88bb71c5e4a6">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Seed(FamilyRecipesContext db, Int32 breakfasts, Int32 soups, Int32 dinners) in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 15&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Locked_batches_work_across_a_calendar_month_boundary() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 28&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Locked_batches_work_across_a_calendar_month_boundary() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 28&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2f8d0aef-4d9a-4a5b-b525-88a68deb7e48" testId="d8cc7684-fa66-3536-96f2-878306e84e1d" testName="FamilyRecipes.Api.Tests.TenantImportModelTests.EfCore_RejectsChangingAnExistingBatchHousehold" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0118507" startTime="2026-12-05T15:42:53.7333991+03:00" endTime="2026-12-05T15:42:53.7452606+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f8d0aef-4d9a-4a5b-b525-88a68deb7e48" />
+    <UnitTestResult executionId="9ae5e941-c20b-426d-bdc2-544c841fedca" testId="ad1af868-fc81-bc04-45e3-4ad7749c9a6f" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Rejects_negative_quantity" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0002680" startTime="2026-12-05T15:42:53.7849020+03:00" endTime="2026-12-05T15:42:53.7851032+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ae5e941-c20b-426d-bdc2-544c841fedca" />
+    <UnitTestResult executionId="6bc13837-96fd-4bd2-bdbc-5bfeb0bf94b0" testId="6434d732-3a01-2f0a-ccdd-6cdee20905c7" testName="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Insufficient_options_returns_conflict_and_keeps_original_plan_untouched" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0043521" startTime="2026-12-05T15:42:53.7734480+03:00" endTime="2026-12-05T15:42:53.7734961+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6bc13837-96fd-4bd2-bdbc-5bfeb0bf94b0">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Seed(FamilyRecipesContext db, Int32 breakfasts, Int32 soups, Int32 dinners) in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 15&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Insufficient_options_returns_conflict_and_keeps_original_plan_untouched() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 26&#xD;
+   at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Insufficient_options_returns_conflict_and_keeps_original_plan_untouched() in C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs:line 26&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="FamilyRecipes.Api.Tests.TenantImportModelTests.IngredientPriceHistory_UsesCanonicalSourceBatchIdAndNoShadowBatchId" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="5b1a1893-ed69-8ae1-05c7-9b05a8175bd1">
+      <Execution id="5f9af0ac-f8a5-45b9-ba89-67db9bdd616d" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.TenantImportModelTests" name="IngredientPriceHistory_UsesCanonicalSourceBatchIdAndNoShadowBatchId" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 2,5, from: &quot;кг&quot;, to: &quot;г&quot;, expected: 2500)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="4b01ec4f-b001-f5ba-5388-64a690c3f55e">
+      <Execution id="05a38e6d-94b7-46c9-997b-29f6f3e25622" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Converts_only_within_supported_dimensions" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_boundary_respects_confirmed_history_in_the_new_month" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="579e11dd-9fbf-fd88-513d-46acf2cbc667">
+      <Execution id="56d81b24-c6fd-4620-9702-2fdb35161214" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuGenerationSqlTests" name="Month_boundary_respects_confirmed_history_in_the_new_month" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Locked_batches_work_across_a_calendar_month_boundary" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="3a2a46eb-f66b-da73-671b-79d98b50ea28">
+      <Execution id="13121f0d-3e5e-425b-96d5-88bb71c5e4a6" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests" name="Locked_batches_work_across_a_calendar_month_boundary" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Week_uses_reheating_batches_and_member_specific_portions" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="65413bb9-cccd-f1ce-c02e-8989c07bd466">
+      <Execution id="8a4efd96-c50b-4417-9de2-416f22d9d807" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuGenerationSqlTests" name="Week_uses_reheating_batches_and_member_specific_portions" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.TenantImportModelTests.EfCore_RejectsChangingAnExistingBatchHousehold" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="d8cc7684-fa66-3536-96f2-878306e84e1d">
+      <Execution id="2f8d0aef-4d9a-4a5b-b525-88a68deb7e48" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.TenantImportModelTests" name="EfCore_RejectsChangingAnExistingBatchHousehold" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Insufficient_breakfast_options_fails_instead_of_silently_repeating" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="a1d3ec39-533e-9afd-3bf7-14f5607ecd48">
+      <Execution id="c6e226a7-1233-4d8c-aa0d-05c4ce5e4593" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuGenerationSqlTests" name="Insufficient_breakfast_options_fails_instead_of_silently_repeating" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_one_locked_soup_batch" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="168bfb89-345d-8c66-3138-290cf3ab1752">
+      <Execution id="db4d1591-8bca-4769-ab27-3bbd5760ffa2" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests" name="Regeneration_preserves_one_locked_soup_batch" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Does_not_convert_incompatible_or_unknown_units(from: &quot;шт&quot;, to: &quot;г&quot;)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="6e7ebd63-cc2d-3417-f963-a58529a0f456">
+      <Execution id="af796cbe-b97f-4d35-b0de-3d0b25679157" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Does_not_convert_incompatible_or_unknown_units" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Insufficient_options_returns_conflict_and_keeps_original_plan_untouched" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="6434d732-3a01-2f0a-ccdd-6cdee20905c7">
+      <Execution id="6bc13837-96fd-4bd2-bdbc-5bfeb0bf94b0" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests" name="Insufficient_options_returns_conflict_and_keeps_original_plan_untouched" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.TenantImportModelTests.TenantChildRelationships_UseCompositeHouseholdForeignKeys" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="cd96dc3e-f55c-a210-b2b4-12537b9e29be">
+      <Execution id="0a6c83dd-a367-4bee-a33a-938538698e66" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.TenantImportModelTests" name="TenantChildRelationships_UseCompositeHouseholdForeignKeys" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 1,5, from: &quot;л&quot;, to: &quot;мл&quot;, expected: 1500)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="dd8db228-7491-7bf5-46a6-6d76035808ec">
+      <Execution id="148d7e1a-f011-43c6-8aae-0c62ecd54f9e" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Converts_only_within_supported_dimensions" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Shopping_aggregates_units_subtracts_compatible_pantry_and_uses_price_unit" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="69a456e1-42a0-cac4-705d-27347a9b4d0b">
+      <Execution id="a8528876-1a85-4d16-8312-cd97175e9b3a" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Shopping_aggregates_units_subtracts_compatible_pantry_and_uses_price_unit" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Rejects_negative_quantity" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="ad1af868-fc81-bc04-45e3-4ad7749c9a6f">
+      <Execution id="9ae5e941-c20b-426d-bdc2-544c841fedca" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Rejects_negative_quantity" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.TenantImportModelTests.ImportEntities_AreTenantFilteredAndBatchKeyIsComposite" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="58190ced-f6b1-ea97-0085-61cf9db7fff5">
+      <Execution id="1629630d-2652-4a98-8e92-061e91befc95" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.TenantImportModelTests" name="ImportEntities_AreTenantFilteredAndBatchKeyIsComposite" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 250, from: &quot;мл&quot;, to: &quot;л&quot;, expected: 0,25)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="63e4be64-490f-377c-de1e-dd844f1e81b5">
+      <Execution id="b542e49d-0af3-4a73-963c-8f0af022ac0d" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Converts_only_within_supported_dimensions" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regenerates_unlocked_week_and_keeps_its_shape" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="2628bd1b-ca73-6d66-fe9f-d8af514ebef7">
+      <Execution id="c253d7db-b968-4dd6-bdd7-e1c96ad2e165" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests" name="Regenerates_unlocked_week_and_keeps_its_shape" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 500, from: &quot;г&quot;, to: &quot;кг&quot;, expected: 0,5)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="192fab06-59d7-0ed5-b9cf-7ef9af7d871a">
+      <Execution id="1c09b283-4d1d-4d7a-a292-f374b7c07820" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Converts_only_within_supported_dimensions" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Does_not_convert_incompatible_or_unknown_units(from: &quot;кг&quot;, to: &quot;л&quot;)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="e27f517c-760a-0c80-d6b5-8b6ffa48e702">
+      <Execution id="b2e7f927-08b8-49bf-bd59-798bb4a411f2" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Does_not_convert_incompatible_or_unknown_units" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_respects_three_occurrences_per_dish_and_repeats_within_batch" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="9b8cdfb7-8a70-d228-1c9e-b4bbb9470f4f">
+      <Execution id="a5a55666-bbf2-4c82-bb8b-d9c50a23f175" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuGenerationSqlTests" name="Month_respects_three_occurrences_per_dish_and_repeats_within_batch" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_multiple_locked_batches_and_dinner_pair" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="08518466-2af0-d8e8-5da5-ae92771f8b40">
+      <Execution id="1eac90ac-cbe8-4989-af80-740fe8f00ca5" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests" name="Regeneration_preserves_multiple_locked_batches_and_dinner_pair" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="63e4be64-490f-377c-de1e-dd844f1e81b5" executionId="b542e49d-0af3-4a73-963c-8f0af022ac0d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b1a1893-ed69-8ae1-05c7-9b05a8175bd1" executionId="5f9af0ac-f8a5-45b9-ba89-67db9bdd616d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4b01ec4f-b001-f5ba-5388-64a690c3f55e" executionId="05a38e6d-94b7-46c9-997b-29f6f3e25622" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9b8cdfb7-8a70-d228-1c9e-b4bbb9470f4f" executionId="a5a55666-bbf2-4c82-bb8b-d9c50a23f175" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2628bd1b-ca73-6d66-fe9f-d8af514ebef7" executionId="c253d7db-b968-4dd6-bdd7-e1c96ad2e165" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e27f517c-760a-0c80-d6b5-8b6ffa48e702" executionId="b2e7f927-08b8-49bf-bd59-798bb4a411f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58190ced-f6b1-ea97-0085-61cf9db7fff5" executionId="1629630d-2652-4a98-8e92-061e91befc95" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a1d3ec39-533e-9afd-3bf7-14f5607ecd48" executionId="c6e226a7-1233-4d8c-aa0d-05c4ce5e4593" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="579e11dd-9fbf-fd88-513d-46acf2cbc667" executionId="56d81b24-c6fd-4620-9702-2fdb35161214" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="69a456e1-42a0-cac4-705d-27347a9b4d0b" executionId="a8528876-1a85-4d16-8312-cd97175e9b3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="168bfb89-345d-8c66-3138-290cf3ab1752" executionId="db4d1591-8bca-4769-ab27-3bbd5760ffa2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65413bb9-cccd-f1ce-c02e-8989c07bd466" executionId="8a4efd96-c50b-4417-9de2-416f22d9d807" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dd8db228-7491-7bf5-46a6-6d76035808ec" executionId="148d7e1a-f011-43c6-8aae-0c62ecd54f9e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="08518466-2af0-d8e8-5da5-ae92771f8b40" executionId="1eac90ac-cbe8-4989-af80-740fe8f00ca5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="192fab06-59d7-0ed5-b9cf-7ef9af7d871a" executionId="1c09b283-4d1d-4d7a-a292-f374b7c07820" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd96dc3e-f55c-a210-b2b4-12537b9e29be" executionId="0a6c83dd-a367-4bee-a33a-938538698e66" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e7ebd63-cc2d-3417-f963-a58529a0f456" executionId="af796cbe-b97f-4d35-b0de-3d0b25679157" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a2a46eb-f66b-da73-671b-79d98b50ea28" executionId="13121f0d-3e5e-425b-96d5-88bb71c5e4a6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8cc7684-fa66-3536-96f2-878306e84e1d" executionId="2f8d0aef-4d9a-4a5b-b525-88a68deb7e48" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ad1af868-fc81-bc04-45e3-4ad7749c9a6f" executionId="9ae5e941-c20b-426d-bdc2-544c841fedca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6434d732-3a01-2f0a-ccdd-6cdee20905c7" executionId="6bc13837-96fd-4bd2-bdbc-5bfeb0bf94b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="21" executed="21" passed="12" failed="9" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: FamilyRecipes.Api.Tests&#xD;
+[xUnit.net 00:00:00.09]   Discovered:  FamilyRecipes.Api.Tests&#xD;
+[xUnit.net 00:00:00.11]   Starting:    FamilyRecipes.Api.Tests&#xD;
+[xUnit.net 00:00:01.06]       System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.&#xD;
+[xUnit.net 00:00:01.06]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.06]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+[xUnit.net 00:00:01.06]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+[xUnit.net 00:00:01.06]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.06]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.06]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.06]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.06]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(23,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.SeedFamily(FamilyRecipesContext db, Boolean twoMembers)&#xD;
+[xUnit.net 00:00:01.06]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(111,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_boundary_respects_confirmed_history_in_the_new_month()&#xD;
+[xUnit.net 00:00:01.06]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(124,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_boundary_respects_confirmed_history_in_the_new_month()&#xD;
+[xUnit.net 00:00:01.06]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.08]       System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.&#xD;
+[xUnit.net 00:00:01.08]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.08]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+[xUnit.net 00:00:01.08]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+[xUnit.net 00:00:01.08]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.08]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.08]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.08]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.08]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(23,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.SeedFamily(FamilyRecipesContext db, Boolean twoMembers)&#xD;
+[xUnit.net 00:00:01.08]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(95,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Insufficient_breakfast_options_fails_instead_of_silently_repeating()&#xD;
+[xUnit.net 00:00:01.08]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(102,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Insufficient_breakfast_options_fails_instead_of_silently_repeating()&#xD;
+[xUnit.net 00:00:01.08]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.12]       System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.&#xD;
+[xUnit.net 00:00:01.12]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.12]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+[xUnit.net 00:00:01.12]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+[xUnit.net 00:00:01.12]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.12]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.12]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.12]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.12]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(23,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.SeedFamily(FamilyRecipesContext db, Boolean twoMembers)&#xD;
+[xUnit.net 00:00:01.12]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(76,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_respects_three_occurrences_per_dish_and_repeats_within_batch()&#xD;
+[xUnit.net 00:00:01.12]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(86,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_respects_three_occurrences_per_dish_and_repeats_within_batch()&#xD;
+[xUnit.net 00:00:01.12]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.13]       System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.&#xD;
+[xUnit.net 00:00:01.13]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.13]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+[xUnit.net 00:00:01.13]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+[xUnit.net 00:00:01.13]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.13]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.13]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.13]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.13]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(23,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.SeedFamily(FamilyRecipesContext db, Boolean twoMembers)&#xD;
+[xUnit.net 00:00:01.13]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(45,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Week_uses_reheating_batches_and_member_specific_portions()&#xD;
+[xUnit.net 00:00:01.13]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuGenerationSqlTests.cs(67,0): at FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Week_uses_reheating_batches_and_member_specific_portions()&#xD;
+[xUnit.net 00:00:01.13]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.17]       System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.&#xD;
+[xUnit.net 00:00:01.17]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.17]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+[xUnit.net 00:00:01.17]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+[xUnit.net 00:00:01.17]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.17]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.17]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.17]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.17]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(15,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Seed(FamilyRecipesContext db, Int32 breakfasts, Int32 soups, Int32 dinners)&#xD;
+[xUnit.net 00:00:01.17]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(24,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_multiple_locked_batches_and_dinner_pair()&#xD;
+[xUnit.net 00:00:01.17]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(24,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_multiple_locked_batches_and_dinner_pair()&#xD;
+[xUnit.net 00:00:01.17]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.19]       System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.&#xD;
+[xUnit.net 00:00:01.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(15,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Seed(FamilyRecipesContext db, Int32 breakfasts, Int32 soups, Int32 dinners)&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(26,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Insufficient_options_returns_conflict_and_keeps_original_plan_untouched()&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(26,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Insufficient_options_returns_conflict_and_keeps_original_plan_untouched()&#xD;
+[xUnit.net 00:00:01.19]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.19]       System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.&#xD;
+[xUnit.net 00:00:01.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(15,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Seed(FamilyRecipesContext db, Int32 breakfasts, Int32 soups, Int32 dinners)&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(22,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_one_locked_soup_batch()&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(22,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_one_locked_soup_batch()&#xD;
+[xUnit.net 00:00:01.19]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.19]       System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.&#xD;
+[xUnit.net 00:00:01.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(15,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Seed(FamilyRecipesContext db, Int32 breakfasts, Int32 soups, Int32 dinners)&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(20,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regenerates_unlocked_week_and_keeps_its_shape()&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(20,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regenerates_unlocked_week_and_keeps_its_shape()&#xD;
+[xUnit.net 00:00:01.19]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.19]       System.InvalidOperationException : The value of 'FamilyMember.HouseholdId' is unknown when attempting to save changes. This is because the property is also part of a foreign key for which the principal entity in the relationship is not known.&#xD;
+[xUnit.net 00:00:01.19]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntryBase.PrepareToSave()&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.GetEntriesToSave(Boolean cascadeChanges)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(15,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Seed(FamilyRecipesContext db, Int32 breakfasts, Int32 soups, Int32 dinners)&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(28,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Locked_batches_work_across_a_calendar_month_boundary()&#xD;
+[xUnit.net 00:00:01.19]         C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\MenuRegenerationSqlTests.cs(28,0): at FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Locked_batches_work_across_a_calendar_month_boundary()&#xD;
+[xUnit.net 00:00:01.19]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.20]   Finished:    FamilyRecipes.Api.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-V3GVIBO" outcome="Error" timestamp="2026-12-05T15:42:53.6425191+03:00">
+        <Text>[xUnit.net 00:00:01.06]     FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_boundary_respects_confirmed_history_in_the_new_month [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-V3GVIBO" outcome="Error" timestamp="2026-12-05T15:42:53.6622897+03:00">
+        <Text>[xUnit.net 00:00:01.08]     FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Insufficient_breakfast_options_fails_instead_of_silently_repeating [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-V3GVIBO" outcome="Error" timestamp="2026-12-05T15:42:53.7111125+03:00">
+        <Text>[xUnit.net 00:00:01.12]     FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_respects_three_occurrences_per_dish_and_repeats_within_batch [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-V3GVIBO" outcome="Error" timestamp="2026-12-05T15:42:53.7163403+03:00">
+        <Text>[xUnit.net 00:00:01.13]     FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Week_uses_reheating_batches_and_member_specific_portions [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-V3GVIBO" outcome="Error" timestamp="2026-12-05T15:42:53.7520974+03:00">
+        <Text>[xUnit.net 00:00:01.17]     FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_multiple_locked_batches_and_dinner_pair [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-V3GVIBO" outcome="Error" timestamp="2026-12-05T15:42:53.7927787+03:00">
+        <Text>[xUnit.net 00:00:01.19]     FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Insufficient_options_returns_conflict_and_keeps_original_plan_untouched [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-V3GVIBO" outcome="Error" timestamp="2026-12-05T15:42:53.7928079+03:00">
+        <Text>[xUnit.net 00:00:01.19]     FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_one_locked_soup_batch [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-V3GVIBO" outcome="Error" timestamp="2026-12-05T15:42:53.7928288+03:00">
+        <Text>[xUnit.net 00:00:01.19]     FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regenerates_unlocked_week_and_keeps_its_shape [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-V3GVIBO" outcome="Error" timestamp="2026-12-05T15:42:53.7928543+03:00">
+        <Text>[xUnit.net 00:00:01.19]     FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Locked_batches_work_across_a_calendar_month_boundary [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

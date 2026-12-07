@@ -1,0 +1,19 @@
+Changed database context to 'FamilyRecipesDB'.
+TableName                                                                                                                       
+--------------------------------------------------------------------------------------------------------------------------------
+BudgetSettings                                                                                                                  
+DishCategories                                                                                                                  
+Dishes                                                                                                                          
+DishIngredients                                                                                                                 
+DishSteps                                                                                                                       
+FamilyMemberPortions                                                                                                            
+FamilyMembers                                                                                                                   
+IngredientCatalog                                                                                                               
+MealTypes                                                                                                                       
+MenuEntries                                                                                                                     
+MenuGenerationRules                                                                                                             
+MenuPlans                                                                                                                       
+NutritionSettings                                                                                                               
+PantryItems                                                                                                                     
+PlanningShoppingListItems                                                                                                       
+PlanningShoppingLists                                                                                                           

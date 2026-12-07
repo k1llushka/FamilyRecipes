@@ -1,0 +1,8 @@
+ru.familyrecipes.app-pngs-0 C:\Users\kasae\Downloads\курсовая_НикитаП\android\app\build\generated\res\pngs\release
+ru.familyrecipes.app-updated_navigation_xml-1 C:\Users\kasae\Downloads\курсовая_НикитаП\android\app\build\generated\updated_navigation_xml\release
+ru.familyrecipes.app-packageReleaseResources-2 C:\Users\kasae\Downloads\курсовая_НикитаП\android\app\build\intermediates\incremental\release\packageReleaseResources\merged.dir
+ru.familyrecipes.app-packageReleaseResources-3 C:\Users\kasae\Downloads\курсовая_НикитаП\android\app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir
+ru.familyrecipes.app-release-4 C:\Users\kasae\Downloads\курсовая_НикитаП\android\app\build\intermediates\merged_res\release\mergeReleaseResources
+ru.familyrecipes.app-main-5 C:\Users\kasae\Downloads\курсовая_НикитаП\android\app\src\main\res
+ru.familyrecipes.app-release-6 C:\Users\kasae\Downloads\курсовая_НикитаП\android\app\src\release\res
+gradleHome-0 C:\Users\kasae\.gradle
