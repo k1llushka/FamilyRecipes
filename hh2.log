@@ -1,0 +1,32 @@
+=== households ===
+1|kiluuu
+2|?????
+=== catalog by household ===
+0|52
+1|305
+=== unique indexes global-name ===
+AppUsers|UQ_AppUsers_Email|Email
+Categories|UQ_Categories_Name|Name
+IngredientCatalog|UQ_IngredientCatalog_Name|Name
+IngredientCategories|UQ_IngredientCategories_Name|Name
+Ingredients|UQ_Ingredients_Name|Name
+sysasymkeys|nc1|name
+sysbinsubobjs|nc1|name
+syscerts|nc1|name
+sysclsobjs|nc|name
+sysdbreg|nc1|name
+sysendpts|nc1|name
+sysextfileformats|ncidx1|name
+sysextsources|ncidx1|name
+sysidxstats|nc|name
+sysnsobjs|nc|name
+sysowners|nc1|name
+syspriorities|nc2|name
+sysremsvcbinds|nc1|name
+sysrts|nc2|name
+sysscalartypes|nc2|name
+sysschobjs|nc2|name
+syssqlguides|nc1|name
+systypedsubobjs|nc|name
+sysxlgns|nc1|name
+sysxsrvs|nc1|name

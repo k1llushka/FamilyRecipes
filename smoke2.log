@@ -1,0 +1,38 @@
+PASS POST /api/auth/login (existing household) :: (200, 'hh=1')
+PASS GET /api/dishes Ready with ingredients+steps :: (200, 'total=230 ready=100 full=100')
+PASS POST /api/menu/generate :: (200, 'entries=9')
+PASS generated meals include Breakfast/Lunch/Dinner :: ['Завтрак', 'Обед', 'Ужин']
+PASS POST /api/menu-plans :: (201, 'id=49 name=Смоук план')
+PASS POST /api/menu-plans unique name suffix :: (201, 'Смоук план · 10.12–12.12')
+PASS GET /api/menu-plans/{id} with ingredients :: (200, 'entries=9 first_ing=2')
+PASS GET shopping-lists/preview :: (200, 'items=15')
+PASS POST /api/planning/shopping-lists :: (201, 'id=9 items=5')
+PASS POST manual shopping item + classifier :: (200, {'id': 194, 'ingredientId': 1382, 'name': 'Молоко', 'requiredQuantity': 1, 'availableQuantity': 0, 'purchaseQuantity': 1.0, 'unit': 'л', 'isAvailable': False, 'isPurchased': False, 'isManual': True, 'note': None})
+PASS PATCH shopping item with note :: 204
+PASS POST shopping recalculate :: 204
+PASS recalculate keeps item notes
+PASS GET shopping copy-text :: (200, 'СПИСОК ПОКУПОК: Смоук покупки\r\n10.12.2026–12.12.2026\r\n\r\n- Куриный фарш — 460,664 г\r\n- Манная крупа —')
+PASS POST /api/menu-plans/{id}/regenerate-preview :: 200
+PASS GET /api/planning/pantry :: 200
+PASS GET /api/planning/ingredients :: (200, 307)
+
+=== SUMMARY ===
+PASS	POST /api/auth/login (existing household)
+PASS	GET /api/dishes Ready with ingredients+steps
+PASS	POST /api/menu/generate
+PASS	generated meals include Breakfast/Lunch/Dinner
+PASS	POST /api/menu-plans
+PASS	POST /api/menu-plans unique name suffix
+PASS	GET /api/menu-plans/{id} with ingredients
+PASS	GET shopping-lists/preview
+PASS	POST /api/planning/shopping-lists
+PASS	POST manual shopping item + classifier
+PASS	PATCH shopping item with note
+PASS	POST shopping recalculate
+PASS	recalculate keeps item notes
+PASS	GET shopping copy-text
+PASS	POST /api/menu-plans/{id}/regenerate-preview
+PASS	GET /api/planning/pantry
+PASS	GET /api/planning/ingredients
+
+TOTAL=17 PASS=17 FAIL=0

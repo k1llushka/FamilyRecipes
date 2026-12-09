@@ -1,0 +1,36 @@
+[ OK ] /api/auth/me vs AccountResponse  (4 required fields present)
+[ OK ]   households[] vs HouseholdChoice  (3 required fields present)
+[ OK ] /api/family-members vs FamilyMember  (3 required fields present)
+       extra keys ignored by DTO: ['createdAt']
+[ OK ]   portions[] vs MemberPortion  (2 required fields present)
+[ OK ] /api/dishes vs Dish  (3 required fields present)
+[ OK ]   ingredients[] vs DishIngredient  (3 required fields present)
+       extra keys ignored by DTO: ['id']
+[ OK ]   steps[] vs DishStep  (2 required fields present)
+[ OK ] /api/dishes/categories vs DishCategory  (2 required fields present)
+[ OK ] /api/planning/ingredients vs CatalogIngredient  (3 required fields present)
+[ OK ] /api/planning/pantry vs PantryItem  (4 required fields present)
+       extra keys ignored by DTO: ['updatedAt']
+[ OK ]   ingredient{} vs IngredientRef  (0 required fields present)
+       extra keys ignored by DTO: ['averagePrice', 'categoryId', 'defaultUnit', 'isActive', 'priceUnit']
+[ OK ] /api/menu-plans vs MenuPlanSummary  (5 required fields present)
+[ OK ] /api/menu-plans/{id} vs MenuPlanDetail  (6 required fields present)
+       extra keys ignored by DTO: ['createdAt']
+[ OK ]   entries[] vs PlannedDish  (6 required fields present)
+       extra keys ignored by DTO: ['id', 'mealTypeId']
+[ OK ] shopping-lists/preview vs ShoppingPreview  (4 required fields present)
+[ OK ]   items[] vs ShoppingPreviewItem  (7 required fields present)
+[ OK ] /api/planning/shopping-lists vs PlanningList  (5 required fields present)
+       extra keys ignored by DTO: ['createdAt']
+[ OK ]   items[] vs PlanningListItem  (8 required fields present)
+[ OK ] settings/budget vs PlanningSettings  (0 required fields present)
+       extra keys ignored by DTO: ['id', 'updatedAt']
+[ OK ] settings/nutrition vs PlanningSettings  (0 required fields present)
+       extra keys ignored by DTO: ['id', 'updatedAt']
+[ OK ] /api/planning/budget/summary vs BudgetSummary  (8 required fields present)
+[ OK ] /api/menu-plans/{id}/nutrition vs NutritionSummary  (4 required fields present)
+[ OK ]   days[] vs NutritionDay  (3 required fields present)
+[ OK ]   meals[] vs NutritionMeal  (3 required fields present)
+[ OK ] /api/imports vs ImportHistoryItem  (2 required fields present)
+
+RESULT: ALL REQUIRED CONTRACTS MATCH

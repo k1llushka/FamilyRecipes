@@ -426,11 +426,11 @@
             },
             "Microsoft.OpenApi": {
               "target": "Package",
-              "version": "[2.7.5, )"
+              "version": "[1.6.14, )"
             },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
-              "version": "[10.1.0, )"
+              "version": "[6.6.1, )"
             },
             "System.Security.Cryptography.Pkcs": {
               "target": "Package",

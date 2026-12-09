@@ -1,0 +1,14 @@
+Changed database context to 'FamilyRecipes_TenantTests_FK'.
+index_name                                                                                                                       column_name                                                                                                                      key_ordinal
+-------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------- -----------
+PK_IngredientCatalog                                                                                                             Id                                                                                                                                         1
+UQ_IngredientCatalog_Id_Household                                                                                                Id                                                                                                                                         1
+UQ_IngredientCatalog_Id_Household                                                                                                HouseholdId                                                                                                                                2
+UQ_IngredientCatalog_Name_Household                                                                                              Name                                                                                                                                       1
+UQ_IngredientCatalog_Name_Household                                                                                              HouseholdId                                                                                                                                2
+IsManualColumnId HouseholdIdColumnId
+---------------- -------------------
+               1                   4
+
+
+EXIT 0

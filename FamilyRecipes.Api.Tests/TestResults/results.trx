@@ -1,0 +1,1488 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4f68ec72-d88b-457b-9ffc-f110e20b0a4d" name="kasae@DESKTOP-V3GVIBO 2026-12-09 13:58:55" runUser="DESKTOP-V3GVIBO\kasae" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-09T13:58:55.9249928+03:00" queuing="2026-12-09T13:58:55.9249929+03:00" start="2026-12-09T13:58:55.1546590+03:00" finish="2026-12-09T13:58:59.6594113+03:00" />
+  <TestSettings name="default" id="267d2e22-a253-49dc-bf50-779304eefc29">
+    <Deployment runDeploymentRoot="kasae_DESKTOP-V3GVIBO_2026-12-09_13_58_55" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f1f4a0bc-2385-4139-945a-b308a29184d5" testId="a1d3ec39-533e-9afd-3bf7-14f5607ecd48" testName="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Insufficient_breakfast_options_fails_instead_of_silently_repeating" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0208917" startTime="2026-12-09T13:58:58.7414222+03:00" endTime="2026-12-09T13:58:58.7624816+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f1f4a0bc-2385-4139-945a-b308a29184d5" />
+    <UnitTestResult executionId="3ce8f0f6-f295-43cf-acc1-b76b7e5226bd" testId="e7c1dd9e-cc00-60c3-3bb0-0a16875f8de1" testName="FamilyRecipes.Api.Tests.ExcelImportHttpTests.Excel_import_is_authenticated_tenant_scoped_and_idempotent_across_two_households" computerName="DESKTOP-V3GVIBO" duration="00:00:00.1186195" startTime="2026-12-09T13:58:59.2273668+03:00" endTime="2026-12-09T13:58:59.3461763+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3ce8f0f6-f295-43cf-acc1-b76b7e5226bd" />
+    <UnitTestResult executionId="5c839c54-3420-43d0-bd37-e04cd595d1e3" testId="cd96dc3e-f55c-a210-b2b4-12537b9e29be" testName="FamilyRecipes.Api.Tests.TenantImportModelTests.TenantChildRelationships_UseCompositeHouseholdForeignKeys" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0010990" startTime="2026-12-09T13:58:59.6008589+03:00" endTime="2026-12-09T13:58:59.6018681+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c839c54-3420-43d0-bd37-e04cd595d1e3" />
+    <UnitTestResult executionId="ca5931c7-9796-41eb-a3d2-d07da9c9bd24" testId="dd8db228-7491-7bf5-46a6-6d76035808ec" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 1,5, from: &quot;л&quot;, to: &quot;мл&quot;, expected: 1500)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0000041" startTime="2026-12-09T13:58:55.5813016+03:00" endTime="2026-12-09T13:58:55.5813216+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca5931c7-9796-41eb-a3d2-d07da9c9bd24" />
+    <UnitTestResult executionId="9bf5486a-821c-46be-a2a2-e98848fa4926" testId="417ae09b-e75b-050a-132e-21cf5d36105e" testName="FamilyRecipes.Api.Tests.ExcelImportHttpTests.Simultaneous_duplicate_uploads_create_one_batch" computerName="DESKTOP-V3GVIBO" duration="00:00:00.3203404" startTime="2026-12-09T13:58:58.9073217+03:00" endTime="2026-12-09T13:58:59.2271963+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9bf5486a-821c-46be-a2a2-e98848fa4926" />
+    <UnitTestResult executionId="3662e3b7-cedb-42ee-9165-5cd31ba75e05" testId="d8cc7684-fa66-3536-96f2-878306e84e1d" testName="FamilyRecipes.Api.Tests.TenantImportModelTests.EfCore_RejectsChangingAnExistingBatchHousehold" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0090921" startTime="2026-12-09T13:58:59.6040071+03:00" endTime="2026-12-09T13:58:59.6130248+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3662e3b7-cedb-42ee-9165-5cd31ba75e05" />
+    <UnitTestResult executionId="292b0f11-60ee-4748-ae6c-04375e377afb" testId="adfccc40-8d01-551a-a77c-2772d5842027" testName="FamilyRecipes.Api.Tests.TenantFkSqlTests.Composite_tenant_foreign_keys_reject_cross_household_rows" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0317628" startTime="2026-12-09T13:58:55.8528562+03:00" endTime="2026-12-09T13:58:55.8863988+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="292b0f11-60ee-4748-ae6c-04375e377afb" />
+    <UnitTestResult executionId="9ece46ee-701d-47e9-9552-6b5ba1aee605" testId="6e7ebd63-cc2d-3417-f963-a58529a0f456" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Does_not_convert_incompatible_or_unknown_units(from: &quot;шт&quot;, to: &quot;г&quot;)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0039745" startTime="2026-12-09T13:58:55.5642695+03:00" endTime="2026-12-09T13:58:55.5730001+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ece46ee-701d-47e9-9552-6b5ba1aee605" />
+    <UnitTestResult executionId="5588a9ca-b82b-47de-9e6e-6405de174eca" testId="65413bb9-cccd-f1ce-c02e-8989c07bd466" testName="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Week_uses_reheating_batches_and_member_specific_portions" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0655406" startTime="2026-12-09T13:58:58.8405823+03:00" endTime="2026-12-09T13:58:58.9063222+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5588a9ca-b82b-47de-9e6e-6405de174eca" />
+    <UnitTestResult executionId="6991f3b2-0f43-451d-b3c3-d50fb50e5109" testId="5b1a1893-ed69-8ae1-05c7-9b05a8175bd1" testName="FamilyRecipes.Api.Tests.TenantImportModelTests.IngredientPriceHistory_UsesCanonicalSourceBatchIdAndNoShadowBatchId" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0018082" startTime="2026-12-09T13:58:59.5988985+03:00" endTime="2026-12-09T13:58:59.6007208+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6991f3b2-0f43-451d-b3c3-d50fb50e5109" />
+    <UnitTestResult executionId="1f13b631-9e8b-497b-bce4-c6a5008b5f4d" testId="ad1af868-fc81-bc04-45e3-4ad7749c9a6f" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Rejects_negative_quantity" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0004492" startTime="2026-12-09T13:58:55.5883248+03:00" endTime="2026-12-09T13:58:55.5886923+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1f13b631-9e8b-497b-bce4-c6a5008b5f4d" />
+    <UnitTestResult executionId="f66aef41-7e1f-4305-8b76-cf3f51fb68da" testId="69a456e1-42a0-cac4-705d-27347a9b4d0b" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Shopping_aggregates_units_subtracts_compatible_pantry_and_uses_price_unit" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0124255" startTime="2026-12-09T13:58:55.5814488+03:00" endTime="2026-12-09T13:58:55.5882299+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f66aef41-7e1f-4305-8b76-cf3f51fb68da" />
+    <UnitTestResult executionId="7c9a0fc7-ac28-41dc-ae10-3e877ec08c19" testId="08518466-2af0-d8e8-5da5-ae92771f8b40" testName="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_multiple_locked_batches_and_dinner_pair" computerName="DESKTOP-V3GVIBO" duration="00:00:00.6105857" startTime="2026-12-09T13:58:57.5267223+03:00" endTime="2026-12-09T13:58:58.1365907+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c9a0fc7-ac28-41dc-ae10-3e877ec08c19" />
+    <UnitTestResult executionId="4fd9793e-0448-46c1-ac34-5191bc866993" testId="e27f517c-760a-0c80-d6b5-8b6ffa48e702" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Does_not_convert_incompatible_or_unknown_units(from: &quot;кг&quot;, to: &quot;л&quot;)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0001201" startTime="2026-12-09T13:58:55.5801137+03:00" endTime="2026-12-09T13:58:55.5801578+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4fd9793e-0448-46c1-ac34-5191bc866993" />
+    <UnitTestResult executionId="47d4efcd-1240-4103-8604-ca6f50ecc133" testId="1c267873-1717-09ae-0aa9-d4d689d96d3b" testName="FamilyRecipes.Api.Tests.ExcelImportHttpTests.Database_error_during_import_rolls_back_batch_and_all_children" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0837407" startTime="2026-12-09T13:58:59.3463663+03:00" endTime="2026-12-09T13:58:59.4302347+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="47d4efcd-1240-4103-8604-ca6f50ecc133" />
+    <UnitTestResult executionId="a98bf6ea-fc0c-4e18-ad18-b838bb4268b6" testId="579e11dd-9fbf-fd88-513d-46acf2cbc667" testName="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_boundary_respects_confirmed_history_in_the_new_month" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0633404" startTime="2026-12-09T13:58:58.6775911+03:00" endTime="2026-12-09T13:58:58.7412428+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a98bf6ea-fc0c-4e18-ad18-b838bb4268b6" />
+    <UnitTestResult executionId="cec82c29-c78d-4fa4-9c2c-3a0087f73ae7" testId="58190ced-f6b1-ea97-0085-61cf9db7fff5" testName="FamilyRecipes.Api.Tests.TenantImportModelTests.ImportEntities_AreTenantFilteredAndBatchKeyIsComposite" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0009655" startTime="2026-12-09T13:58:59.6019844+03:00" endTime="2026-12-09T13:58:59.6028724+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cec82c29-c78d-4fa4-9c2c-3a0087f73ae7" />
+    <UnitTestResult executionId="edd8f25f-f610-4149-9158-e748b1d2636a" testId="6434d732-3a01-2f0a-ccdd-6cdee20905c7" testName="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Insufficient_options_returns_conflict_and_keeps_original_plan_untouched" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0810853" startTime="2026-12-09T13:58:58.1367564+03:00" endTime="2026-12-09T13:58:58.2180153+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="edd8f25f-f610-4149-9158-e748b1d2636a" />
+    <UnitTestResult executionId="519d5bc4-7226-439e-bab6-2bb3734eb6a4" testId="160f10ea-fb4f-aa7a-2094-b9afb1beab00" testName="FamilyRecipes.Api.Tests.ExcelImportHttpTests.Household_preferences_and_menu_rules_are_isolated_between_A_and_B" computerName="DESKTOP-V3GVIBO" duration="00:00:00.1671791" startTime="2026-12-09T13:58:59.4304700+03:00" endTime="2026-12-09T13:58:59.5977913+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="519d5bc4-7226-439e-bab6-2bb3734eb6a4" />
+    <UnitTestResult executionId="21c8ac79-be33-4cb8-a2f0-f9afc3523437" testId="3a2a46eb-f66b-da73-671b-79d98b50ea28" testName="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Locked_batches_work_across_a_calendar_month_boundary" computerName="DESKTOP-V3GVIBO" duration="00:00:00.1615773" startTime="2026-12-09T13:58:58.5156054+03:00" endTime="2026-12-09T13:58:58.6774033+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="21c8ac79-be33-4cb8-a2f0-f9afc3523437" />
+    <UnitTestResult executionId="edc700f3-cc16-432a-a2ff-cc1a145a68c8" testId="168bfb89-345d-8c66-3138-290cf3ab1752" testName="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_one_locked_soup_batch" computerName="DESKTOP-V3GVIBO" duration="00:00:00.1682747" startTime="2026-12-09T13:58:58.2181744+03:00" endTime="2026-12-09T13:58:58.3866310+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="edc700f3-cc16-432a-a2ff-cc1a145a68c8" />
+    <UnitTestResult executionId="bae85661-be55-456f-86f8-bc05f92978ee" testId="2628bd1b-ca73-6d66-fe9f-d8af514ebef7" testName="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regenerates_unlocked_week_and_keeps_its_shape" computerName="DESKTOP-V3GVIBO" duration="00:00:00.1284783" startTime="2026-12-09T13:58:58.3868093+03:00" endTime="2026-12-09T13:58:58.5154366+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bae85661-be55-456f-86f8-bc05f92978ee" />
+    <UnitTestResult executionId="e8d12188-8906-41fd-9d4f-9a7e8d1d937d" testId="63e4be64-490f-377c-de1e-dd844f1e81b5" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 250, from: &quot;мл&quot;, to: &quot;л&quot;, expected: 0,25)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0000023" startTime="2026-12-09T13:58:55.5813608+03:00" endTime="2026-12-09T13:58:55.5813837+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e8d12188-8906-41fd-9d4f-9a7e8d1d937d" />
+    <UnitTestResult executionId="b466d900-2cfb-46aa-8b4e-c413654d604b" testId="9b8cdfb7-8a70-d228-1c9e-b4bbb9470f4f" testName="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_respects_three_occurrences_per_dish_and_repeats_within_batch" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0776111" startTime="2026-12-09T13:58:58.7626400+03:00" endTime="2026-12-09T13:58:58.8404372+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b466d900-2cfb-46aa-8b4e-c413654d604b" />
+    <UnitTestResult executionId="047792e0-f8dc-41df-835d-e5addec6b64b" testId="192fab06-59d7-0ed5-b9cf-7ef9af7d871a" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 500, from: &quot;г&quot;, to: &quot;кг&quot;, expected: 0,5)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0002222" startTime="2026-12-09T13:58:55.5812410+03:00" endTime="2026-12-09T13:58:55.5812621+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="047792e0-f8dc-41df-835d-e5addec6b64b" />
+    <UnitTestResult executionId="22be78aa-1ae3-4720-acdf-84f66f72354c" testId="b240a0e0-98b9-efbe-ac5f-70f37a80daa2" testName="FamilyRecipes.Api.Tests.TenantCrudHttpTests.Tenant_crud_returns_401_403_and_hides_foreign_rows" computerName="DESKTOP-V3GVIBO" duration="00:00:01.6372245" startTime="2026-12-09T13:58:55.9080975+03:00" endTime="2026-12-09T13:58:57.5255092+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22be78aa-1ae3-4720-acdf-84f66f72354c" />
+    <UnitTestResult executionId="eab2b3af-ae4e-4bb8-a335-b1f6546025b8" testId="4b01ec4f-b001-f5ba-5388-64a690c3f55e" testName="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 2,5, from: &quot;кг&quot;, to: &quot;г&quot;, expected: 2500)" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0021792" startTime="2026-12-09T13:58:55.5811625+03:00" endTime="2026-12-09T13:58:55.5811933+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eab2b3af-ae4e-4bb8-a335-b1f6546025b8" />
+    <UnitTestResult executionId="06c51231-b513-49b3-9f39-74637561fe50" testId="da019cf7-8a54-49fb-658b-f0a767dbc7fe" testName="FamilyRecipes.Api.Tests.TenantImportModelTests.HouseholdSettings_UseTenantScopedKeysAndFilters" computerName="DESKTOP-V3GVIBO" duration="00:00:00.0009813" startTime="2026-12-09T13:58:59.6029667+03:00" endTime="2026-12-09T13:58:59.6038915+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06c51231-b513-49b3-9f39-74637561fe50" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 1,5, from: &quot;л&quot;, to: &quot;мл&quot;, expected: 1500)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="dd8db228-7491-7bf5-46a6-6d76035808ec">
+      <Execution id="ca5931c7-9796-41eb-a3d2-d07da9c9bd24" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Converts_only_within_supported_dimensions" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Does_not_convert_incompatible_or_unknown_units(from: &quot;шт&quot;, to: &quot;г&quot;)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="6e7ebd63-cc2d-3417-f963-a58529a0f456">
+      <Execution id="9ece46ee-701d-47e9-9552-6b5ba1aee605" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Does_not_convert_incompatible_or_unknown_units" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Insufficient_breakfast_options_fails_instead_of_silently_repeating" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="a1d3ec39-533e-9afd-3bf7-14f5607ecd48">
+      <Execution id="f1f4a0bc-2385-4139-945a-b308a29184d5" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuGenerationSqlTests" name="Insufficient_breakfast_options_fails_instead_of_silently_repeating" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.TenantImportModelTests.EfCore_RejectsChangingAnExistingBatchHousehold" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="d8cc7684-fa66-3536-96f2-878306e84e1d">
+      <Execution id="3662e3b7-cedb-42ee-9165-5cd31ba75e05" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.TenantImportModelTests" name="EfCore_RejectsChangingAnExistingBatchHousehold" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Insufficient_options_returns_conflict_and_keeps_original_plan_untouched" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="6434d732-3a01-2f0a-ccdd-6cdee20905c7">
+      <Execution id="edd8f25f-f610-4149-9158-e748b1d2636a" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests" name="Insufficient_options_returns_conflict_and_keeps_original_plan_untouched" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 250, from: &quot;мл&quot;, to: &quot;л&quot;, expected: 0,25)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="63e4be64-490f-377c-de1e-dd844f1e81b5">
+      <Execution id="e8d12188-8906-41fd-9d4f-9a7e8d1d937d" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Converts_only_within_supported_dimensions" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.TenantImportModelTests.ImportEntities_AreTenantFilteredAndBatchKeyIsComposite" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="58190ced-f6b1-ea97-0085-61cf9db7fff5">
+      <Execution id="cec82c29-c78d-4fa4-9c2c-3a0087f73ae7" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.TenantImportModelTests" name="ImportEntities_AreTenantFilteredAndBatchKeyIsComposite" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Week_uses_reheating_batches_and_member_specific_portions" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="65413bb9-cccd-f1ce-c02e-8989c07bd466">
+      <Execution id="5588a9ca-b82b-47de-9e6e-6405de174eca" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuGenerationSqlTests" name="Week_uses_reheating_batches_and_member_specific_portions" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.TenantImportModelTests.TenantChildRelationships_UseCompositeHouseholdForeignKeys" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="cd96dc3e-f55c-a210-b2b4-12537b9e29be">
+      <Execution id="5c839c54-3420-43d0-bd37-e04cd595d1e3" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.TenantImportModelTests" name="TenantChildRelationships_UseCompositeHouseholdForeignKeys" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 500, from: &quot;г&quot;, to: &quot;кг&quot;, expected: 0,5)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="192fab06-59d7-0ed5-b9cf-7ef9af7d871a">
+      <Execution id="047792e0-f8dc-41df-835d-e5addec6b64b" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Converts_only_within_supported_dimensions" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.TenantFkSqlTests.Composite_tenant_foreign_keys_reject_cross_household_rows" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="adfccc40-8d01-551a-a77c-2772d5842027">
+      <Execution id="292b0f11-60ee-4748-ae6c-04375e377afb" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.TenantFkSqlTests" name="Composite_tenant_foreign_keys_reject_cross_household_rows" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_respects_three_occurrences_per_dish_and_repeats_within_batch" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="9b8cdfb7-8a70-d228-1c9e-b4bbb9470f4f">
+      <Execution id="b466d900-2cfb-46aa-8b4e-c413654d604b" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuGenerationSqlTests" name="Month_respects_three_occurrences_per_dish_and_repeats_within_batch" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Shopping_aggregates_units_subtracts_compatible_pantry_and_uses_price_unit" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="69a456e1-42a0-cac4-705d-27347a9b4d0b">
+      <Execution id="f66aef41-7e1f-4305-8b76-cf3f51fb68da" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Shopping_aggregates_units_subtracts_compatible_pantry_and_uses_price_unit" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.ExcelImportHttpTests.Database_error_during_import_rolls_back_batch_and_all_children" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="1c267873-1717-09ae-0aa9-d4d689d96d3b">
+      <Execution id="47d4efcd-1240-4103-8604-ca6f50ecc133" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.ExcelImportHttpTests" name="Database_error_during_import_rolls_back_batch_and_all_children" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_one_locked_soup_batch" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="168bfb89-345d-8c66-3138-290cf3ab1752">
+      <Execution id="edc700f3-cc16-432a-a2ff-cc1a145a68c8" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests" name="Regeneration_preserves_one_locked_soup_batch" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Locked_batches_work_across_a_calendar_month_boundary" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="3a2a46eb-f66b-da73-671b-79d98b50ea28">
+      <Execution id="21c8ac79-be33-4cb8-a2f0-f9afc3523437" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests" name="Locked_batches_work_across_a_calendar_month_boundary" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.ExcelImportHttpTests.Household_preferences_and_menu_rules_are_isolated_between_A_and_B" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="160f10ea-fb4f-aa7a-2094-b9afb1beab00">
+      <Execution id="519d5bc4-7226-439e-bab6-2bb3734eb6a4" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.ExcelImportHttpTests" name="Household_preferences_and_menu_rules_are_isolated_between_A_and_B" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuGenerationSqlTests.Month_boundary_respects_confirmed_history_in_the_new_month" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="579e11dd-9fbf-fd88-513d-46acf2cbc667">
+      <Execution id="a98bf6ea-fc0c-4e18-ad18-b838bb4268b6" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuGenerationSqlTests" name="Month_boundary_respects_confirmed_history_in_the_new_month" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.ExcelImportHttpTests.Simultaneous_duplicate_uploads_create_one_batch" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="417ae09b-e75b-050a-132e-21cf5d36105e">
+      <Execution id="9bf5486a-821c-46be-a2a2-e98848fa4926" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.ExcelImportHttpTests" name="Simultaneous_duplicate_uploads_create_one_batch" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.TenantCrudHttpTests.Tenant_crud_returns_401_403_and_hides_foreign_rows" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="b240a0e0-98b9-efbe-ac5f-70f37a80daa2">
+      <Execution id="22be78aa-1ae3-4720-acdf-84f66f72354c" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.TenantCrudHttpTests" name="Tenant_crud_returns_401_403_and_hides_foreign_rows" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Does_not_convert_incompatible_or_unknown_units(from: &quot;кг&quot;, to: &quot;л&quot;)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="e27f517c-760a-0c80-d6b5-8b6ffa48e702">
+      <Execution id="4fd9793e-0448-46c1-ac34-5191bc866993" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Does_not_convert_incompatible_or_unknown_units" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regeneration_preserves_multiple_locked_batches_and_dinner_pair" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="08518466-2af0-d8e8-5da5-ae92771f8b40">
+      <Execution id="7c9a0fc7-ac28-41dc-ae10-3e877ec08c19" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests" name="Regeneration_preserves_multiple_locked_batches_and_dinner_pair" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.TenantImportModelTests.IngredientPriceHistory_UsesCanonicalSourceBatchIdAndNoShadowBatchId" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="5b1a1893-ed69-8ae1-05c7-9b05a8175bd1">
+      <Execution id="6991f3b2-0f43-451d-b3c3-d50fb50e5109" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.TenantImportModelTests" name="IngredientPriceHistory_UsesCanonicalSourceBatchIdAndNoShadowBatchId" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.ExcelImportHttpTests.Excel_import_is_authenticated_tenant_scoped_and_idempotent_across_two_households" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="e7c1dd9e-cc00-60c3-3bb0-0a16875f8de1">
+      <Execution id="3ce8f0f6-f295-43cf-acc1-b76b7e5226bd" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.ExcelImportHttpTests" name="Excel_import_is_authenticated_tenant_scoped_and_idempotent_across_two_households" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Rejects_negative_quantity" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="ad1af868-fc81-bc04-45e3-4ad7749c9a6f">
+      <Execution id="1f13b631-9e8b-497b-bce4-c6a5008b5f4d" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Rejects_negative_quantity" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.TenantImportModelTests.HouseholdSettings_UseTenantScopedKeysAndFilters" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="da019cf7-8a54-49fb-658b-f0a767dbc7fe">
+      <Execution id="06c51231-b513-49b3-9f39-74637561fe50" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.TenantImportModelTests" name="HouseholdSettings_UseTenantScopedKeysAndFilters" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests.Regenerates_unlocked_week_and_keeps_its_shape" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="2628bd1b-ca73-6d66-fe9f-d8af514ebef7">
+      <Execution id="bae85661-be55-456f-86f8-bc05f92978ee" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.MenuRegenerationSqlTests" name="Regenerates_unlocked_week_and_keeps_its_shape" />
+    </UnitTest>
+    <UnitTest name="FamilyRecipes.Api.Tests.UnitConversionTests.Converts_only_within_supported_dimensions(quantity: 2,5, from: &quot;кг&quot;, to: &quot;г&quot;, expected: 2500)" storage="c:\users\kasae\downloads\курсовая_никитап\familyrecipes.api.tests\bin\debug\net10.0\familyrecipes.api.tests.dll" id="4b01ec4f-b001-f5ba-5388-64a690c3f55e">
+      <Execution id="eab2b3af-ae4e-4bb8-a335-b1f6546025b8" />
+      <TestMethod codeBase="C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="FamilyRecipes.Api.Tests.UnitConversionTests" name="Converts_only_within_supported_dimensions" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a1d3ec39-533e-9afd-3bf7-14f5607ecd48" executionId="f1f4a0bc-2385-4139-945a-b308a29184d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e7c1dd9e-cc00-60c3-3bb0-0a16875f8de1" executionId="3ce8f0f6-f295-43cf-acc1-b76b7e5226bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd96dc3e-f55c-a210-b2b4-12537b9e29be" executionId="5c839c54-3420-43d0-bd37-e04cd595d1e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dd8db228-7491-7bf5-46a6-6d76035808ec" executionId="ca5931c7-9796-41eb-a3d2-d07da9c9bd24" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="417ae09b-e75b-050a-132e-21cf5d36105e" executionId="9bf5486a-821c-46be-a2a2-e98848fa4926" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8cc7684-fa66-3536-96f2-878306e84e1d" executionId="3662e3b7-cedb-42ee-9165-5cd31ba75e05" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="adfccc40-8d01-551a-a77c-2772d5842027" executionId="292b0f11-60ee-4748-ae6c-04375e377afb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e7ebd63-cc2d-3417-f963-a58529a0f456" executionId="9ece46ee-701d-47e9-9552-6b5ba1aee605" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65413bb9-cccd-f1ce-c02e-8989c07bd466" executionId="5588a9ca-b82b-47de-9e6e-6405de174eca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b1a1893-ed69-8ae1-05c7-9b05a8175bd1" executionId="6991f3b2-0f43-451d-b3c3-d50fb50e5109" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ad1af868-fc81-bc04-45e3-4ad7749c9a6f" executionId="1f13b631-9e8b-497b-bce4-c6a5008b5f4d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="69a456e1-42a0-cac4-705d-27347a9b4d0b" executionId="f66aef41-7e1f-4305-8b76-cf3f51fb68da" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="08518466-2af0-d8e8-5da5-ae92771f8b40" executionId="7c9a0fc7-ac28-41dc-ae10-3e877ec08c19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e27f517c-760a-0c80-d6b5-8b6ffa48e702" executionId="4fd9793e-0448-46c1-ac34-5191bc866993" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c267873-1717-09ae-0aa9-d4d689d96d3b" executionId="47d4efcd-1240-4103-8604-ca6f50ecc133" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="579e11dd-9fbf-fd88-513d-46acf2cbc667" executionId="a98bf6ea-fc0c-4e18-ad18-b838bb4268b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58190ced-f6b1-ea97-0085-61cf9db7fff5" executionId="cec82c29-c78d-4fa4-9c2c-3a0087f73ae7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6434d732-3a01-2f0a-ccdd-6cdee20905c7" executionId="edd8f25f-f610-4149-9158-e748b1d2636a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="160f10ea-fb4f-aa7a-2094-b9afb1beab00" executionId="519d5bc4-7226-439e-bab6-2bb3734eb6a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a2a46eb-f66b-da73-671b-79d98b50ea28" executionId="21c8ac79-be33-4cb8-a2f0-f9afc3523437" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="168bfb89-345d-8c66-3138-290cf3ab1752" executionId="edc700f3-cc16-432a-a2ff-cc1a145a68c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2628bd1b-ca73-6d66-fe9f-d8af514ebef7" executionId="bae85661-be55-456f-86f8-bc05f92978ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="63e4be64-490f-377c-de1e-dd844f1e81b5" executionId="e8d12188-8906-41fd-9d4f-9a7e8d1d937d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9b8cdfb7-8a70-d228-1c9e-b4bbb9470f4f" executionId="b466d900-2cfb-46aa-8b4e-c413654d604b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="192fab06-59d7-0ed5-b9cf-7ef9af7d871a" executionId="047792e0-f8dc-41df-835d-e5addec6b64b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b240a0e0-98b9-efbe-ac5f-70f37a80daa2" executionId="22be78aa-1ae3-4720-acdf-84f66f72354c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4b01ec4f-b001-f5ba-5388-64a690c3f55e" executionId="eab2b3af-ae4e-4bb8-a335-b1f6546025b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="da019cf7-8a54-49fb-658b-f0a767dbc7fe" executionId="06c51231-b513-49b3-9f39-74637561fe50" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="28" executed="28" passed="28" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: FamilyRecipes.Api.Tests&#xD;
+[xUnit.net 00:00:00.09]   Discovered:  FamilyRecipes.Api.Tests&#xD;
+[xUnit.net 00:00:00.11]   Starting:    FamilyRecipes.Api.Tests&#xD;
+TEST_DB_SCHEMA name=FamilyRecipes_TenantTests_FK tables=39 enabled_trusted_foreign_keys=49&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [s].[Value]&#xD;
+      FROM (&#xD;
+          SELECT CASE WHEN COL_LENGTH(N'dbo.SourceImportBatches',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.MenuEntries',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.ShoppingItems',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.DishIngredients',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.AppSettings',N'HouseholdId') IS NOT NULL AND OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NOT NULL THEN 1 ELSE 0 END AS [Value]&#xD;
+      ) AS [s]&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (10ms) [Parameters=[@NormalizeEmail='?' (Size = 160)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a0].[Id], [a0].[CreatedAt], [a0].[DisplayName], [a0].[Email], [a0].[IsActive], [a0].[PasswordHash], [h].[HouseholdId], [h].[UserId], [h].[JoinedAt], [h].[Role]&#xD;
+      FROM (&#xD;
+          SELECT TOP(1) [a].[Id], [a].[CreatedAt], [a].[DisplayName], [a].[Email], [a].[IsActive], [a].[PasswordHash]&#xD;
+          FROM [AppUsers] AS [a]&#xD;
+          WHERE [a].[Email] = @NormalizeEmail AND [a].[IsActive] = CAST(1 AS bit)&#xD;
+      ) AS [a0]&#xD;
+      LEFT JOIN [HouseholdMemberships] AS [h] ON [a0].[Id] = [h].[UserId]&#xD;
+      ORDER BY [a0].[Id], [h].[HouseholdId]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+warn: Microsoft.EntityFrameworkCore.Query[20504]&#xD;
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w =&gt; w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (10ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__CurrentHouseholdId='?' (DbType = Int32), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [r].[Id], [r].[Name], [r].[Description], [r].[CategoryId], [c].[Name], [r].[CookMinutes], [r].[Servings], [r].[Difficulty], [r].[Notes], [r].[PhotoPath], [r].[CreatedAt], [c].[CategoryID], [s].[Name], [s].[Quantity], [s].[Unit], [s].[Note], [s].[RecipeId], [s].[IngredientId], [s].[IngredientID0], [r2].[StepNumber], [r2].[StepText], [r2].[StepID]&#xD;
+      FROM [Recipes] AS [r]&#xD;
+      LEFT JOIN [Categories] AS [c] ON [r].[CategoryId] = [c].[CategoryID]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [i].[Name], [r0].[Quantity], [r0].[Unit], [r0].[Note], [r0].[RecipeId], [r0].[IngredientId], [i].[IngredientID] AS [IngredientID0], [r0].[HouseholdId]&#xD;
+          FROM [RecipeIngredients] AS [r0]&#xD;
+          INNER JOIN [Ingredients] AS [i] ON [r0].[IngredientId] = [i].[IngredientID]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r0].[HouseholdId] = @ef_filter__CurrentHouseholdId)&#xD;
+      ) AS [s] ON [r].[Id] = [s].[RecipeId] AND [r].[HouseholdId] = [s].[HouseholdId]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [r1].[StepNumber], [r1].[StepText], [r1].[StepID], [r1].[RecipeId], [r1].[HouseholdId]&#xD;
+          FROM [RecipeSteps] AS [r1]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r1].[HouseholdId] = @ef_filter__CurrentHouseholdId)&#xD;
+      ) AS [r2] ON [r].[Id] = [r2].[RecipeId] AND [r].[HouseholdId] = [r2].[HouseholdId]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r].[HouseholdId] = @ef_filter__p0)&#xD;
+      ORDER BY [r].[Id], [c].[CategoryID], [s].[RecipeId], [s].[IngredientId], [s].[IngredientID0], [r2].[StepNumber]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [s].[ListID], [s].[Title], [s].[CreatedAt], [s1].[id], [s1].[productName], [s1].[quantity], [s1].[unit], [s1].[isBought]&#xD;
+      FROM [ShoppingLists] AS [s]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [s0].[ItemID] AS [id], [s0].[Name] AS [productName], [s0].[Quantity] AS [quantity], [s0].[Unit] AS [unit], [s0].[IsChecked] AS [isBought], [s0].[ListID], [s0].[HouseholdId]&#xD;
+          FROM [ShoppingItems] AS [s0]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s0].[HouseholdId] = @ef_filter__p0)&#xD;
+      ) AS [s1] ON [s].[ListID] = [s1].[ListID] AND [s].[HouseholdId] = [s1].[HouseholdId]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)&#xD;
+      ORDER BY [s].[CreatedAt] DESC, [s].[ListID]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@input_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [Categories] AS [c]&#xD;
+              WHERE [c].[CategoryID] = @input_CategoryId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@names1='?' (Size = 120)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [i].[IngredientID], [i].[Name]&#xD;
+      FROM [Ingredients] AS [i]&#xD;
+      WHERE [i].[Name] = @names1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (Size = 120), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (DbType = DateTime2), @p4='?' (Size = 2000), @p5='?' (Size = 30), @p6='?' (DbType = Int32), @p7='?' (Size = 160), @p8='?' (Size = 4000), @p9='?' (Size = 500), @p10='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [Ingredients] ([Name])&#xD;
+      OUTPUT INSERTED.[IngredientID]&#xD;
+      VALUES (@p0);&#xD;
+      INSERT INTO [Recipes] ([CategoryId], [CookMinutes], [CreatedAt], [Description], [Difficulty], [HouseholdId], [Name], [Notes], [PhotoPath], [Servings])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@p11='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = Int32), @p14='?' (Size = 300), @p15='?' (Precision = 10) (Scale = 3) (DbType = Decimal), @p16='?' (Size = 30), @p17='?' (DbType = Int32), @p18='?' (Size = 1500), @p19='?' (DbType = Int32), @p20='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [RecipeIngredients] ([IngredientId], [RecipeId], [HouseholdId], [Note], [Quantity], [Unit])&#xD;
+      VALUES (@p11, @p12, @p13, @p14, @p15, @p16);&#xD;
+      INSERT INTO [RecipeSteps] ([HouseholdId], [StepText], [StepNumber], [RecipeId])&#xD;
+      OUTPUT INSERTED.[StepID]&#xD;
+      VALUES (@p17, @p18, @p19, @p20);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+warn: Microsoft.EntityFrameworkCore.Query[20504]&#xD;
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w =&gt; w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (8ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @id='?' (DbType = Int32), @ef_filter__CurrentHouseholdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [s].[Id], [s].[Name], [s].[Description], [s].[CategoryId], [s].[Name0], [s].[CookMinutes], [s].[Servings], [s].[Difficulty], [s].[Notes], [s].[PhotoPath], [s].[CreatedAt], [s].[CategoryID0], [s0].[Name], [s0].[Quantity], [s0].[Unit], [s0].[Note], [s0].[RecipeId], [s0].[IngredientId], [s0].[IngredientID0], [r2].[StepNumber], [r2].[StepText], [r2].[StepID]&#xD;
+      FROM (&#xD;
+          SELECT TOP(1) [r].[Id], [r].[Name], [r].[Description], [r].[CategoryId], [c].[Name] AS [Name0], [r].[CookMinutes], [r].[Servings], [r].[Difficulty], [r].[Notes], [r].[PhotoPath], [r].[CreatedAt], [c].[CategoryID] AS [CategoryID0], [r].[HouseholdId]&#xD;
+          FROM [Recipes] AS [r]&#xD;
+          LEFT JOIN [Categories] AS [c] ON [r].[CategoryId] = [c].[CategoryID]&#xD;
+          WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r].[HouseholdId] = @ef_filter__p0)) AND [r].[Id] = @id&#xD;
+      ) AS [s]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [i].[Name], [r0].[Quantity], [r0].[Unit], [r0].[Note], [r0].[RecipeId], [r0].[IngredientId], [i].[IngredientID] AS [IngredientID0], [r0].[HouseholdId]&#xD;
+          FROM [RecipeIngredients] AS [r0]&#xD;
+          INNER JOIN [Ingredients] AS [i] ON [r0].[IngredientId] = [i].[IngredientID]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r0].[HouseholdId] = @ef_filter__CurrentHouseholdId)&#xD;
+      ) AS [s0] ON [s].[Id] = [s0].[RecipeId] AND [s].[HouseholdId] = [s0].[HouseholdId]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [r1].[StepNumber], [r1].[StepText], [r1].[StepID], [r1].[RecipeId], [r1].[HouseholdId]&#xD;
+          FROM [RecipeSteps] AS [r1]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r1].[HouseholdId] = @ef_filter__CurrentHouseholdId)&#xD;
+      ) AS [r2] ON [s].[Id] = [r2].[RecipeId] AND [s].[HouseholdId] = [r2].[HouseholdId]&#xD;
+      ORDER BY [s].[Id], [s].[CategoryID0], [s0].[RecipeId], [s0].[IngredientId], [s0].[IngredientID0], [r2].[StepNumber]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @id='?' (DbType = Int32), @ef_filter__CurrentHouseholdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [s].[Id], [s].[Name], [s].[Description], [s].[CategoryId], [s].[Name0], [s].[CookMinutes], [s].[Servings], [s].[Difficulty], [s].[Notes], [s].[PhotoPath], [s].[CreatedAt], [s].[CategoryID0], [s0].[Name], [s0].[Quantity], [s0].[Unit], [s0].[Note], [s0].[RecipeId], [s0].[IngredientId], [s0].[IngredientID0], [r2].[StepNumber], [r2].[StepText], [r2].[StepID]&#xD;
+      FROM (&#xD;
+          SELECT TOP(1) [r].[Id], [r].[Name], [r].[Description], [r].[CategoryId], [c].[Name] AS [Name0], [r].[CookMinutes], [r].[Servings], [r].[Difficulty], [r].[Notes], [r].[PhotoPath], [r].[CreatedAt], [c].[CategoryID] AS [CategoryID0], [r].[HouseholdId]&#xD;
+          FROM [Recipes] AS [r]&#xD;
+          LEFT JOIN [Categories] AS [c] ON [r].[CategoryId] = [c].[CategoryID]&#xD;
+          WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r].[HouseholdId] = @ef_filter__p0)) AND [r].[Id] = @id&#xD;
+      ) AS [s]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [i].[Name], [r0].[Quantity], [r0].[Unit], [r0].[Note], [r0].[RecipeId], [r0].[IngredientId], [i].[IngredientID] AS [IngredientID0], [r0].[HouseholdId]&#xD;
+          FROM [RecipeIngredients] AS [r0]&#xD;
+          INNER JOIN [Ingredients] AS [i] ON [r0].[IngredientId] = [i].[IngredientID]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r0].[HouseholdId] = @ef_filter__CurrentHouseholdId)&#xD;
+      ) AS [s0] ON [s].[Id] = [s0].[RecipeId] AND [s].[HouseholdId] = [s0].[HouseholdId]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [r1].[StepNumber], [r1].[StepText], [r1].[StepID], [r1].[RecipeId], [r1].[HouseholdId]&#xD;
+          FROM [RecipeSteps] AS [r1]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r1].[HouseholdId] = @ef_filter__CurrentHouseholdId)&#xD;
+      ) AS [r2] ON [s].[Id] = [r2].[RecipeId] AND [s].[HouseholdId] = [r2].[HouseholdId]&#xD;
+      ORDER BY [s].[Id], [s].[CategoryID0], [s0].[RecipeId], [s0].[IngredientId], [s0].[IngredientID0], [r2].[StepNumber]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [r].[Id], [r].[CategoryId], [r].[CookMinutes], [r].[CreatedAt], [r].[Description], [r].[Difficulty], [r].[HouseholdId], [r].[Name], [r].[Notes], [r].[PhotoPath], [r].[Servings]&#xD;
+      FROM [Recipes] AS [r]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r].[HouseholdId] = @ef_filter__p0)) AND [r].[Id] = @p&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Int32), @p2='?' (Size = 120)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [ShoppingLists] ([CreatedAt], [HouseholdId], [Title])&#xD;
+      OUTPUT INSERTED.[ListID]&#xD;
+      VALUES (@p0, @p1, @p2);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [s1].[ListID], [s1].[CreatedAt], [s1].[HouseholdId], [s1].[Title], [s2].[ItemID], [s2].[HouseholdId], [s2].[IsChecked], [s2].[Name], [s2].[Quantity], [s2].[ListID], [s2].[Unit]&#xD;
+      FROM (&#xD;
+          SELECT TOP(1) [s].[ListID], [s].[CreatedAt], [s].[HouseholdId], [s].[Title]&#xD;
+          FROM [ShoppingLists] AS [s]&#xD;
+          WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[ListID] = @id&#xD;
+      ) AS [s1]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [s0].[ItemID], [s0].[HouseholdId], [s0].[IsChecked], [s0].[Name], [s0].[Quantity], [s0].[ListID], [s0].[Unit]&#xD;
+          FROM [ShoppingItems] AS [s0]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s0].[HouseholdId] = @ef_filter__p0)&#xD;
+      ) AS [s2] ON [s1].[ListID] = [s2].[ListID] AND [s1].[HouseholdId] = [s2].[HouseholdId]&#xD;
+      ORDER BY [s1].[ListID]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?' (Size = 120), @p3='?' (Precision = 10) (Scale = 3) (DbType = Decimal), @p4='?' (DbType = Int32), @p5='?' (Size = 30)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [ShoppingItems] ([HouseholdId], [IsChecked], [Name], [Quantity], [ListID], [Unit])&#xD;
+      OUTPUT INSERTED.[ItemID]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [s1].[ListID], [s1].[CreatedAt], [s1].[HouseholdId], [s1].[Title], [s2].[ItemID], [s2].[HouseholdId], [s2].[IsChecked], [s2].[Name], [s2].[Quantity], [s2].[ListID], [s2].[Unit]&#xD;
+      FROM (&#xD;
+          SELECT TOP(1) [s].[ListID], [s].[CreatedAt], [s].[HouseholdId], [s].[Title]&#xD;
+          FROM [ShoppingLists] AS [s]&#xD;
+          WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[ListID] = @id&#xD;
+      ) AS [s1]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [s0].[ItemID], [s0].[HouseholdId], [s0].[IsChecked], [s0].[Name], [s0].[Quantity], [s0].[ListID], [s0].[Unit]&#xD;
+          FROM [ShoppingItems] AS [s0]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s0].[HouseholdId] = @ef_filter__p0)&#xD;
+      ) AS [s2] ON [s1].[ListID] = [s2].[ListID] AND [s1].[HouseholdId] = [s2].[HouseholdId]&#xD;
+      ORDER BY [s1].[ListID]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [s].[ItemID], [s].[HouseholdId], [s].[IsChecked], [s].[Name], [s].[Quantity], [s].[ListID], [s].[Unit]&#xD;
+      FROM [ShoppingItems] AS [s]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[ItemID] = @p&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [s].[ItemID], [s].[HouseholdId], [s].[IsChecked], [s].[Name], [s].[Quantity], [s].[ListID], [s].[Unit]&#xD;
+      FROM [ShoppingItems] AS [s]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[ItemID] = @p&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [m].[Id], [m].[IsActive], [m].[Key], [m].[Name], [m].[SortOrder]&#xD;
+      FROM [MealTypes] AS [m]&#xD;
+      WHERE [m].[IsActive] = CAST(1 AS bit)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Int32), @p2='?' (DbType = Boolean), @p3='?' (Size = 120)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [FamilyMembers] ([CreatedAt], [HouseholdId], [IsActive], [Name])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32), @p7='?' (Precision = 10) (Scale = 3) (DbType = Decimal), @p8='?' (DbType = Int32), @p9='?' (DbType = Int32), @p10='?' (DbType = Int32), @p11='?' (Precision = 10) (Scale = 3) (DbType = Decimal), @p12='?' (DbType = Int32), @p13='?' (DbType = Int32), @p14='?' (DbType = Int32), @p15='?' (Precision = 10) (Scale = 3) (DbType = Decimal)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [FamilyMemberPortions] ([FamilyMemberId], [MealTypeId], [HouseholdId], [PortionGrams])&#xD;
+      VALUES (@p4, @p5, @p6, @p7),&#xD;
+      (@p8, @p9, @p10, @p11),&#xD;
+      (@p12, @p13, @p14, @p15);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [f].[Id], [f].[CreatedAt], [f].[HouseholdId], [f].[IsActive], [f].[Name]&#xD;
+      FROM [FamilyMembers] AS [f]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [f].[HouseholdId] = @ef_filter__p0)) AND [f].[Id] = @p&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Int32), @UserId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[HouseholdId] = @id AND [h].[UserId] = @UserId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Int32), @UserId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [h].[HouseholdId], [h].[UserId], [h].[JoinedAt], [h].[Role]&#xD;
+      FROM [HouseholdMemberships] AS [h]&#xD;
+      WHERE [h].[HouseholdId] = @id AND [h].[UserId] = @UserId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__CurrentHouseholdId='?' (DbType = Int32), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [r].[Id], [r].[Name], [r].[Description], [r].[CategoryId], [c].[Name], [r].[CookMinutes], [r].[Servings], [r].[Difficulty], [r].[Notes], [r].[PhotoPath], [r].[CreatedAt], [c].[CategoryID], [s].[Name], [s].[Quantity], [s].[Unit], [s].[Note], [s].[RecipeId], [s].[IngredientId], [s].[IngredientID0], [r2].[StepNumber], [r2].[StepText], [r2].[StepID]&#xD;
+      FROM [Recipes] AS [r]&#xD;
+      LEFT JOIN [Categories] AS [c] ON [r].[CategoryId] = [c].[CategoryID]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [i].[Name], [r0].[Quantity], [r0].[Unit], [r0].[Note], [r0].[RecipeId], [r0].[IngredientId], [i].[IngredientID] AS [IngredientID0], [r0].[HouseholdId]&#xD;
+          FROM [RecipeIngredients] AS [r0]&#xD;
+          INNER JOIN [Ingredients] AS [i] ON [r0].[IngredientId] = [i].[IngredientID]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r0].[HouseholdId] = @ef_filter__CurrentHouseholdId)&#xD;
+      ) AS [s] ON [r].[Id] = [s].[RecipeId] AND [r].[HouseholdId] = [s].[HouseholdId]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [r1].[StepNumber], [r1].[StepText], [r1].[StepID], [r1].[RecipeId], [r1].[HouseholdId]&#xD;
+          FROM [RecipeSteps] AS [r1]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r1].[HouseholdId] = @ef_filter__CurrentHouseholdId)&#xD;
+      ) AS [r2] ON [r].[Id] = [r2].[RecipeId] AND [r].[HouseholdId] = [r2].[HouseholdId]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r].[HouseholdId] = @ef_filter__p0)&#xD;
+      ORDER BY [r].[Id], [c].[CategoryID], [s].[RecipeId], [s].[IngredientId], [s].[IngredientID0], [r2].[StepNumber]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__CurrentHouseholdId='?' (DbType = Int32), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [r].[Id], [r].[Name], [r].[Description], [r].[CategoryId], [c].[Name], [r].[CookMinutes], [r].[Servings], [r].[Difficulty], [r].[Notes], [r].[PhotoPath], [r].[CreatedAt], [c].[CategoryID], [s].[Name], [s].[Quantity], [s].[Unit], [s].[Note], [s].[RecipeId], [s].[IngredientId], [s].[IngredientID0], [r2].[StepNumber], [r2].[StepText], [r2].[StepID]&#xD;
+      FROM [Recipes] AS [r]&#xD;
+      LEFT JOIN [Categories] AS [c] ON [r].[CategoryId] = [c].[CategoryID]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [i].[Name], [r0].[Quantity], [r0].[Unit], [r0].[Note], [r0].[RecipeId], [r0].[IngredientId], [i].[IngredientID] AS [IngredientID0], [r0].[HouseholdId]&#xD;
+          FROM [RecipeIngredients] AS [r0]&#xD;
+          INNER JOIN [Ingredients] AS [i] ON [r0].[IngredientId] = [i].[IngredientID]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r0].[HouseholdId] = @ef_filter__CurrentHouseholdId)&#xD;
+      ) AS [s] ON [r].[Id] = [s].[RecipeId] AND [r].[HouseholdId] = [s].[HouseholdId]&#xD;
+      LEFT JOIN (&#xD;
+          SELECT [r1].[StepNumber], [r1].[StepText], [r1].[StepID], [r1].[RecipeId], [r1].[HouseholdId]&#xD;
+          FROM [RecipeSteps] AS [r1]&#xD;
+          WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r1].[HouseholdId] = @ef_filter__CurrentHouseholdId)&#xD;
+      ) AS [r2] ON [r].[Id] = [r2].[RecipeId] AND [r].[HouseholdId] = [r2].[HouseholdId]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [r].[HouseholdId] = @ef_filter__p0)&#xD;
+      ORDER BY [r].[Id], [c].[CategoryID], [s].[RecipeId], [s].[IngredientId], [s].[IngredientID0], [r2].[StepNumber]&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [s].[Value]&#xD;
+      FROM (&#xD;
+          SELECT CASE WHEN COL_LENGTH(N'dbo.SourceImportBatches',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.MenuEntries',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.ShoppingItems',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.DishIngredients',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.AppSettings',N'HouseholdId') IS NOT NULL AND OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NOT NULL THEN 1 ELSE 0 END AS [Value]&#xD;
+      ) AS [s]&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api&#xD;
+warn: Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware[9]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.&#xD;
+warn: Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware[9]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.&#xD;
+warn: Microsoft.AspNetCore.Mvc.Filters.RequestSizeLimitFilter[1]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.&#xD;
+warn: Microsoft.AspNetCore.Mvc.Filters.RequestSizeLimitFilter[1]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']&#xD;
+      DECLARE @lockResult int; EXEC @lockResult=sys.sp_getapplock @Resource=@p0,@LockMode=N'Exclusive',@LockOwner=N'Transaction',@LockTimeout=15000; IF @lockResult&lt;0 THROW 58100,'Could not acquire the workbook import lock.',1;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @householdId='?' (DbType = Int32), @sourceFile='?' (Size = 260), @hash='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [s].[Id], [s].[HouseholdId], [s].[ImportedAt], [s].[Notes], [s].[SourceFile], [s].[SourceHash]&#xD;
+      FROM [SourceImportBatches] AS [s]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[HouseholdId] = @householdId AND [s].[SourceFile] = @sourceFile AND [s].[SourceHash] = @hash&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@categoryKeys1='?' (Size = 60), @categoryKeys2='?' (Size = 60), @categoryKeys3='?' (Size = 60), @categoryKeys4='?' (Size = 60)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [d].[Id], [d].[IsActive], [d].[Key], [d].[Name]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Key] IN (@categoryKeys1, @categoryKeys2, @categoryKeys3, @categoryKeys4)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 1000), @p3='?' (Size = 260), @p4='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [SourceImportBatches] ([HouseholdId], [ImportedAt], [Notes], [SourceFile], [SourceHash])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @names1='?' (Size = 160), @names2='?' (Size = 160), @names3='?' (Size = 160), @names4='?' (Size = 160)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [d].[Id], [d].[CaloriesPer100Grams], [d].[CarbohydratesPer100Grams], [d].[CategoryId], [d].[CookingLossPercent], [d].[CookingTime], [d].[DefaultPortionGrams], [d].[Description], [d].[FatPer100Grams], [d].[HouseholdId], [d].[IsActive], [d].[Name], [d].[ProteinPer100Grams], [d].[Source], [d].[Status]&#xD;
+      FROM [Dishes] AS [d]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [d].[HouseholdId] = @ef_filter__p0)) AND [d].[Name] IN (@names1, @names2, @names3, @names4)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @normalizedNames1='?' (Size = 150)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [i].[Id], [i].[AveragePrice], [i].[CategoryId], [i].[DefaultUnit], [i].[HouseholdId], [i].[IsActive], [i].[Name], [i].[PriceUnit]&#xD;
+      FROM [IngredientCatalog] AS [i]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [i].[HouseholdId] = @ef_filter__p0)) AND [i].[Name] = @normalizedNames1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [i].[Id], [i].[Name], [i].[SortOrder]&#xD;
+      FROM [IngredientCategories] AS [i]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (8ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (Size = 100), @p4='?' (Size = 1000), @p5='?' (DbType = Int32), @p6='?' (Size = 100), @p7='?' (DbType = Int32), @p8='?' (Size = 160), @p9='?' (DbType = Int32), @p10='?' (Size = 40), @p11='?' (DbType = Date), @p12='?' (Size = 300), @p13='?' (Size = 500), @p14='?' (Size = 8), @p15='?' (DbType = Int32), @p16='?' (Size = 100), @p17='?' (DbType = Int32), @p18='?' (Size = 160), @p19='?' (DbType = Int32), @p20='?' (Size = 40), @p21='?' (DbType = Date), @p22='?' (Size = 300), @p23='?' (Size = 500), @p24='?' (Size = 8), @p25='?' (DbType = Int32), @p26='?' (Size = 100), @p27='?' (DbType = Int32), @p28='?' (Size = 160), @p29='?' (DbType = Int32), @p30='?' (Size = 40), @p31='?' (DbType = Date), @p32='?' (Size = 300), @p33='?' (Size = 500), @p34='?' (Size = 8), @p35='?' (DbType = Int32), @p36='?' (Size = 100), @p37='?' (DbType = Int32), @p38='?' (Size = 160), @p39='?' (DbType = Int32), @p40='?' (Size = 40), @p41='?' (DbType = Date), @p42='?' (Size = 300), @p43='?' (Size = 500), @p44='?' (Size = 8), @p45='?' (DbType = Int32), @p46='?' (Size = 100), @p47='?' (DbType = Int32), @p48='?' (Precision = 14) (Scale = 2) (DbType = Decimal), @p49='?' (Size = 120), @p50='?' (Size = 100), @p51='?' (DbType = Int32), @p52='?' (Size = 180), @p53='?' (Precision = 12) (Scale = 3) (DbType = Decimal), @p54='?' (Size = 80), @p55='?' (DbType = Int32), @p56='?' (Size = 30), @p57='?' (Precision = 12) (Scale = 4) (DbType = Decimal), @p58='?' (Size = 100), @p59='?' (DbType = Int32), @p60='?' (DbType = Int32), @p61='?' (Size = 180), @p62='?' (Size = 300), @p63='?' (Size = 100), @p64='?' (DbType = Int32), @p65='?' (Size = 100), @p66='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [DishSourceCompositions] ([BatchId], [DishId], [HouseholdId], [PreparationTimeText], [RawComposition], [SourceRow], [Worksheet])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);&#xD;
+      MERGE [ImportedMenuSchedule] USING (&#xD;
+      VALUES (@p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, 0),&#xD;
+      (@p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, 1),&#xD;
+      (@p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35, @p36, 2),&#xD;
+      (@p37, @p38, @p39, @p40, @p41, @p42, @p43, @p44, @p45, @p46, 3)) AS i ([BatchId], [DishName], [HouseholdId], [MealTypeKey], [PlannedDate], [PreparationNote], [RawText], [SourceColumn], [SourceRow], [Worksheet], _Position) ON 1=0&#xD;
+      WHEN NOT MATCHED THEN&#xD;
+      INSERT ([BatchId], [DishName], [HouseholdId], [MealTypeKey], [PlannedDate], [PreparationNote], [RawText], [SourceColumn], [SourceRow], [Worksheet])&#xD;
+      VALUES (i.[BatchId], i.[DishName], i.[HouseholdId], i.[MealTypeKey], i.[PlannedDate], i.[PreparationNote], i.[RawText], i.[SourceColumn], i.[SourceRow], i.[Worksheet])&#xD;
+      OUTPUT INSERTED.[Id], i._Position;&#xD;
+      INSERT INTO [ImportedShoppingReferences] ([BatchId], [CalculatedLineTotal], [Category], [Formula], [HouseholdId], [ProductName], [Quantity], [RawQuantity], [SourceRow], [Unit], [UnitPrice], [Worksheet])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p47, @p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55, @p56, @p57, @p58);&#xD;
+      INSERT INTO [ImportedWeeklyShoppingItems] ([BatchId], [HouseholdId], [ProductName], [Purpose], [QuantityText], [SourceRow], [WeekLabel], [WeekNumber])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p59, @p60, @p61, @p62, @p63, @p64, @p65, @p66);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (Precision = 12) (Scale = 4) (DbType = Decimal), @p3='?' (Size = 50), @p4='?' (Size = 30), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32), @p7='?' (Size = 100)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [IngredientPriceHistory] ([HouseholdId], [IngredientId], [Price], [PricePeriod], [PriceUnit], [SourceBatchId], [SourceRow], [SourceSheet])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (190ms) [Parameters=[@p0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']&#xD;
+      DECLARE @lockResult int; EXEC @lockResult=sys.sp_getapplock @Resource=@p0,@LockMode=N'Exclusive',@LockOwner=N'Transaction',@LockTimeout=15000; IF @lockResult&lt;0 THROW 58100,'Could not acquire the workbook import lock.',1;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @householdId='?' (DbType = Int32), @sourceFile='?' (Size = 260), @hash='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [s].[Id], [s].[HouseholdId], [s].[ImportedAt], [s].[Notes], [s].[SourceFile], [s].[SourceHash]&#xD;
+      FROM [SourceImportBatches] AS [s]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[HouseholdId] = @householdId AND [s].[SourceFile] = @sourceFile AND [s].[SourceHash] = @hash&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [s].[Value]&#xD;
+      FROM (&#xD;
+          SELECT CASE WHEN COL_LENGTH(N'dbo.SourceImportBatches',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.MenuEntries',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.ShoppingItems',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.DishIngredients',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.AppSettings',N'HouseholdId') IS NOT NULL AND OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NOT NULL THEN 1 ELSE 0 END AS [Value]&#xD;
+      ) AS [s]&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [s].[Id] AS [id], [s].[SourceFile] AS [sourceFile], [s].[SourceHash] AS [sourceHash], [s].[ImportedAt] AS [importedAt], [s].[Notes] AS [notes]&#xD;
+      FROM [SourceImportBatches] AS [s]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)&#xD;
+      ORDER BY [s].[ImportedAt] DESC&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [s].[Id] AS [id], [s].[SourceFile] AS [sourceFile], [s].[SourceHash] AS [sourceHash], [s].[ImportedAt] AS [importedAt], [s].[Notes] AS [notes]&#xD;
+      FROM [SourceImportBatches] AS [s]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)&#xD;
+      ORDER BY [s].[ImportedAt] DESC&#xD;
+warn: Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware[9]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.&#xD;
+warn: Microsoft.AspNetCore.Mvc.Filters.RequestSizeLimitFilter[1]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']&#xD;
+      DECLARE @lockResult int; EXEC @lockResult=sys.sp_getapplock @Resource=@p0,@LockMode=N'Exclusive',@LockOwner=N'Transaction',@LockTimeout=15000; IF @lockResult&lt;0 THROW 58100,'Could not acquire the workbook import lock.',1;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @householdId='?' (DbType = Int32), @sourceFile='?' (Size = 260), @hash='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [s].[Id], [s].[HouseholdId], [s].[ImportedAt], [s].[Notes], [s].[SourceFile], [s].[SourceHash]&#xD;
+      FROM [SourceImportBatches] AS [s]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[HouseholdId] = @householdId AND [s].[SourceFile] = @sourceFile AND [s].[SourceHash] = @hash&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@categoryKeys1='?' (Size = 60), @categoryKeys2='?' (Size = 60), @categoryKeys3='?' (Size = 60), @categoryKeys4='?' (Size = 60)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [d].[Id], [d].[IsActive], [d].[Key], [d].[Name]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Key] IN (@categoryKeys1, @categoryKeys2, @categoryKeys3, @categoryKeys4)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 1000), @p3='?' (Size = 260), @p4='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [SourceImportBatches] ([HouseholdId], [ImportedAt], [Notes], [SourceFile], [SourceHash])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (7ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @names1='?' (Size = 160), @names2='?' (Size = 160), @names3='?' (Size = 160), @names4='?' (Size = 160)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [d].[Id], [d].[CaloriesPer100Grams], [d].[CarbohydratesPer100Grams], [d].[CategoryId], [d].[CookingLossPercent], [d].[CookingTime], [d].[DefaultPortionGrams], [d].[Description], [d].[FatPer100Grams], [d].[HouseholdId], [d].[IsActive], [d].[Name], [d].[ProteinPer100Grams], [d].[Source], [d].[Status]&#xD;
+      FROM [Dishes] AS [d]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [d].[HouseholdId] = @ef_filter__p0)) AND [d].[Name] IN (@names1, @names2, @names3, @names4)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @normalizedNames1='?' (Size = 150)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [i].[Id], [i].[AveragePrice], [i].[CategoryId], [i].[DefaultUnit], [i].[HouseholdId], [i].[IsActive], [i].[Name], [i].[PriceUnit]&#xD;
+      FROM [IngredientCatalog] AS [i]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [i].[HouseholdId] = @ef_filter__p0)) AND [i].[Name] = @normalizedNames1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [i].[Id], [i].[Name], [i].[SortOrder]&#xD;
+      FROM [IngredientCategories] AS [i]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (Size = 100), @p4='?' (Size = 1000), @p5='?' (DbType = Int32), @p6='?' (Size = 100), @p7='?' (DbType = Int32), @p8='?' (Size = 160), @p9='?' (DbType = Int32), @p10='?' (Size = 40), @p11='?' (DbType = Date), @p12='?' (Size = 300), @p13='?' (Size = 500), @p14='?' (Size = 8), @p15='?' (DbType = Int32), @p16='?' (Size = 100), @p17='?' (DbType = Int32), @p18='?' (Size = 160), @p19='?' (DbType = Int32), @p20='?' (Size = 40), @p21='?' (DbType = Date), @p22='?' (Size = 300), @p23='?' (Size = 500), @p24='?' (Size = 8), @p25='?' (DbType = Int32), @p26='?' (Size = 100), @p27='?' (DbType = Int32), @p28='?' (Size = 160), @p29='?' (DbType = Int32), @p30='?' (Size = 40), @p31='?' (DbType = Date), @p32='?' (Size = 300), @p33='?' (Size = 500), @p34='?' (Size = 8), @p35='?' (DbType = Int32), @p36='?' (Size = 100), @p37='?' (DbType = Int32), @p38='?' (Size = 160), @p39='?' (DbType = Int32), @p40='?' (Size = 40), @p41='?' (DbType = Date), @p42='?' (Size = 300), @p43='?' (Size = 500), @p44='?' (Size = 8), @p45='?' (DbType = Int32), @p46='?' (Size = 100), @p47='?' (DbType = Int32), @p48='?' (Precision = 14) (Scale = 2) (DbType = Decimal), @p49='?' (Size = 120), @p50='?' (Size = 100), @p51='?' (DbType = Int32), @p52='?' (Size = 180), @p53='?' (Precision = 12) (Scale = 3) (DbType = Decimal), @p54='?' (Size = 80), @p55='?' (DbType = Int32), @p56='?' (Size = 30), @p57='?' (Precision = 12) (Scale = 4) (DbType = Decimal), @p58='?' (Size = 100), @p59='?' (DbType = Int32), @p60='?' (DbType = Int32), @p61='?' (Size = 180), @p62='?' (Size = 300), @p63='?' (Size = 100), @p64='?' (DbType = Int32), @p65='?' (Size = 100), @p66='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [DishSourceCompositions] ([BatchId], [DishId], [HouseholdId], [PreparationTimeText], [RawComposition], [SourceRow], [Worksheet])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);&#xD;
+      MERGE [ImportedMenuSchedule] USING (&#xD;
+      VALUES (@p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, 0),&#xD;
+      (@p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, 1),&#xD;
+      (@p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35, @p36, 2),&#xD;
+      (@p37, @p38, @p39, @p40, @p41, @p42, @p43, @p44, @p45, @p46, 3)) AS i ([BatchId], [DishName], [HouseholdId], [MealTypeKey], [PlannedDate], [PreparationNote], [RawText], [SourceColumn], [SourceRow], [Worksheet], _Position) ON 1=0&#xD;
+      WHEN NOT MATCHED THEN&#xD;
+      INSERT ([BatchId], [DishName], [HouseholdId], [MealTypeKey], [PlannedDate], [PreparationNote], [RawText], [SourceColumn], [SourceRow], [Worksheet])&#xD;
+      VALUES (i.[BatchId], i.[DishName], i.[HouseholdId], i.[MealTypeKey], i.[PlannedDate], i.[PreparationNote], i.[RawText], i.[SourceColumn], i.[SourceRow], i.[Worksheet])&#xD;
+      OUTPUT INSERTED.[Id], i._Position;&#xD;
+      INSERT INTO [ImportedShoppingReferences] ([BatchId], [CalculatedLineTotal], [Category], [Formula], [HouseholdId], [ProductName], [Quantity], [RawQuantity], [SourceRow], [Unit], [UnitPrice], [Worksheet])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p47, @p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55, @p56, @p57, @p58);&#xD;
+      INSERT INTO [ImportedWeeklyShoppingItems] ([BatchId], [HouseholdId], [ProductName], [Purpose], [QuantityText], [SourceRow], [WeekLabel], [WeekNumber])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p59, @p60, @p61, @p62, @p63, @p64, @p65, @p66);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (Precision = 12) (Scale = 4) (DbType = Decimal), @p3='?' (Size = 50), @p4='?' (Size = 30), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32), @p7='?' (Size = 100)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [IngredientPriceHistory] ([HouseholdId], [IngredientId], [Price], [PricePeriod], [PriceUnit], [SourceBatchId], [SourceRow], [SourceSheet])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);&#xD;
+warn: Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware[9]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.&#xD;
+warn: Microsoft.AspNetCore.Mvc.Filters.RequestSizeLimitFilter[1]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']&#xD;
+      DECLARE @lockResult int; EXEC @lockResult=sys.sp_getapplock @Resource=@p0,@LockMode=N'Exclusive',@LockOwner=N'Transaction',@LockTimeout=15000; IF @lockResult&lt;0 THROW 58100,'Could not acquire the workbook import lock.',1;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @householdId='?' (DbType = Int32), @sourceFile='?' (Size = 260), @hash='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [s].[Id], [s].[HouseholdId], [s].[ImportedAt], [s].[Notes], [s].[SourceFile], [s].[SourceHash]&#xD;
+      FROM [SourceImportBatches] AS [s]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[HouseholdId] = @householdId AND [s].[SourceFile] = @sourceFile AND [s].[SourceHash] = @hash&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@categoryKeys1='?' (Size = 60), @categoryKeys2='?' (Size = 60), @categoryKeys3='?' (Size = 60), @categoryKeys4='?' (Size = 60)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [d].[Id], [d].[IsActive], [d].[Key], [d].[Name]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Key] IN (@categoryKeys1, @categoryKeys2, @categoryKeys3, @categoryKeys4)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 1000), @p3='?' (Size = 260), @p4='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [SourceImportBatches] ([HouseholdId], [ImportedAt], [Notes], [SourceFile], [SourceHash])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @names1='?' (Size = 160), @names2='?' (Size = 160), @names3='?' (Size = 160), @names4='?' (Size = 160)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [d].[Id], [d].[CaloriesPer100Grams], [d].[CarbohydratesPer100Grams], [d].[CategoryId], [d].[CookingLossPercent], [d].[CookingTime], [d].[DefaultPortionGrams], [d].[Description], [d].[FatPer100Grams], [d].[HouseholdId], [d].[IsActive], [d].[Name], [d].[ProteinPer100Grams], [d].[Source], [d].[Status]&#xD;
+      FROM [Dishes] AS [d]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [d].[HouseholdId] = @ef_filter__p0)) AND [d].[Name] IN (@names1, @names2, @names3, @names4)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @normalizedNames1='?' (Size = 150)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [i].[Id], [i].[AveragePrice], [i].[CategoryId], [i].[DefaultUnit], [i].[HouseholdId], [i].[IsActive], [i].[Name], [i].[PriceUnit]&#xD;
+      FROM [IngredientCatalog] AS [i]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [i].[HouseholdId] = @ef_filter__p0)) AND [i].[Name] = @normalizedNames1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [i].[Id], [i].[Name], [i].[SortOrder]&#xD;
+      FROM [IngredientCategories] AS [i]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (Size = 100), @p4='?' (Size = 1000), @p5='?' (DbType = Int32), @p6='?' (Size = 100), @p7='?' (DbType = Int32), @p8='?' (Size = 160), @p9='?' (DbType = Int32), @p10='?' (Size = 40), @p11='?' (DbType = Date), @p12='?' (Size = 300), @p13='?' (Size = 500), @p14='?' (Size = 8), @p15='?' (DbType = Int32), @p16='?' (Size = 100), @p17='?' (DbType = Int32), @p18='?' (Size = 160), @p19='?' (DbType = Int32), @p20='?' (Size = 40), @p21='?' (DbType = Date), @p22='?' (Size = 300), @p23='?' (Size = 500), @p24='?' (Size = 8), @p25='?' (DbType = Int32), @p26='?' (Size = 100), @p27='?' (DbType = Int32), @p28='?' (Size = 160), @p29='?' (DbType = Int32), @p30='?' (Size = 40), @p31='?' (DbType = Date), @p32='?' (Size = 300), @p33='?' (Size = 500), @p34='?' (Size = 8), @p35='?' (DbType = Int32), @p36='?' (Size = 100), @p37='?' (DbType = Int32), @p38='?' (Size = 160), @p39='?' (DbType = Int32), @p40='?' (Size = 40), @p41='?' (DbType = Date), @p42='?' (Size = 300), @p43='?' (Size = 500), @p44='?' (Size = 8), @p45='?' (DbType = Int32), @p46='?' (Size = 100), @p47='?' (DbType = Int32), @p48='?' (Precision = 14) (Scale = 2) (DbType = Decimal), @p49='?' (Size = 120), @p50='?' (Size = 100), @p51='?' (DbType = Int32), @p52='?' (Size = 180), @p53='?' (Precision = 12) (Scale = 3) (DbType = Decimal), @p54='?' (Size = 80), @p55='?' (DbType = Int32), @p56='?' (Size = 30), @p57='?' (Precision = 12) (Scale = 4) (DbType = Decimal), @p58='?' (Size = 100), @p59='?' (DbType = Int32), @p60='?' (DbType = Int32), @p61='?' (Size = 180), @p62='?' (Size = 300), @p63='?' (Size = 100), @p64='?' (DbType = Int32), @p65='?' (Size = 100), @p66='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [DishSourceCompositions] ([BatchId], [DishId], [HouseholdId], [PreparationTimeText], [RawComposition], [SourceRow], [Worksheet])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);&#xD;
+      MERGE [ImportedMenuSchedule] USING (&#xD;
+      VALUES (@p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, 0),&#xD;
+      (@p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, 1),&#xD;
+      (@p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35, @p36, 2),&#xD;
+      (@p37, @p38, @p39, @p40, @p41, @p42, @p43, @p44, @p45, @p46, 3)) AS i ([BatchId], [DishName], [HouseholdId], [MealTypeKey], [PlannedDate], [PreparationNote], [RawText], [SourceColumn], [SourceRow], [Worksheet], _Position) ON 1=0&#xD;
+      WHEN NOT MATCHED THEN&#xD;
+      INSERT ([BatchId], [DishName], [HouseholdId], [MealTypeKey], [PlannedDate], [PreparationNote], [RawText], [SourceColumn], [SourceRow], [Worksheet])&#xD;
+      VALUES (i.[BatchId], i.[DishName], i.[HouseholdId], i.[MealTypeKey], i.[PlannedDate], i.[PreparationNote], i.[RawText], i.[SourceColumn], i.[SourceRow], i.[Worksheet])&#xD;
+      OUTPUT INSERTED.[Id], i._Position;&#xD;
+      INSERT INTO [ImportedShoppingReferences] ([BatchId], [CalculatedLineTotal], [Category], [Formula], [HouseholdId], [ProductName], [Quantity], [RawQuantity], [SourceRow], [Unit], [UnitPrice], [Worksheet])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p47, @p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55, @p56, @p57, @p58);&#xD;
+      INSERT INTO [ImportedWeeklyShoppingItems] ([BatchId], [HouseholdId], [ProductName], [Purpose], [QuantityText], [SourceRow], [WeekLabel], [WeekNumber])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p59, @p60, @p61, @p62, @p63, @p64, @p65, @p66);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (Precision = 12) (Scale = 4) (DbType = Decimal), @p3='?' (Size = 50), @p4='?' (Size = 30), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32), @p7='?' (Size = 100)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [IngredientPriceHistory] ([HouseholdId], [IngredientId], [Price], [PricePeriod], [PriceUnit], [SourceBatchId], [SourceRow], [SourceSheet])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);&#xD;
+warn: Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware[9]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.&#xD;
+warn: Microsoft.AspNetCore.Mvc.Filters.RequestSizeLimitFilter[1]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']&#xD;
+      DECLARE @lockResult int; EXEC @lockResult=sys.sp_getapplock @Resource=@p0,@LockMode=N'Exclusive',@LockOwner=N'Transaction',@LockTimeout=15000; IF @lockResult&lt;0 THROW 58100,'Could not acquire the workbook import lock.',1;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @householdId='?' (DbType = Int32), @sourceFile='?' (Size = 260), @hash='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [s].[Id], [s].[HouseholdId], [s].[ImportedAt], [s].[Notes], [s].[SourceFile], [s].[SourceHash]&#xD;
+      FROM [SourceImportBatches] AS [s]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[HouseholdId] = @householdId AND [s].[SourceFile] = @sourceFile AND [s].[SourceHash] = @hash&#xD;
+warn: Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware[9]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.&#xD;
+warn: Microsoft.AspNetCore.Mvc.Filters.RequestSizeLimitFilter[1]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']&#xD;
+      DECLARE @lockResult int; EXEC @lockResult=sys.sp_getapplock @Resource=@p0,@LockMode=N'Exclusive',@LockOwner=N'Transaction',@LockTimeout=15000; IF @lockResult&lt;0 THROW 58100,'Could not acquire the workbook import lock.',1;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @householdId='?' (DbType = Int32), @sourceFile='?' (Size = 260), @hash='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [s].[Id], [s].[HouseholdId], [s].[ImportedAt], [s].[Notes], [s].[SourceFile], [s].[SourceHash]&#xD;
+      FROM [SourceImportBatches] AS [s]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[HouseholdId] = @householdId AND [s].[SourceFile] = @sourceFile AND [s].[SourceHash] = @hash&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [s].[Id], [s].[HouseholdId], [s].[ImportedAt], [s].[Notes], [s].[SourceFile], [s].[SourceHash]&#xD;
+      FROM [SourceImportBatches] AS [s]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[Id] = @id&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [s].[Value]&#xD;
+      FROM (&#xD;
+          SELECT CASE WHEN COL_LENGTH(N'dbo.SourceImportBatches',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.MenuEntries',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.ShoppingItems',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.DishIngredients',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.AppSettings',N'HouseholdId') IS NOT NULL AND OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NOT NULL THEN 1 ELSE 0 END AS [Value]&#xD;
+      ) AS [s]&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api&#xD;
+warn: Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware[9]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpMaxRequestBodySizeFeature.&#xD;
+warn: Microsoft.AspNetCore.Mvc.Filters.RequestSizeLimitFilter[1]&#xD;
+      A request body size limit could not be applied. This server does not support the IHttpRequestBodySizeFeature.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']&#xD;
+      DECLARE @lockResult int; EXEC @lockResult=sys.sp_getapplock @Resource=@p0,@LockMode=N'Exclusive',@LockOwner=N'Transaction',@LockTimeout=15000; IF @lockResult&lt;0 THROW 58100,'Could not acquire the workbook import lock.',1;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @householdId='?' (DbType = Int32), @sourceFile='?' (Size = 260), @hash='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [s].[Id], [s].[HouseholdId], [s].[ImportedAt], [s].[Notes], [s].[SourceFile], [s].[SourceHash]&#xD;
+      FROM [SourceImportBatches] AS [s]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [s].[HouseholdId] = @ef_filter__p0)) AND [s].[HouseholdId] = @householdId AND [s].[SourceFile] = @sourceFile AND [s].[SourceHash] = @hash&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@categoryKeys1='?' (Size = 60), @categoryKeys2='?' (Size = 60), @categoryKeys3='?' (Size = 60), @categoryKeys4='?' (Size = 60)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [d].[Id], [d].[IsActive], [d].[Key], [d].[Name]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Key] IN (@categoryKeys1, @categoryKeys2, @categoryKeys3, @categoryKeys4)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 1000), @p3='?' (Size = 260), @p4='?' (Size = 64)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [SourceImportBatches] ([HouseholdId], [ImportedAt], [Notes], [SourceFile], [SourceHash])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @names1='?' (Size = 160), @names2='?' (Size = 160), @names3='?' (Size = 160), @names4='?' (Size = 160)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [d].[Id], [d].[CaloriesPer100Grams], [d].[CarbohydratesPer100Grams], [d].[CategoryId], [d].[CookingLossPercent], [d].[CookingTime], [d].[DefaultPortionGrams], [d].[Description], [d].[FatPer100Grams], [d].[HouseholdId], [d].[IsActive], [d].[Name], [d].[ProteinPer100Grams], [d].[Source], [d].[Status]&#xD;
+      FROM [Dishes] AS [d]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [d].[HouseholdId] = @ef_filter__p0)) AND [d].[Name] IN (@names1, @names2, @names3, @names4)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@dish_CategoryId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [d].[Key]&#xD;
+      FROM [DishCategories] AS [d]&#xD;
+      WHERE [d].[Id] = @dish_CategoryId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @normalizedNames1='?' (Size = 150)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [i].[Id], [i].[AveragePrice], [i].[CategoryId], [i].[DefaultUnit], [i].[HouseholdId], [i].[IsActive], [i].[Name], [i].[PriceUnit]&#xD;
+      FROM [IngredientCatalog] AS [i]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [i].[HouseholdId] = @ef_filter__p0)) AND [i].[Name] = @normalizedNames1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [i].[Id], [i].[Name], [i].[SortOrder]&#xD;
+      FROM [IngredientCategories] AS [i]&#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]&#xD;
+      Failed executing DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (Size = 100), @p4='?' (Size = 1000), @p5='?' (DbType = Int32), @p6='?' (Size = 100), @p7='?' (DbType = Int32), @p8='?' (Size = 160), @p9='?' (DbType = Int32), @p10='?' (Size = 40), @p11='?' (DbType = Date), @p12='?' (Size = 300), @p13='?' (Size = 500), @p14='?' (Size = 8), @p15='?' (DbType = Int32), @p16='?' (Size = 100), @p17='?' (DbType = Int32), @p18='?' (Size = 160), @p19='?' (DbType = Int32), @p20='?' (Size = 40), @p21='?' (DbType = Date), @p22='?' (Size = 300), @p23='?' (Size = 500), @p24='?' (Size = 8), @p25='?' (DbType = Int32), @p26='?' (Size = 100), @p27='?' (DbType = Int32), @p28='?' (Size = 160), @p29='?' (DbType = Int32), @p30='?' (Size = 40), @p31='?' (DbType = Date), @p32='?' (Size = 300), @p33='?' (Size = 500), @p34='?' (Size = 8), @p35='?' (DbType = Int32), @p36='?' (Size = 100), @p37='?' (DbType = Int32), @p38='?' (Size = 160), @p39='?' (DbType = Int32), @p40='?' (Size = 40), @p41='?' (DbType = Date), @p42='?' (Size = 300), @p43='?' (Size = 500), @p44='?' (Size = 8), @p45='?' (DbType = Int32), @p46='?' (Size = 100), @p47='?' (DbType = Int32), @p48='?' (Precision = 14) (Scale = 2) (DbType = Decimal), @p49='?' (Size = 120), @p50='?' (Size = 100), @p51='?' (DbType = Int32), @p52='?' (Size = 180), @p53='?' (Precision = 12) (Scale = 3) (DbType = Decimal), @p54='?' (Size = 80), @p55='?' (DbType = Int32), @p56='?' (Size = 30), @p57='?' (Precision = 12) (Scale = 4) (DbType = Decimal), @p58='?' (Size = 100), @p59='?' (DbType = Int32), @p60='?' (DbType = Int32), @p61='?' (Size = 180), @p62='?' (Size = 300), @p63='?' (Size = 100), @p64='?' (DbType = Int32), @p65='?' (Size = 100), @p66='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [DishSourceCompositions] ([BatchId], [DishId], [HouseholdId], [PreparationTimeText], [RawComposition], [SourceRow], [Worksheet])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);&#xD;
+      MERGE [ImportedMenuSchedule] USING (&#xD;
+      VALUES (@p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, 0),&#xD;
+      (@p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, 1),&#xD;
+      (@p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35, @p36, 2),&#xD;
+      (@p37, @p38, @p39, @p40, @p41, @p42, @p43, @p44, @p45, @p46, 3)) AS i ([BatchId], [DishName], [HouseholdId], [MealTypeKey], [PlannedDate], [PreparationNote], [RawText], [SourceColumn], [SourceRow], [Worksheet], _Position) ON 1=0&#xD;
+      WHEN NOT MATCHED THEN&#xD;
+      INSERT ([BatchId], [DishName], [HouseholdId], [MealTypeKey], [PlannedDate], [PreparationNote], [RawText], [SourceColumn], [SourceRow], [Worksheet])&#xD;
+      VALUES (i.[BatchId], i.[DishName], i.[HouseholdId], i.[MealTypeKey], i.[PlannedDate], i.[PreparationNote], i.[RawText], i.[SourceColumn], i.[SourceRow], i.[Worksheet])&#xD;
+      OUTPUT INSERTED.[Id], i._Position;&#xD;
+      INSERT INTO [ImportedShoppingReferences] ([BatchId], [CalculatedLineTotal], [Category], [Formula], [HouseholdId], [ProductName], [Quantity], [RawQuantity], [SourceRow], [Unit], [UnitPrice], [Worksheet])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p47, @p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55, @p56, @p57, @p58);&#xD;
+      INSERT INTO [ImportedWeeklyShoppingItems] ([BatchId], [HouseholdId], [ProductName], [Purpose], [QuantityText], [SourceRow], [WeekLabel], [WeekNumber])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p59, @p60, @p61, @p62, @p63, @p64, @p65, @p66);&#xD;
+fail: Microsoft.EntityFrameworkCore.Update[10000]&#xD;
+      An exception occurred in the database while saving changes for context type 'FamilyRecipes.Api.Data.FamilyRecipesContext'.&#xD;
+      Microsoft.EntityFrameworkCore.DbUpdateException: Could not save changes because the target table has database triggers. Please configure your table accordingly, see https://aka.ms/efcore-docs-sqlserver-save-changes-and-output-clause for more information.&#xD;
+       ---&gt; Microsoft.Data.SqlClient.SqlException (0x80131904): The target table 'DishSourceCompositions' of the DML statement cannot have any enabled triggers if the statement contains an OUTPUT clause without INTO clause.&#xD;
+         at Microsoft.Data.SqlClient.SqlCommand.&lt;&gt;c.&lt;ExecuteDbDataReaderAsync&gt;b__195_0(Task`1 result)&#xD;
+         at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()&#xD;
+         at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+         at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+      ClientConnectionId:5c5eedb4-41f4-4d63-8e7f-12795d709097&#xD;
+      Error Number: 334, State: 1, Class: 16&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+      Microsoft.EntityFrameworkCore.DbUpdateException: Could not save changes because the target table has database triggers. Please configure your table accordingly, see https://aka.ms/efcore-docs-sqlserver-save-changes-and-output-clause for more information.&#xD;
+       ---&gt; Microsoft.Data.SqlClient.SqlException (0x80131904): The target table 'DishSourceCompositions' of the DML statement cannot have any enabled triggers if the statement contains an OUTPUT clause without INTO clause.&#xD;
+         at Microsoft.Data.SqlClient.SqlCommand.&lt;&gt;c.&lt;ExecuteDbDataReaderAsync&gt;b__195_0(Task`1 result)&#xD;
+         at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()&#xD;
+         at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+         at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+      ClientConnectionId:5c5eedb4-41f4-4d63-8e7f-12795d709097&#xD;
+      Error Number: 334, State: 1, Class: 16&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+fail: ApiExceptionHandler[0]&#xD;
+      Unhandled API request failed at /api/imports/excel&#xD;
+      Microsoft.EntityFrameworkCore.DbUpdateException: Could not save changes because the target table has database triggers. Please configure your table accordingly, see https://aka.ms/efcore-docs-sqlserver-save-changes-and-output-clause for more information.&#xD;
+       ---&gt; Microsoft.Data.SqlClient.SqlException (0x80131904): The target table 'DishSourceCompositions' of the DML statement cannot have any enabled triggers if the statement contains an OUTPUT clause without INTO clause.&#xD;
+         at Microsoft.Data.SqlClient.SqlCommand.&lt;&gt;c.&lt;ExecuteDbDataReaderAsync&gt;b__195_0(Task`1 result)&#xD;
+         at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()&#xD;
+         at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+         at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+      ClientConnectionId:5c5eedb4-41f4-4d63-8e7f-12795d709097&#xD;
+      Error Number: 334, State: 1, Class: 16&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at FamilyRecipes.Api.Services.ExcelWorkbookImportService.ImportAsync(Stream workbookStream, String suppliedFileName, CancellationToken ct) in C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api\Services\ExcelWorkbookImportService.cs:line 127&#xD;
+         at FamilyRecipes.Api.Services.ExcelWorkbookImportService.ImportAsync(Stream workbookStream, String suppliedFileName, CancellationToken ct) in C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api\Services\ExcelWorkbookImportService.cs:line 138&#xD;
+         at FamilyRecipes.Api.Controllers.ImportsController.ImportExcel(IFormFile file, CancellationToken ct) in C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api\Controllers\ImportsController.cs:line 21&#xD;
+         at FamilyRecipes.Api.Controllers.ImportsController.ImportExcel(IFormFile file, CancellationToken ct) in C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api\Controllers\ImportsController.cs:line 22&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeNextResourceFilter&gt;g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+         at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+         at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)&#xD;
+         at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)&#xD;
+         at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.&lt;Invoke&gt;g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)&#xD;
+fail: Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware[1]&#xD;
+      An unhandled exception has occurred while executing the request.&#xD;
+      Microsoft.EntityFrameworkCore.DbUpdateException: Could not save changes because the target table has database triggers. Please configure your table accordingly, see https://aka.ms/efcore-docs-sqlserver-save-changes-and-output-clause for more information.&#xD;
+       ---&gt; Microsoft.Data.SqlClient.SqlException (0x80131904): The target table 'DishSourceCompositions' of the DML statement cannot have any enabled triggers if the statement contains an OUTPUT clause without INTO clause.&#xD;
+         at Microsoft.Data.SqlClient.SqlCommand.&lt;&gt;c.&lt;ExecuteDbDataReaderAsync&gt;b__195_0(Task`1 result)&#xD;
+         at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()&#xD;
+         at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)&#xD;
+         at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task&amp; currentTaskSlot, Thread threadPoolThread)&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+      ClientConnectionId:5c5eedb4-41f4-4d63-8e7f-12795d709097&#xD;
+      Error Number: 334, State: 1, Class: 16&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at FamilyRecipes.Api.Services.ExcelWorkbookImportService.ImportAsync(Stream workbookStream, String suppliedFileName, CancellationToken ct) in C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api\Services\ExcelWorkbookImportService.cs:line 127&#xD;
+         at FamilyRecipes.Api.Services.ExcelWorkbookImportService.ImportAsync(Stream workbookStream, String suppliedFileName, CancellationToken ct) in C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api\Services\ExcelWorkbookImportService.cs:line 138&#xD;
+         at FamilyRecipes.Api.Controllers.ImportsController.ImportExcel(IFormFile file, CancellationToken ct) in C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api\Controllers\ImportsController.cs:line 21&#xD;
+         at FamilyRecipes.Api.Controllers.ImportsController.ImportExcel(IFormFile file, CancellationToken ct) in C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api\Controllers\ImportsController.cs:line 22&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeActionMethodAsync&gt;g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeNextActionFilterAsync&gt;g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.&lt;InvokeInnerFilterAsync&gt;g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeNextResourceFilter&gt;g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)&#xD;
+         at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)&#xD;
+         at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)&#xD;
+         at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)&#xD;
+         at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.&lt;Invoke&gt;g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(2) [s].[Value]&#xD;
+      FROM (&#xD;
+          SELECT CASE WHEN COL_LENGTH(N'dbo.SourceImportBatches',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.MenuEntries',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.ShoppingItems',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.DishIngredients',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.AppSettings',N'HouseholdId') IS NOT NULL AND OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NOT NULL THEN 1 ELSE 0 END AS [Value]&#xD;
+      ) AS [s]&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\kasae\Downloads\���ᮢ��_����⠏\FamilyRecipes.Api&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [m].[Id], [m].[IsActive], [m].[Key], [m].[Name], [m].[SortOrder]&#xD;
+      FROM [MealTypes] AS [m]&#xD;
+      ORDER BY [m].[SortOrder]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [m].[Id], [m].[IsActive], [m].[MaxMonthlyOccurrences], [m].[MealTypeId], [m].[PreparationDurationDays]&#xD;
+      FROM [MenuGenerationRules] AS [m]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [h].[Id], [h].[HouseholdId], [h].[IsActive], [h].[MaxMonthlyOccurrences], [h].[MealTypeId], [h].[PreparationDurationDays], [h].[UpdatedAt]&#xD;
+      FROM [HouseholdMenuGenerationRules] AS [h]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [h].[HouseholdId] = @ef_filter__p0)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [m].[Id], [m].[IsActive], [m].[Key], [m].[Name], [m].[SortOrder]&#xD;
+      FROM [MealTypes] AS [m]&#xD;
+      ORDER BY [m].[SortOrder]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [m].[Id], [m].[IsActive], [m].[MaxMonthlyOccurrences], [m].[MealTypeId], [m].[PreparationDurationDays]&#xD;
+      FROM [MenuGenerationRules] AS [m]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [h].[Id], [h].[HouseholdId], [h].[IsActive], [h].[MaxMonthlyOccurrences], [h].[MealTypeId], [h].[PreparationDurationDays], [h].[UpdatedAt]&#xD;
+      FROM [HouseholdMenuGenerationRules] AS [h]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [h].[HouseholdId] = @ef_filter__p0)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @p='?' (DbType = Int32), @p0='?' (Size = 80)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [a].[HouseholdId], [a].[Key], [a].[Value]&#xD;
+      FROM [AppSettings] AS [a]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [a].[HouseholdId] = @ef_filter__p0)) AND [a].[HouseholdId] = @p AND [a].[Key] = @p0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 80), @p2='?' (Size = 1000)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [AppSettings] ([HouseholdId], [Key], [Value])&#xD;
+      VALUES (@p0, @p1, @p2);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[HouseholdId], [a].[Key], [a].[Value]&#xD;
+      FROM [AppSettings] AS [a]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [a].[HouseholdId] = @ef_filter__p0)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [a].[HouseholdId], [a].[Key], [a].[Value]&#xD;
+      FROM [AppSettings] AS [a]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [a].[HouseholdId] = @ef_filter__p0)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@mealTypeId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [MealTypes] AS [m]&#xD;
+              WHERE [m].[Id] = @mealTypeId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32), @householdId='?' (DbType = Int32), @mealTypeId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [h].[Id], [h].[HouseholdId], [h].[IsActive], [h].[MaxMonthlyOccurrences], [h].[MealTypeId], [h].[PreparationDurationDays], [h].[UpdatedAt]&#xD;
+      FROM [HouseholdMenuGenerationRules] AS [h]&#xD;
+      WHERE (@ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [h].[HouseholdId] = @ef_filter__p0)) AND [h].[HouseholdId] = @householdId AND [h].[MealTypeId] = @mealTypeId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Boolean), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET IMPLICIT_TRANSACTIONS OFF;&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [HouseholdMenuGenerationRules] ([HouseholdId], [IsActive], [MaxMonthlyOccurrences], [MealTypeId], [PreparationDurationDays], [UpdatedAt])&#xD;
+      OUTPUT INSERTED.[Id]&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5);&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [m].[Id], [m].[IsActive], [m].[Key], [m].[Name], [m].[SortOrder]&#xD;
+      FROM [MealTypes] AS [m]&#xD;
+      ORDER BY [m].[SortOrder]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [m].[Id], [m].[IsActive], [m].[MaxMonthlyOccurrences], [m].[MealTypeId], [m].[PreparationDurationDays]&#xD;
+      FROM [MenuGenerationRules] AS [m]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [h].[Id], [h].[HouseholdId], [h].[IsActive], [h].[MaxMonthlyOccurrences], [h].[MealTypeId], [h].[PreparationDurationDays], [h].[UpdatedAt]&#xD;
+      FROM [HouseholdMenuGenerationRules] AS [h]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [h].[HouseholdId] = @ef_filter__p0)&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@userId='?' (DbType = Int32), @householdId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT CASE&#xD;
+          WHEN EXISTS (&#xD;
+              SELECT 1&#xD;
+              FROM [HouseholdMemberships] AS [h]&#xD;
+              WHERE [h].[UserId] = @userId AND [h].[HouseholdId] = @householdId) THEN CAST(1 AS bit)&#xD;
+          ELSE CAST(0 AS bit)&#xD;
+      END&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [m].[Id], [m].[IsActive], [m].[Key], [m].[Name], [m].[SortOrder]&#xD;
+      FROM [MealTypes] AS [m]&#xD;
+      ORDER BY [m].[SortOrder]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [m].[Id], [m].[IsActive], [m].[MaxMonthlyOccurrences], [m].[MealTypeId], [m].[PreparationDurationDays]&#xD;
+      FROM [MenuGenerationRules] AS [m]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (0ms) [Parameters=[@ef_filter__p1='?' (DbType = Boolean), @ef_filter__HasValue0='?' (DbType = Boolean), @ef_filter__p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [h].[Id], [h].[HouseholdId], [h].[IsActive], [h].[MaxMonthlyOccurrences], [h].[MealTypeId], [h].[PreparationDurationDays], [h].[UpdatedAt]&#xD;
+      FROM [HouseholdMenuGenerationRules] AS [h]&#xD;
+      WHERE @ef_filter__p1 = CAST(1 AS bit) OR (@ef_filter__HasValue0 = CAST(1 AS bit) AND [h].[HouseholdId] = @ef_filter__p0)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:04.18]   Finished:    FamilyRecipes.Api.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

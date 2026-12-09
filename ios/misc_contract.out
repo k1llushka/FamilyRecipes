@@ -1,0 +1,20 @@
+PASS GET /api/households :: (200, 1)
+    household keys: ['id', 'name', 'role']
+PASS GET /api/households/1/members :: 200
+    member keys: ['displayName', 'email', 'joinedAt', 'role', 'userId']
+PASS POST /api/households/{id}/invites :: (200, ['expiresAt', 'inviteToken'])
+PASS POST /api/households/invites/accept (bogus -> 4xx) :: (404, {'error': 'Приглашение недействительно или истекло.'})
+PASS POST /api/planning/pantry :: (200, {'id': 4, 'ingredientId': 1076, 'ingredient': None, 'quantity': 1.5, 'unit': 'Рі', 'updatedAt': '2026-12-09T10:57:11.2739196Z', 'expirationDate': '2026-12-12'})
+PASS PUT /api/planning/pantry/{id} :: 204
+PASS pantry GET reflects PUT (qty=4, no expiry) :: {'id': 4, 'ingredientId': 1076, 'ingredient': {'id': 1076, 'name': 'Абрикос', 'defaultUnit': 'Рі', 'averagePrice': None, 'priceUnit': None, 'categoryId': 7, 'category': None, 'isActive': True}, 'quantity': 4.0, 'unit': 'Рі', 'updatedAt': '2026-12-09T
+PASS DELETE /api/planning/pantry/{id} :: 204
+PASS GET /api/planning/ingredients/categories :: (200, 10)
+PASS PUT /api/planning/ingredients/{id}/category :: 204
+PASS GET settings/budget has currency :: (200, {'id': 1, 'monthlyBudget': 30000.0, 'weeklyBudget': 7000.0, 'currency': 'RUB', 'updatedAt': '2026-12-09T10:48:12.8777438'})
+PASS GET settings/nutrition has isCaloriesEnabled :: (200, ['carbohydratesTarget', 'dailyCalorieTarget', 'fatTarget', 'id', 'isCaloriesEnabled', 'isMacrosEnabled', 'proteinTarget', 'updatedAt'])
+PASS PUT /api/menu/rules/{mealTypeId} :: 204
+PASS POST /api/imports/excel route exists (invalid file -> 400) :: (400, '{"error":"Only an .xlsx workbook is supported."}')
+PASS GET /api/auth/me :: 200
+PASS POST /api/auth/refresh :: 200
+
+TOTAL=16 PASS=16 FAIL=0

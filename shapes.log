@@ -1,0 +1,57 @@
+[ApiController,Authorize,ServiceFilter(typeof(RequireActiveHouseholdFilter)),Route("api/imports")]
+public sealed class ImportsController(ExcelWorkbookImportService importer,FamilyRecipesContext db):ControllerBase
+{
+    [HttpPost("excel"),Consumes("multipart/form-data"),RequestSizeLimit(15_000_000)]
+    public async Task<IActionResult> ImportExcel(IFormFile? file,CancellationToken ct)
+    {
+        if(file is null||file.Length==0)return BadRequest(new{error="Прикрепите книгу Excel (.xlsx) в поле file."});
+        if(file.Length>15_000_000)return StatusCode(StatusCodes.Status413PayloadTooLarge,new{error="Размер книги превышает 15 МБ."});
+        if(!string.Equals(Path.GetExtension(file.FileName),".xlsx",StringComparison.OrdinalIgnoreCase))return BadRequest(new{error="Поддерживается только формат .xlsx."});
+        try
+        {
+            await using var stream=file.OpenReadStream();
+            var result=await importer.ImportAsync(stream,file.FileName,ct);
+            return result.AlreadyImported?Ok(result):CreatedAtAction(nameof(GetBatch),new{id=result.BatchId},result);
+        }
+        catch(UnauthorizedAccessException){return Forbid();}
+        catch(InvalidDataException ex){return BadRequest(new{error=ex.Message});}
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> List(CancellationToken ct)=>Ok(await db.SourceImportBatches.AsNoTracking().OrderByDescending(x=>x.ImportedAt)
+        .Select(x=>new{id=x.Id,sourceFile=x.SourceFile,sourceHash=x.SourceHash,importedAt=x.ImportedAt,notes=x.Notes}).ToListAsync(ct));
+
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> GetBatch(int id,CancellationToken ct)
+    {
+        var batch=await db.SourceImportBatches.AsNoTracking().FirstOrDefaultAsync(x=>x.Id==id,ct);
+        if(batch is null)return NotFound();
+        var schedule=await db.ImportedMenuSchedule.AsNoTracking().Where(x=>x.BatchId==id).OrderBy(x=>x.SourceRow).ThenBy(x=>x.SourceColumn).ToListAsync(ct);
+        var shopping=await db.ImportedShoppingReferences.AsNoTracking().Where(x=>x.BatchId==id).OrderBy(x=>x.SourceRow).ToListAsync(ct);
+        var weekly=await db.ImportedWeeklyShoppingItems.AsNoTracking().Where(x=>x.BatchId==id).OrderBy(x=>x.SourceRow).ToListAsync(ct);
+        return Ok(new{batch.Id,batch.SourceFile,batch.SourceHash,batch.ImportedAt,schedule,shopping,weekly});
+    }
+}
+=== households members ===
+    private int UserId => int.Parse(User.FindFirst("sub")!.Value);
+
+    [HttpGet]
+    public async Task<IActionResult> List(CancellationToken ct) => Ok(await db.HouseholdMemberships.AsNoTracking().Where(x => x.UserId == UserId).Include(x => x.Household).Select(x => new { id = x.HouseholdId, name = x.Household!.Name, role = x.Role }).ToListAsync(ct));
+
+    [HttpGet("{id:int}/members")]
+    public async Task<IActionResult> Members(int id, CancellationToken ct)
+    {
+        if (!await IsMember(id, ct)) return Forbid();
+        return Ok(await db.HouseholdMemberships.AsNoTracking().Where(x => x.HouseholdId == id).Include(x => x.User).Select(x => new { userId = x.UserId, email = x.User!.Email, displayName = x.User.DisplayName, role = x.Role, joinedAt = x.JoinedAt }).ToListAsync(ct));
+    }
+
+    [HttpPost]
+=== rules GET ===
+[ApiController,Route("api/menu")]
+[Microsoft.AspNetCore.Mvc.ServiceFilter(typeof(FamilyRecipes.Api.Services.RequireActiveHouseholdFilter))]
+public sealed class MenuController(FamilyRecipesContext db,MenuGenerationService generator,MenuRuleProvider ruleProvider):ControllerBase
+{
+    [HttpGet("rules")] public async Task<IActionResult> Rules(CancellationToken ct)=>Ok((await ruleProvider.LoadAsync(ct)).Values.OrderBy(x=>x.SortOrder).Select(x=>new{mealTypeId=x.MealTypeId,key=x.Key,name=x.Name,preparationDurationDays=x.PreparationDurationDays,maxMonthlyOccurrences=x.MaxMonthlyOccurrences,isActive=x.IsActive,isHouseholdOverride=x.IsHouseholdOverride}));
+    [HttpPut("rules/{mealTypeId:int}")] public async Task<IActionResult> UpdateRule(int mealTypeId,MenuGenerationRuleInput input,CancellationToken ct){if(input.PreparationDurationDays is <1 or >31||input.MaxMonthlyOccurrences is <1 or >31)return BadRequest(new{error="Длительность и месячный лимит должны быть от 1 до 31."});if(!await db.MealTypes.AnyAsync(x=>x.Id==mealTypeId,ct))return NotFound();var householdId=db.CurrentHouseholdId??throw new InvalidOperationException("Household context is required.");var row=await db.HouseholdMenuGenerationRules.FirstOrDefaultAsync(x=>x.HouseholdId==householdId&&x.MealTypeId==mealTypeId,ct);if(row is null){row=new HouseholdMenuGenerationRule{HouseholdId=householdId,MealTypeId=mealTypeId};db.HouseholdMenuGenerationRules.Add(row);}row.PreparationDurationDays=input.PreparationDurationDays;row.MaxMonthlyOccurrences=input.MaxMonthlyOccurrences;row.IsActive=input.IsActive;row.UpdatedAt=DateTime.UtcNow;await db.SaveChangesAsync(ct);return NoContent();}
+    [HttpPost("generate")] public async Task<IActionResult> Preview(GenerateMenuInput input,CancellationToken ct){try{return Ok(await generator.Preview(input.StartDate,input.EndDate,ct));}catch(MenuGenerationException e){return Conflict(new{error=e.Message});}}
+}

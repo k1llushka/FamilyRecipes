@@ -333,3 +333,4 @@ C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api\bin\C
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api\bin\CustomOutput\Debug\net10.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api\bin\CustomOutput\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api\bin\CustomOutput\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api\obj\Debug\net10.0\FamilyRecipes.Api.sourcelink.json

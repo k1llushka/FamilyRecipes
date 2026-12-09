@@ -1,0 +1,8 @@
+=== classifier refs ===
+./FamilyRecipes.Api/Controllers/PlanningShoppingController.cs:78:        var unit=IngredientClassifier.NormalizeUnit(input.Unit);
+./FamilyRecipes.Api/Controllers/PlanningShoppingController.cs:85:            var category=IngredientClassifier.Classify(name);
+./FamilyRecipes.Api/Services/IngredientClassifier.cs:11:public static class IngredientClassifier
+=== Note length check ===
+NULL
+
+(1 rows affected)

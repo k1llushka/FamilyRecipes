@@ -1,0 +1,21 @@
+=== rules ===
+Msg 207, Level 16, State 1, Server DESKTOP-V3GVIBO\SQLEXPRESS, Line 1
+Invalid column name 'MinRepeatDays'.
+Msg 207, Level 16, State 1, Server DESKTOP-V3GVIBO\SQLEXPRESS, Line 1
+Invalid column name 'MaxRepeatDays'.
+=== mealtypes ===
+1|Breakfast|Завтрак|1
+2|Lunch|Обед|1
+3|Dinner|Ужин|1
+=== members hh1 ===
+132|Amir|1
+133|Azaliya|1
+=== cat counts hh1 ===
+Выпечка|10
+Десерты|10
+Завтраки|15
+Закуски|10
+Напитки|8
+Общие блюда на ужин|20
+Салаты|15
+Супы|12

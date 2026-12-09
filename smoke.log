@@ -1,0 +1,20 @@
+PASS POST /api/auth/register :: (200, '')
+PASS GET /api/auth/me :: (200, {'id': 4, 'email': 'smoke20261209125309@test.local', 'displayName': 'Smoke', 'households': [{'id': 3, 'name': 'Smoke HH', 'role': 'Owner'}]})
+PASS GET /api/dishes/categories :: (200, 10)
+FAIL GET /api/dishes has Ready dishes with ingredients :: (200, 'total=0 ready=0 with_ing=0')
+PASS GET /api/family-members :: (200, [])
+PASS POST /api/family-members :: (201, {'id': 134, 'name': 'Smoke Adult', 'isActive': True})
+FAIL POST /api/menu/generate :: (409, '{"error":"В каталоге нет готовых активных блюд. Завершите рецепты (статус «Готово») и укажите массу порции."}')
+FAIL POST /api/menu-plans :: (409, '{"error":"В каталоге нет готовых активных блюд. Завершите рецепты (статус «Готово») и укажите массу порции."}')
+
+=== SUMMARY ===
+PASS	POST /api/auth/register
+PASS	GET /api/auth/me
+PASS	GET /api/dishes/categories
+FAIL	GET /api/dishes has Ready dishes with ingredients
+PASS	GET /api/family-members
+PASS	POST /api/family-members
+FAIL	POST /api/menu/generate
+FAIL	POST /api/menu-plans
+
+TOTAL=8 PASS=5 FAIL=3

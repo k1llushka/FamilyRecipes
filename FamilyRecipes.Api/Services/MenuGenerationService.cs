@@ -29,14 +29,20 @@ public sealed class MenuGenerationService(FamilyRecipesContext db, MenuRuleProvi
             if(values.Any(x=>x.Grams<=0)) throw new MenuGenerationException($"У каждого активного члена семьи задайте положительную порцию для приёма пищи {types[key].Name}.");
             return values.Select(x=>new PlannedMemberPortion(x.Id,x.Name,x.Grams)).ToList();
         }
-        var dishes=await db.Dishes.AsNoTracking().Include(x=>x.Category).Where(x=>x.IsActive).OrderBy(x=>x.Id).ToListAsync(ct);
-        if(dishes.Count==0) throw new MenuGenerationException("В каталоге нет активных блюд. Добавьте блюда в каталог.");
-        var byCategory=dishes.GroupBy(x=>x.Category?.Key??"CombinedDinners").ToDictionary(x=>x.Key,x=>x.ToList(),StringComparer.OrdinalIgnoreCase);
+        var dishes=await db.Dishes.AsNoTracking().Include(x=>x.Category).Where(x=>x.IsActive&&x.Status=="Ready"&&x.DefaultPortionGrams>0).OrderBy(x=>x.Id).ToListAsync(ct);
+        if(dishes.Count==0) throw new MenuGenerationException("В каталоге нет готовых активных блюд. Завершите рецепты (статус «Готово») и укажите массу порции.");
         List<Dish> Get(string key)
         {
-            var list=byCategory.GetValueOrDefault(key);
-            if(list is null || list.Count==0) return dishes;
-            return list;
+            var categoryNameMap = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["Breakfasts"] = new[] { "Breakfasts", "Завтраки" },
+                ["Soups"] = new[] { "Soups", "Супы", "Первые блюда" },
+                ["Mains"] = new[] { "Mains", "Вторые блюда", "Основное" },
+                ["Sides"] = new[] { "Sides", "Гарниры" },
+                ["CombinedDinners"] = new[] { "CombinedDinners", "Комплексные обеды/ужины", "Комплексные блюда", "Обеды", "Ужины" }
+            };
+            var validNames = categoryNameMap.GetValueOrDefault(key) ?? new[] { key };
+            return dishes.Where(x => x.Category != null && (validNames.Contains(x.Category.Key, StringComparer.OrdinalIgnoreCase) || validNames.Contains(x.Category.Name, StringComparer.OrdinalIgnoreCase))).ToList();
         }
         var countFrom=new DateOnly(start.Year,start.Month,1);var countTo=new DateOnly(end.Year,end.Month,DateTime.DaysInMonth(end.Year,end.Month));
         var existing=await db.MenuEntries.AsNoTracking().Include(x=>x.MenuPlan).Where(x=>x.MenuPlan!.Status=="Confirmed"&&x.Date>=countFrom&&x.Date<=countTo&&(excludePlanId==null||x.MenuPlanId!=excludePlanId)).Select(x=>new{x.DishId,x.Date,x.PreparationBatchId,x.GroupId,x.MenuPlanId}).ToListAsync(ct);

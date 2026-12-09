@@ -1,0 +1,15 @@
+=== ios tree ===
+ios/FamilyRecipes/APIClient.swift
+ios/FamilyRecipes/FamilyRecipesApp.swift
+ios/FamilyRecipes/Info.plist
+ios/FamilyRecipes/Models.swift
+ios/FamilyRecipes.xcodeproj/project.pbxproj
+=== sizes ===
+305 ios/FamilyRecipes/APIClient.swift
+126 ios/FamilyRecipes/FamilyRecipesApp.swift
+210 ios/FamilyRecipes/Models.swift
+=== xcodeproj ===
+total 8
+drwxr-xr-x 1 kasae 197609    0 Dec  5 12:09 .
+drwxr-xr-x 1 kasae 197609    0 Dec  5 12:09 ..
+-rw-r--r-- 1 kasae 197609 5577 Dec  5 12:09 project.pbxproj

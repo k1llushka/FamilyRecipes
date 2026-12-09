@@ -70,7 +70,6 @@ C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\appsettings.json
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.staticwebassets.runtime.json
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.staticwebassets.endpoints.json
-C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.exe
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\testhost.exe
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\xunit.runner.visualstudio.testadapter.dll
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\FamilyRecipes.Api.Tests.deps.json
@@ -515,3 +514,17 @@ C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.Mvc.Testing.dll
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.TestHost.dll
 C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Debug\net10.0\appsettings.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Debug\net10.0\FamilyRecipes.Api.deps.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Debug\net10.0\FamilyRecipes.Api.runtimeconfig.dev.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Debug\net10.0\FamilyRecipes.Api.runtimeconfig.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Debug\net10.0\FamilyRecipes.Api.staticwebassets.endpoints.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Debug\net10.0\FamilyRecipes.Api.staticwebassets.runtime.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Release\net10.0\appsettings.Development.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Release\net10.0\appsettings.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Release\net10.0\FamilyRecipes.Api.deps.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Release\net10.0\FamilyRecipes.Api.runtimeconfig.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Release\net10.0\FamilyRecipes.Api.staticwebassets.endpoints.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\bin\Debug\net10.0\bin\Release\net10.0\FamilyRecipes.Api.staticwebassets.runtime.json
+C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api.Tests\obj\Debug\net10.0\FamilyRecipes.Api.Tests.sourcelink.json

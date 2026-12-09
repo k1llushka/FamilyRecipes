@@ -111,12 +111,17 @@ public sealed class ExcelWorkbookImportService(FamilyRecipesContext db,TenantCon
         {
             var normalizedNames=pricedRows.Select(x=>(x.ProductName.Length>150?x.ProductName[..150]:x.ProductName).Trim()).Where(x=>!string.IsNullOrEmpty(x)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             foreach(var ingredient in await db.IngredientCatalog.Where(x=>normalizedNames.Contains(x.Name)).ToListAsync(ct))ingredients[ingredient.Name]=ingredient;
+            // Categories of the existing catalog rows are already set by the migrations; new rows are
+            // classified by name so the shopping list keeps working grouped by category.
+            var categoriesByName=(await db.IngredientCategories.AsNoTracking().ToListAsync(ct)).GroupBy(x=>x.Name).ToDictionary(g=>g.Key,g=>g.First());
             foreach(var name in normalizedNames)
             {
                 if(ingredients.ContainsKey(name))continue;
                 var sampleRow=pricedRows.First(x=>string.Equals((x.ProductName.Length>150?x.ProductName[..150]:x.ProductName).Trim(),name,StringComparison.OrdinalIgnoreCase));
                 var unit=sampleRow.Unit!;
                 var ingredient=new CatalogIngredient{Name=name,DefaultUnit=unit,AveragePrice=null,PriceUnit=null,IsActive=true};
+                var categoryName=IngredientClassifier.Classify(name);
+                if(categoryName is not null&&categoriesByName.TryGetValue(categoryName,out var category))ingredient.CategoryId=category.Id;
                 ingredients[name]=ingredient;db.IngredientCatalog.Add(ingredient);
             }
             await db.SaveChangesAsync(ct);

@@ -1,0 +1,24 @@
+=== last api-host.out ===
+          SELECT [i].[Name], [r0].[Quantity], [r0].[Unit], [r0].[Note], [r0].[RecipeId], [r0].[IngredientId], [i].[IngredientID] AS [IngredientID0]
+          FROM [RecipeIngredients] AS [r0]
+          INNER JOIN [Ingredients] AS [i] ON [r0].[IngredientId] = [i].[IngredientID]
+      ) AS [s] ON [r].[Id] = [s].[RecipeId]
+      LEFT JOIN [RecipeSteps] AS [r1] ON [r].[Id] = [r1].[RecipeId]
+      ORDER BY [r].[Id], [c].[CategoryID], [s].[RecipeId], [s].[IngredientId], [s].[IngredientID0], [r1].[StepNumber]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[CategoryID] AS [Id], [c].[Name], (
+          SELECT COUNT(*)
+          FROM [Recipes] AS [r]
+          WHERE [c].[CategoryID] = [r].[CategoryId]) AS [RecipeCount]
+      FROM [Categories] AS [c]
+      ORDER BY [c].[CategoryID]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [s].[ListID], [s].[Title], [s].[CreatedAt], [s0].[ItemID], [s0].[Name], [s0].[Quantity], [s0].[Unit], [s0].[IsChecked]
+      FROM [ShoppingLists] AS [s]
+      LEFT JOIN [ShoppingItems] AS [s0] ON [s].[ListID] = [s0].[ListID]
+      ORDER BY [s].[CreatedAt] DESC, [s].[ListID]
+=== users ===
+Msg 208, Level 16, State 1, Server DESKTOP-V3GVIBO\SQLEXPRESS, Line 1
+Invalid object name 'Users'.

@@ -1,0 +1,17 @@
+=== Dishes by household ===
+1|NeedsCompletion|130
+1|Ready|100
+=== MenuGenerationService messages ===
+10:public sealed class MenuGenerationException(string message):Exception(message);
+17:        if(end<start || end.DayNumber-start.DayNumber>30) throw new MenuGenerationException("Период должен быть от 1 до 31 дня.");
+20:        foreach(var key in new[]{"Breakfast","Lunch","Dinner"}) if(!types.ContainsKey(key)||!rules.TryGetValue(key,out var rule)||!rule.IsActive) throw new MenuGenerationException($"Не настроено активное правило или тип приёма пищи {key}.");
+22:        if(members.Count==0) throw new MenuGenerationException("Сначала добавьте активных членов семьи.");
+29:            if(values.Any(x=>x.Grams<=0)) throw new MenuGenerationException($"У каждого активного члена семьи задайте положительную порцию для приёма пищи {types[key].Name}.");
+33:        if(dishes.Count==0) throw new MenuGenerationException("В каталоге нет готовых активных блюд. Завершите рецепты (статус «Готово») и укажите массу порции.");
+69:        Dish Choose(List<Dish> options,DateOnly date,int duration,int max,string meal)=>options.FirstOrDefault(d=>CanFit(d,date,duration,max))??throw new MenuGenerationException($"Недостаточно готовых блюд для периода {date:yyyy-MM-dd} ({meal}) при месячн
+78:        var soupOptions=Get("Soups");if(soupOptions.Count==0)throw new MenuGenerationException("В категории «Супы» пока нет готовых активных блюд.");
+83:            if(pinned is not null){var pinnedBatch=result.Where(x=>x.Meal==types["Lunch"].Name&&(pinned.PreparationBatchId!=Guid.Empty?x.PreparationBatchId==pinned.PreparationBatchId:x.GroupId==pinned.GroupId&&x.DishId==pinned.DishId)).OrderBy(x=>x.Date).ToList();var expected=Math.Min(soupDuratio
+84:            if(result.Any(x=>x.Meal==types["Lunch"].Name&&x.Date>date&&x.Date<date.AddDays(soupDuration)))throw new MenuGenerationException("Заблокированная партия супа пересекает границу нового блока. Снимите блокировку с к�
+90:        if(combined.Count==0&&(mains.Count==0||sides.Count==0))throw new MenuGenerationException("Для ужина нужны готовые комплексные блюда либо готовые блюда категорий «Вторые блюда» и «Гарниры».");
+94:            if(pinned is not null){var pinnedGroup=result.Where(x=>x.Meal==types["Dinner"].Name&&x.GroupId==pinned.GroupId).OrderBy(x=>x.Date).ToList();var expected=Math.Min(durationDinner,end.DayNumber-date.DayNumber+1);if(pinnedGroup.Select(x=>x.Date).Distinct().Count()!=expected||Enumerable.Ra
+95:            if(result.Any(x=>x.Meal==types["Dinner"].Name&&x.Date>date&&x.Date<date.AddDays(durationDinner)))throw new MenuGenerationException("Заблокированная партия ужина пересекает границу нового блока. Снимите блокировку �
