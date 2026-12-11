@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 import Security
+import SwiftUI
 
 // MARK: - HTTP plumbing
 
@@ -74,10 +75,22 @@ enum ServerConfig {
         }
         #endif
         if let value = Bundle.main.object(forInfoDictionaryKey: "APIBaseURL") as? String,
-           let url = URL(string: value) {
+           let url = URL(string: value), !value.isEmpty {
             return url
         }
-        return URL(string: "http://localhost:5000/")!
+        #if targetEnvironment(simulator)
+        return URL(string: "http://127.0.0.1:5050/")!
+        #else
+        return URL(string: "http://192.168.0.6:5050/")!
+        #endif
+    }
+
+    static func url(for path: String) -> URL {
+        let cleanPath = path.hasPrefix("/") ? String(path.dropFirst()) : path
+        if let url = URL(string: cleanPath, relativeTo: baseURL)?.absoluteURL {
+            return url
+        }
+        return baseURL.appendingPathComponent(cleanPath)
     }
 }
 
@@ -150,6 +163,14 @@ final class AppModel: ObservableObject {
     var isOwner: Bool { role == "Owner" }
     var readyDishes: [Dish] { dishes.filter(\.isReady) }
     var activeMembers: [FamilyMember] { members.filter(\.isActive) }
+
+    var preferredScheme: ColorScheme? {
+        switch appearance {
+        case "light": return .light
+        case "dark": return .dark
+        default: return nil
+        }
+    }
 
     // MARK: Auth
 
@@ -454,20 +475,65 @@ final class AppModel: ObservableObject {
         }
     }
 
+    func bulkDeleteDishes(ids: [Int]) async {
+        guard !ids.isEmpty else { return }
+        await run("Удаляем выбранные блюда…") {
+            let res: BulkDeleteResponse = try await self.request(
+                "api/dishes/bulk-delete", method: "POST",
+                body: BulkDeleteDishesInput(dishIds: ids)
+            )
+            await self.loadAll()
+            self.flash("Удалено: \(res.deletedCount), в архиве: \(res.archivedCount)")
+        }
+    }
+
+    func clearAllDishes() async {
+        await run("Очищаем каталог блюд…") {
+            let res: BulkDeleteResponse = try await self.request(
+                "api/dishes/clear-all", method: "POST"
+            )
+            await self.loadAll()
+            self.flash("Каталог очищен. Удалено: \(res.deletedCount), в архиве: \(res.archivedCount)")
+        }
+    }
+
     // MARK: Shopping
 
-    func createShoppingList(name: String, plan: MenuPlanSummary) async {
-        await run("Считаем продукты…") {
+    func replaceEntryDish(planId: Int, entryId: Int, dishId: Int) async {
+        await run("Заменяем блюдо…") {
+            let _: EmptyResponse = try await self.request(
+                "api/menu-plans/\(planId)/entries/\(entryId)/replace", method: "POST",
+                body: ReplaceDishInput(dishId: dishId)
+            )
+            await self.loadPlan(planId)
+            self.flash("Блюдо заменено")
+        }
+    }
+
+    func createShoppingList(name: String, startDate: Date, endDate: Date, menuPlanId: Int?) async {
+        await run("Готовим список покупок…") {
+            let defaultName = menuPlanId != nil
+                ? "Покупки на \(Fmt.shortRange(startDate.apiDate, endDate.apiDate))"
+                : "Мой список покупок"
+            let finalName = name.trimmed.isEmpty ? defaultName : name.trimmed
             let list: PlanningList = try await self.request(
                 "api/planning/shopping-lists", method: "POST",
                 body: ShoppingListCreate(
-                    name: name.trimmed.isEmpty ? "Покупки на \(Fmt.shortRange(plan.startDate, plan.endDate))" : name.trimmed,
-                    startDate: plan.startDate, endDate: plan.endDate, menuPlanId: plan.id
+                    name: finalName,
+                    startDate: startDate.apiDate,
+                    endDate: endDate.apiDate,
+                    menuPlanId: menuPlanId
                 )
             )
             await self.loadAll()
             self.flash("Список «\(list.name)» готов")
         }
+    }
+
+    func createShoppingList(name: String, plan: MenuPlanSummary) async {
+        let start = Date.fromApi(plan.startDate) ?? Date()
+        let end = Date.fromApi(plan.endDate) ?? Date()
+        await createShoppingList(name: name, startDate: start, endDate: end, menuPlanId: plan.id)
     }
 
     func previewShopping(planId: Int, from: String, to: String) async -> ShoppingPreview? {
@@ -481,7 +547,7 @@ final class AppModel: ObservableObject {
         }
     }
 
-    func addManualItem(listId: Int, name: String, quantity: Decimal, unit: String) async {
+    func addManualItem(listId: Int, name: String, quantity: Decimal, unit: String, unitPrice: Decimal?) async {
         guard !name.trimmed.isEmpty, quantity > 0, !unit.trimmed.isEmpty else {
             error = "Заполните название, количество и единицу."
             return
@@ -489,10 +555,20 @@ final class AppModel: ObservableObject {
         await run(nil) {
             let _: PlanningListItem = try await self.request(
                 "api/planning/shopping-lists/\(listId)/items", method: "POST",
-                body: ManualShoppingItemInput(name: name.trimmed, quantity: quantity, unit: unit.trimmed)
+                body: ManualShoppingItemInput(name: name.trimmed, quantity: quantity, unit: unit.trimmed, unitPrice: unitPrice)
             )
             await self.loadAll()
             self.flash("Позиция добавлена")
+        }
+    }
+
+    func updateManualItem(_ item: PlanningListItem, listId: Int, name: String, quantity: Decimal, unit: String, unitPrice: Decimal?, purchased: Bool) async {
+        await run(nil) {
+            let _: EmptyResponse = try await self.request(
+                "api/planning/shopping-lists/\(listId)/items/\(item.id)", method: "PUT",
+                body: ManualShoppingItemUpdate(name: name.trimmed, quantity: quantity, unit: unit.trimmed, unitPrice: unitPrice, isPurchased: purchased)
+            )
+            await self.loadAll()
         }
     }
 
@@ -531,6 +607,32 @@ final class AppModel: ObservableObject {
         }
     }
 
+    func transferPurchasedToPantry(listId: Int) async {
+        guard let list = lists.first(where: { $0.id == listId }), let items = list.items else { return }
+        let purchased = items.filter { $0.isPurchased && $0.purchaseQuantity > 0 }
+        guard !purchased.isEmpty else {
+            flash("Нет новых купленных товаров для списания")
+            return
+        }
+        await run("Списываем в кладовую…") {
+            for item in purchased {
+                if let ingredientId = item.ingredientId {
+                    let _: PantryItem = try await self.request(
+                        "api/planning/pantry", method: "POST",
+                        body: PantryWrite(
+                            ingredientId: ingredientId,
+                            quantity: item.purchaseQuantity,
+                            unit: item.unit,
+                            expirationDate: nil
+                        )
+                    )
+                }
+            }
+            await self.loadAll()
+            self.flash("Купленные товары добавлены в кладовую")
+        }
+    }
+
     func deleteList(_ id: Int) async {
         await run(nil) {
             let _: EmptyResponse = try await self.request("api/planning/shopping-lists/\(id)", method: "DELETE")
@@ -541,7 +643,7 @@ final class AppModel: ObservableObject {
 
     func copyText(listId: Int) async -> String? {
         do {
-            let url = ServerConfig.baseURL.appendingPathComponent("api/planning/shopping-lists/\(listId)/copy-text")
+            let url = ServerConfig.url(for: "api/planning/shopping-lists/\(listId)/copy-text")
             var request = URLRequest(url: url)
             request.timeoutInterval = 30
             if let token = session?.accessToken {
@@ -659,7 +761,7 @@ final class AppModel: ObservableObject {
 
     func importExcel(fileName: String, data: Data) async {
         await run("Разбираем книгу…") {
-            var request = URLRequest(url: ServerConfig.baseURL.appendingPathComponent("api/imports/excel"))
+            var request = URLRequest(url: ServerConfig.url(for: "api/imports/excel"))
             request.httpMethod = "POST"
             request.timeoutInterval = 90
             guard let token = self.session?.accessToken else {
@@ -683,9 +785,7 @@ final class AppModel: ObservableObject {
                 throw HTTPFailure(status: 0, message: "Сервер не ответил.")
             }
             guard (200..<300).contains(http.statusCode) else {
-                let message = (try? self.decoder.decode(APIError.self, from: responseData).error)
-                    ?? String(data: responseData, encoding: .utf8)
-                    ?? "HTTP \(http.statusCode)"
+                let message = self.parseApiError(status: http.statusCode, data: responseData)
                 throw HTTPFailure(status: http.statusCode, message: message)
             }
             self.lastImport = try self.decoder.decode(ImportBatch.self, from: responseData)
@@ -768,8 +868,12 @@ final class AppModel: ObservableObject {
                 )
                 self.store(next)
                 return next
+            } catch let failure as HTTPFailure {
+                if [400, 401, 403].contains(failure.status) {
+                    self.clearSession()
+                }
+                return nil
             } catch {
-                self.clearSession()
                 return nil
             }
         }
@@ -780,7 +884,7 @@ final class AppModel: ObservableObject {
     }
 
     private func send<T: Decodable>(_ path: String, method: String = "GET", body: Encodable? = nil, token: String?) async throws -> T {
-        var request = URLRequest(url: ServerConfig.baseURL.appendingPathComponent(path))
+        var request = URLRequest(url: ServerConfig.url(for: path))
         request.httpMethod = method
         request.timeoutInterval = 30
         request.setValue("application/json", forHTTPHeaderField: "Accept")
@@ -789,18 +893,54 @@ final class AppModel: ObservableObject {
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.httpBody = try encoder.encode(AnyEncodable(body))
         }
-        let (data, response) = try await URLSession.shared.data(for: request)
-        guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await URLSession.shared.data(for: request)
+        } catch let urlError as URLError {
+            switch urlError.code {
+            case .timedOut:
+                throw HTTPFailure(status: 408, message: "Превышено время ожидания ответа от сервера (таймаут). Проверьте интернет-соединение.")
+            case .notConnectedToInternet, .networkConnectionLost:
+                throw HTTPFailure(status: 0, message: "Сетевое соединение потеряно. Проверьте подключение к сети.")
+            case .cannotConnectToHost, .cannotFindHost:
+                throw HTTPFailure(status: 0, message: "Не удалось подключиться к серверу. Убедитесь, что сервер запущен.")
+            default:
+                throw HTTPFailure(status: 0, message: "Ошибка сети: \(urlError.localizedDescription)")
+            }
+        } catch {
+            throw HTTPFailure(status: 0, message: error.localizedDescription)
+        }
+
+        guard let http = response as? HTTPURLResponse else {
+            throw HTTPFailure(status: 0, message: "Сервер вернул некорректный ответ.")
+        }
+
         guard (200..<300).contains(http.statusCode) else {
-            let message = (try? decoder.decode(APIError.self, from: data).error)
-                ?? String(data: data, encoding: .utf8)
-                ?? "HTTP \(http.statusCode)"
+            let message = parseApiError(status: http.statusCode, data: data)
             throw HTTPFailure(status: http.statusCode, message: message)
         }
+
         // Endpoints that answer 204/empty body: the caller asked for EmptyResponse, so no payload
         // is expected. Anything else must decode normally, so a broken contract fails loudly.
         if let empty = EmptyResponse() as? T { return empty }
         return try decoder.decode(T.self, from: data)
+    }
+
+    private func parseApiError(status: Int, data: Data) -> String {
+        if let err = try? decoder.decode(APIError.self, from: data), let message = err.message, !message.isEmpty {
+            return message
+        }
+        switch status {
+        case 400: return "Некорректные данные в запросе. Проверьте заполненные поля."
+        case 401: return "Сессия истекла. Войдите в аккаунт заново."
+        case 403: return "У вас нет доступа к этой информации или действию."
+        case 404: return "Запрошенный объект не найден."
+        case 409: return "Не удалось выполнить операцию из-за конфликта данных."
+        case 413: return "Файл слишком большой. Выберите файл меньшего размера."
+        case 500: return "Внутренняя ошибка сервера (500). Попробуйте позже."
+        default: return "Ошибка HTTP \(status)"
+        }
     }
 
     // MARK: Helpers

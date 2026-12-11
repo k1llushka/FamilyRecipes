@@ -28,6 +28,7 @@ struct FamilyRecipesApp: App {
 
 struct RootScreen: View {
     @EnvironmentObject private var model: AppModel
+    @State private var presentedError: String?
 
     var body: some View {
         Group {
@@ -39,10 +40,28 @@ struct RootScreen: View {
         }
         .animation(.easeInOut(duration: 0.25), value: model.isAuthenticated)
         .overlay(alignment: .bottom) { ToastOverlay() }
-        .alert("Не удалось выполнить", isPresented: errorBinding) {
-            Button("Понятно", role: .cancel) { model.error = nil }
+        .onChange(of: model.error) { _, error in
+            guard let error else { return }
+            Task { @MainActor in
+                await Task.yield()
+                presentedError = error
+            }
+        }
+        .alert("Не удалось выполнить", isPresented: Binding(
+            get: { presentedError != nil },
+            set: { isPresented in
+                if !isPresented {
+                    presentedError = nil
+                    clearModelErrorAfterUpdate()
+                }
+            }
+        )) {
+            Button("Понятно", role: .cancel) {
+                presentedError = nil
+                clearModelErrorAfterUpdate()
+            }
         } message: {
-            Text(model.error ?? "")
+            Text(presentedError ?? "")
         }
         .overlay {
             if let message = model.busyMessage {
@@ -51,9 +70,16 @@ struct RootScreen: View {
         }
     }
 
-    private var errorBinding: Binding<Bool> {
-        Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })
+    /// Alert bindings can be written while SwiftUI is updating the view tree.
+    /// Defer the published model change until that update has finished.
+    private func clearModelErrorAfterUpdate() {
+        Task { @MainActor in
+            await Task.yield()
+            model.error = nil
+        }
     }
+
+
 }
 
 struct BusyOverlay: View {

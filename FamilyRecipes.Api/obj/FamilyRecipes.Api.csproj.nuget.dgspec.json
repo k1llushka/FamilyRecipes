@@ -1,31 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\FamilyRecipes.Api\\FamilyRecipes.Api.csproj": {}
+    "/Users/kiluuu/FamilyRecipes/FamilyRecipes.Api/FamilyRecipes.Api.csproj": {}
   },
   "projects": {
-    "C:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\FamilyRecipes.Api\\FamilyRecipes.Api.csproj": {
+    "/Users/kiluuu/FamilyRecipes/FamilyRecipes.Api/FamilyRecipes.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\FamilyRecipes.Api\\FamilyRecipes.Api.csproj",
+        "projectUniqueName": "/Users/kiluuu/FamilyRecipes/FamilyRecipes.Api/FamilyRecipes.Api.csproj",
         "projectName": "FamilyRecipes.Api",
-        "projectPath": "C:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\FamilyRecipes.Api\\FamilyRecipes.Api.csproj",
-        "packagesPath": "C:\\Users\\kasae\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\FamilyRecipes.Api\\obj\\",
+        "projectPath": "/Users/kiluuu/FamilyRecipes/FamilyRecipes.Api/FamilyRecipes.Api.csproj",
+        "packagesPath": "/Users/kiluuu/.nuget/packages/",
+        "outputPath": "/Users/kiluuu/FamilyRecipes/FamilyRecipes.Api/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\kasae\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/Users/kiluuu/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -45,7 +39,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0": {
@@ -92,7 +86,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.300/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

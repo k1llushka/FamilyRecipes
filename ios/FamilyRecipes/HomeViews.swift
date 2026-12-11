@@ -425,7 +425,7 @@ struct HouseholdMembersView: View {
             } else {
                 ForEach(model.householdMembers) { member in
                     Card {
-                        IconRow(icon: member.role == "Owner" ? "crown.fill" : "person.fill",
+                        IconRow(icon: member.role == "Owner" ? "crown.field" : "person.fill",
                                 tint: member.role == "Owner" ? Theme.amber : Theme.sage,
                                 title: member.displayName,
                                 subtitle: member.email) {

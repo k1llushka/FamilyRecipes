@@ -54,7 +54,11 @@ struct PantryView: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
-            .background(Theme.card(.light), in: RoundedRectangle(cornerRadius: Theme.Radius.s))
+            .background(Theme.cardAlt(scheme), in: RoundedRectangle(cornerRadius: Theme.Radius.s, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.Radius.s, style: .continuous)
+                    .stroke(Theme.hairline(scheme), lineWidth: 1)
+            )
 
             if !categories.isEmpty {
                 FilterChips(items: categories, label: { $0 }, selection: $categoryFilter)
@@ -126,11 +130,13 @@ struct PantryView: View {
         .sheet(isPresented: $showAdd) {
             PantryEditor(item: nil)
                 .environmentObject(model)
+                .appSheetStyle()
                 .presentationDetents([.medium, .large])
         }
         .sheet(item: $editing) { item in
             PantryEditor(item: item)
                 .environmentObject(model)
+                .appSheetStyle()
                 .presentationDetents([.medium, .large])
         }
         .refreshable { await model.loadAll() }
@@ -202,7 +208,7 @@ struct PantryEditor: View {
                                     Divider().overlay(Theme.hairline(scheme))
                                 }
                             }
-                            .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: Theme.Radius.s))
+                            .background(Theme.cardAlt(scheme), in: RoundedRectangle(cornerRadius: Theme.Radius.s))
                         } else if let selected = selectedIngredient {
                             HStack {
                                 Pill(text: selected.name, color: Theme.sage, filled: true)
@@ -226,9 +232,11 @@ struct PantryEditor: View {
                             Text("Единица").font(Theme.caption(12)).foregroundStyle(.secondary)
                             TextField("г", text: $unit)
                                 .font(Theme.body(15))
+                                .foregroundStyle(.primary)
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 10)
-                                .background(RoundedRectangle(cornerRadius: Theme.Radius.s).fill(Color.primary.opacity(0.05)))
+                                .background(RoundedRectangle(cornerRadius: Theme.Radius.s).fill(Theme.cardAlt(scheme)))
+                                .overlay(RoundedRectangle(cornerRadius: Theme.Radius.s).stroke(Theme.hairline(scheme), lineWidth: 1))
                         }
                         .frame(width: 100)
                     }

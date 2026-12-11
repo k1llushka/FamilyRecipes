@@ -2,8 +2,24 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>APIBaseURL</key>
-	<string>http://localhost:5000/</string>
+	<string>http://192.168.0.6:5050/</string>
 	<key>CFBundleDisplayName</key>
 	<string>Семейные рецепты</string>
 	<key>CFBundleLocalizations</key>
@@ -13,19 +29,11 @@
 	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
-		<!-- The API is reached over plain HTTP on a LAN address during development.
-		     Cleartext is limited to local networking, so App Store review keeps the
-		     default ATS protection for the public internet. -->
+		<!-- The API is reached over plain HTTP on a LAN address during development. -->
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
-		<key>NSExceptionDomains</key>
-		<dict>
-			<key>localhost</key>
-			<dict>
-				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-				<true/>
-			</dict>
-		</dict>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Приложение подключается к вашему серверу FamilyRecipes в домашней сети.</string>

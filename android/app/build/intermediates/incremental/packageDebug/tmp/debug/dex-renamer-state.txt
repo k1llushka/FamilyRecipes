@@ -1,12 +1,12 @@
-#Sat Dec 05 17:06:12 MSK 2026
-base.0=C\:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
-base.1=C\:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
-base.2=C\:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\2\\classes.dex
-base.3=C\:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\4\\classes.dex
-base.4=C\:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\5\\classes.dex
-base.5=C\:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\android\\app\\build\\intermediates\\global_synthetics_dex\\debug\\generateDebugGlobalSynthetics\\classes.dex
-base.6=C\:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
-base.7=C\:\\Users\\kasae\\Downloads\\курсовая_НикитаП\\android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes3.dex
+#Fri Dec 11 13:38:18 MSK 2026
+base.0=/Users/kiluuu/FamilyRecipes/android/app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
+base.1=/Users/kiluuu/FamilyRecipes/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
+base.2=/Users/kiluuu/FamilyRecipes/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/2/classes.dex
+base.3=/Users/kiluuu/FamilyRecipes/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/4/classes.dex
+base.4=/Users/kiluuu/FamilyRecipes/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/5/classes.dex
+base.5=/Users/kiluuu/FamilyRecipes/android/app/build/intermediates/global_synthetics_dex/debug/generateDebugGlobalSynthetics/classes.dex
+base.6=/Users/kiluuu/FamilyRecipes/android/app/build/intermediates/dex/debug/mergeExtDexDebug/classes2.dex
+base.7=/Users/kiluuu/FamilyRecipes/android/app/build/intermediates/dex/debug/mergeExtDexDebug/classes3.dex
 path.0=classes.dex
 path.1=0/classes.dex
 path.2=2/classes.dex

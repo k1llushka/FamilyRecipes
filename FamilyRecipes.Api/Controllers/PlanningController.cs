@@ -32,12 +32,116 @@ public sealed class DishesController(FamilyRecipesContext db):ControllerBase
 {
     [HttpGet] public async Task<IActionResult> Get([FromQuery]int? categoryId,CancellationToken ct){var q=db.Dishes.AsNoTracking().Include(x=>x.Category).Include(x=>x.Ingredients).ThenInclude(x=>x.Ingredient).Include(x=>x.Steps).Where(x=>x.IsActive);if(categoryId.HasValue)q=q.Where(x=>x.CategoryId==categoryId);return Ok(await q.OrderBy(x=>x.CategoryId).ThenBy(x=>x.Name).Select(x=>new{id=x.Id,name=x.Name,categoryId=x.CategoryId,category=x.Category!.Name,description=x.Description,cookingTime=x.CookingTime,defaultPortionGrams=x.DefaultPortionGrams,cookingLossPercent=x.CookingLossPercent,status=x.Status,caloriesPer100Grams=x.CaloriesPer100Grams,proteinPer100Grams=x.ProteinPer100Grams,fatPer100Grams=x.FatPer100Grams,carbohydratesPer100Grams=x.CarbohydratesPer100Grams,isActive=x.IsActive,source=x.Source,ingredients=x.Ingredients.Select(i=>new{id=i.Id,ingredientId=i.IngredientId,name=i.Ingredient!.Name,quantity=i.Quantity,unit=i.Unit}),steps=x.Steps.OrderBy(st=>st.StepNumber).Select(st=>new{stepNumber=st.StepNumber,instruction=st.Instruction})}).ToListAsync(ct));}
     [HttpGet("categories")] public async Task<IActionResult> Categories(CancellationToken ct)=>Ok(await db.DishCategories.AsNoTracking().Where(x=>x.IsActive).OrderBy(x=>x.Id).ToListAsync(ct));
-    [HttpPost] public async Task<IActionResult> Create(DishInput input,CancellationToken ct){var error=Validate(input);if(error is not null)return BadRequest(new{error});if(!await db.DishCategories.AnyAsync(x=>x.Id==input.CategoryId,ct))return BadRequest(new{error="Неизвестная категория блюда."});await using var tx=await db.Database.BeginTransactionAsync(ct);var ingredients=input.Ingredients??[];var names=ingredients.Select(x=>x.Name.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();var known=await db.IngredientCatalog.Where(x=>names.Contains(x.Name)).ToListAsync(ct);var byName=known.ToDictionary(x=>x.Name,StringComparer.OrdinalIgnoreCase);var categoriesByName=(await db.IngredientCategories.AsNoTracking().ToListAsync(ct)).GroupBy(x=>x.Name).ToDictionary(g=>g.Key,g=>g.First());foreach(var item in ingredients){var key=item.Name.Trim();if(!byName.ContainsKey(key)){var ingredient=new CatalogIngredient{Name=key,DefaultUnit=item.Unit.Trim()};var categoryName=IngredientClassifier.Classify(key);if(categoryName is not null&&categoriesByName.TryGetValue(categoryName,out var category))ingredient.CategoryId=category.Id;db.IngredientCatalog.Add(ingredient);byName[key]=ingredient;}}await db.SaveChangesAsync(ct);var dish=new Dish{Name=input.Name.Trim(),CategoryId=input.CategoryId,Description=input.Description?.Trim(),CookingTime=input.CookingTime,DefaultPortionGrams=input.DefaultPortionGrams,CookingLossPercent=input.CookingLossPercent,Status=input.Status,IsActive=input.Status!="Inactive",CaloriesPer100Grams=input.CaloriesPer100Grams,ProteinPer100Grams=input.ProteinPer100Grams,FatPer100Grams=input.FatPer100Grams,CarbohydratesPer100Grams=input.CarbohydratesPer100Grams,Source=input.Source?.Trim(),Ingredients=ingredients.Select(x=>new DishIngredient{IngredientId=byName[x.Name.Trim()].Id,Quantity=x.Quantity,Unit=x.Unit.Trim()}).ToList(),Steps=(input.Steps??[]).Select((x,i)=>new DishStep{StepNumber=i+1,Instruction=x.Trim()}).ToList()};db.Dishes.Add(dish);await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return CreatedAtAction(nameof(Get),new{id=dish.Id},new{id=dish.Id,name=dish.Name,status=dish.Status});}
-    [HttpPut("{id:int}/recipe")] public async Task<IActionResult> UpdateRecipe(int id,DishInput input,CancellationToken ct){var error=Validate(input);if(error is not null)return BadRequest(new{error});if(!await db.DishCategories.AnyAsync(x=>x.Id==input.CategoryId,ct))return BadRequest(new{error="Неизвестная категория блюда."});var dish=await db.Dishes.Include(x=>x.Ingredients).Include(x=>x.Steps).FirstOrDefaultAsync(x=>x.Id==id,ct);if(dish is null)return NotFound();await using var tx=await db.Database.BeginTransactionAsync(ct);var ingredients=input.Ingredients??[];var names=ingredients.Select(x=>x.Name.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();var known=await db.IngredientCatalog.Where(x=>names.Contains(x.Name)).ToListAsync(ct);var byName=known.ToDictionary(x=>x.Name,StringComparer.OrdinalIgnoreCase);var categoriesByName=(await db.IngredientCategories.AsNoTracking().ToListAsync(ct)).GroupBy(x=>x.Name).ToDictionary(g=>g.Key,g=>g.First());foreach(var item in ingredients){var key=item.Name.Trim();if(!byName.ContainsKey(key)){var ingredient=new CatalogIngredient{Name=key,DefaultUnit=item.Unit.Trim()};var categoryName=IngredientClassifier.Classify(key);if(categoryName is not null&&categoriesByName.TryGetValue(categoryName,out var category))ingredient.CategoryId=category.Id;db.IngredientCatalog.Add(ingredient);byName[key]=ingredient;}}await db.SaveChangesAsync(ct);db.DishIngredients.RemoveRange(dish.Ingredients);db.DishSteps.RemoveRange(dish.Steps);await db.SaveChangesAsync(ct);dish.Name=input.Name.Trim();dish.CategoryId=input.CategoryId;dish.Description=input.Description?.Trim();dish.CookingTime=input.CookingTime;dish.DefaultPortionGrams=input.DefaultPortionGrams;dish.CookingLossPercent=input.CookingLossPercent;dish.Status=input.Status;dish.IsActive=input.Status!="Inactive";dish.Source=input.Source?.Trim();dish.CaloriesPer100Grams=input.CaloriesPer100Grams;dish.ProteinPer100Grams=input.ProteinPer100Grams;dish.FatPer100Grams=input.FatPer100Grams;dish.CarbohydratesPer100Grams=input.CarbohydratesPer100Grams;dish.Ingredients=ingredients.Select(x=>new DishIngredient{DishId=dish.Id,IngredientId=byName[x.Name.Trim()].Id,Quantity=x.Quantity,Unit=x.Unit.Trim()}).ToList();dish.Steps=(input.Steps??[]).Select((x,i)=>new DishStep{DishId=dish.Id,StepNumber=i+1,Instruction=x.Trim()}).ToList();await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return NoContent();}
+    [HttpPost] public async Task<IActionResult> Create(DishInput input,CancellationToken ct){var error=Validate(input);if(error is not null)return BadRequest(new{error});if(!await db.DishCategories.AnyAsync(x=>x.Id==input.CategoryId,ct))return BadRequest(new{error="Неизвестная категория блюда."});await using var tx=await db.Database.BeginTransactionAsync(ct);var ingredients=input.Ingredients??[];var names=ingredients.Select(x=>x.Name.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();var known=await db.IngredientCatalog.Where(x=>names.Contains(x.Name)).ToListAsync(ct);var byName=known.ToDictionary(x=>x.Name,StringComparer.OrdinalIgnoreCase);var categoriesByName=(await db.IngredientCategories.AsNoTracking().ToListAsync(ct)).GroupBy(x=>x.Name).ToDictionary(g=>g.Key,g=>g.First());foreach(var item in ingredients){var key=item.Name.Trim();if(!byName.ContainsKey(key)){var ingredient=new CatalogIngredient{HouseholdId=db.CurrentHouseholdId??throw new InvalidOperationException("Household context is required."),Name=key,DefaultUnit=item.Unit.Trim()};var categoryName=IngredientClassifier.Classify(key);if(categoryName is not null&&categoriesByName.TryGetValue(categoryName,out var category))ingredient.CategoryId=category.Id;db.IngredientCatalog.Add(ingredient);byName[key]=ingredient;}}await db.SaveChangesAsync(ct);var dish=new Dish{HouseholdId=db.CurrentHouseholdId??throw new InvalidOperationException("Household context is required."),Name=input.Name.Trim(),CategoryId=input.CategoryId,Description=input.Description?.Trim(),CookingTime=input.CookingTime,DefaultPortionGrams=input.DefaultPortionGrams,CookingLossPercent=input.CookingLossPercent,Status=input.Status,IsActive=input.Status!="Inactive",CaloriesPer100Grams=input.CaloriesPer100Grams,ProteinPer100Grams=input.ProteinPer100Grams,FatPer100Grams=input.FatPer100Grams,CarbohydratesPer100Grams=input.CarbohydratesPer100Grams,Source=input.Source?.Trim(),Ingredients=ingredients.Select(x=>new DishIngredient{Ingredient=byName[x.Name.Trim()],IngredientId=byName[x.Name.Trim()].Id,Quantity=x.Quantity,Unit=x.Unit.Trim()}).ToList(),Steps=(input.Steps??[]).Select((x,i)=>new DishStep{StepNumber=i+1,Instruction=x.Trim()}).ToList()};db.Dishes.Add(dish);await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return CreatedAtAction(nameof(Get),new{id=dish.Id},new{id=dish.Id,name=dish.Name,status=dish.Status});}
+    [HttpPut("{id:int}/recipe")] public async Task<IActionResult> UpdateRecipe(int id,DishInput input,CancellationToken ct){var error=Validate(input);if(error is not null)return BadRequest(new{error});if(!await db.DishCategories.AnyAsync(x=>x.Id==input.CategoryId,ct))return BadRequest(new{error="Неизвестная категория блюда."});var dish=await db.Dishes.Include(x=>x.Ingredients).Include(x=>x.Steps).FirstOrDefaultAsync(x=>x.Id==id,ct);if(dish is null)return NotFound();await using var tx=await db.Database.BeginTransactionAsync(ct);var ingredients=input.Ingredients??[];var names=ingredients.Select(x=>x.Name.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();var known=await db.IngredientCatalog.Where(x=>names.Contains(x.Name)).ToListAsync(ct);var byName=known.ToDictionary(x=>x.Name,StringComparer.OrdinalIgnoreCase);var categoriesByName=(await db.IngredientCategories.AsNoTracking().ToListAsync(ct)).GroupBy(x=>x.Name).ToDictionary(g=>g.Key,g=>g.First());foreach(var item in ingredients){var key=item.Name.Trim();if(!byName.ContainsKey(key)){var ingredient=new CatalogIngredient{HouseholdId=db.CurrentHouseholdId??throw new InvalidOperationException("Household context is required."),Name=key,DefaultUnit=item.Unit.Trim()};var categoryName=IngredientClassifier.Classify(key);if(categoryName is not null&&categoriesByName.TryGetValue(categoryName,out var category))ingredient.CategoryId=category.Id;db.IngredientCatalog.Add(ingredient);byName[key]=ingredient;}}await db.SaveChangesAsync(ct);db.DishIngredients.RemoveRange(dish.Ingredients);db.DishSteps.RemoveRange(dish.Steps);await db.SaveChangesAsync(ct);dish.Name=input.Name.Trim();dish.CategoryId=input.CategoryId;dish.Description=input.Description?.Trim();dish.CookingTime=input.CookingTime;dish.DefaultPortionGrams=input.DefaultPortionGrams;dish.CookingLossPercent=input.CookingLossPercent;dish.Status=input.Status;dish.IsActive=input.Status!="Inactive";dish.Source=input.Source?.Trim();dish.CaloriesPer100Grams=input.CaloriesPer100Grams;dish.ProteinPer100Grams=input.ProteinPer100Grams;dish.FatPer100Grams=input.FatPer100Grams;dish.CarbohydratesPer100Grams=input.CarbohydratesPer100Grams;dish.Ingredients=ingredients.Select(x=>new DishIngredient{DishId=dish.Id,Ingredient=byName[x.Name.Trim()],IngredientId=byName[x.Name.Trim()].Id,Quantity=x.Quantity,Unit=x.Unit.Trim()}).ToList();dish.Steps=(input.Steps??[]).Select((x,i)=>new DishStep{DishId=dish.Id,StepNumber=i+1,Instruction=x.Trim()}).ToList();await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return NoContent();}
     [HttpPut("{id:int}/status")] public async Task<IActionResult> SetStatus(int id,[FromBody]string status,CancellationToken ct){if(status is not ("Ready" or "NeedsCompletion" or "Inactive"))return BadRequest(new{error="Статус должен быть Ready, NeedsCompletion или Inactive."});var dish=await db.Dishes.Include(x=>x.Ingredients).Include(x=>x.Steps).FirstOrDefaultAsync(x=>x.Id==id,ct);if(dish is null)return NotFound();if(status=="Ready"&&(dish.DefaultPortionGrams is null or <=0||dish.Ingredients.Count==0||dish.Steps.Count==0))return Conflict(new{error="Для готового блюда нужны масса выхода, ингредиенты и технология приготовления."});dish.Status=status;dish.IsActive=status!="Inactive";await db.SaveChangesAsync(ct);return NoContent();}
-    [HttpDelete("{id:int}")] public async Task<IActionResult> Delete(int id,CancellationToken ct){var dish=await db.Dishes.FirstOrDefaultAsync(x=>x.Id==id,ct);if(dish is null)return NotFound();if(await db.MenuEntries.AnyAsync(x=>x.DishId==id,ct)){dish.Status="Inactive";dish.IsActive=false;await db.SaveChangesAsync(ct);return Ok(new{message="Блюдо перенесено в архив."});}db.Dishes.Remove(dish);await db.SaveChangesAsync(ct);return NoContent();}
+    private async Task<bool> IsReferencedAsync(int dishId, CancellationToken ct) =>
+        await db.MenuEntries.AnyAsync(x => x.DishId == dishId, ct) ||
+        await db.FamilyMemberDishPortions.AnyAsync(x => x.DishId == dishId, ct) ||
+        await db.DishSourceCompositions.AnyAsync(x => x.DishId == dishId, ct);
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id, CancellationToken ct)
+    {
+        try
+        {
+            var dish = await db.Dishes.Include(x => x.Ingredients).Include(x => x.Steps).FirstOrDefaultAsync(x => x.Id == id, ct);
+            if (dish is null) return NotFound();
+            if (await IsReferencedAsync(id, ct))
+            {
+                dish.Status = "Inactive";
+                dish.IsActive = false;
+                await db.SaveChangesAsync(ct);
+                return Ok(new { message = "Блюдо используется в меню или истории и перенесено в архив." });
+            }
+            db.DishIngredients.RemoveRange(dish.Ingredients);
+            db.DishSteps.RemoveRange(dish.Steps);
+            db.Dishes.Remove(dish);
+            await db.SaveChangesAsync(ct);
+            return NoContent();
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new { error = "Не удалось удалить блюдо: " + ex.Message });
+        }
+    }
+
+    [HttpPost("bulk-delete"), HttpDelete("bulk-delete")]
+    public async Task<IActionResult> BulkDelete([FromBody] BulkDeleteDishesInput input, CancellationToken ct)
+    {
+        var ids = input.DishIds ?? [];
+        if (ids.Count == 0) return BadRequest(new { error = "Укажите блюда для удаления." });
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        try
+        {
+            var householdDishes = await db.Dishes.Include(x => x.Ingredients).Include(x => x.Steps).Where(x => ids.Contains(x.Id)).ToListAsync(ct);
+            var deletedCount = 0;
+            var archivedCount = 0;
+            foreach (var dish in householdDishes)
+            {
+                if (await IsReferencedAsync(dish.Id, ct))
+                {
+                    dish.Status = "Inactive";
+                    dish.IsActive = false;
+                    archivedCount++;
+                }
+                else
+                {
+                    db.DishIngredients.RemoveRange(dish.Ingredients);
+                    db.DishSteps.RemoveRange(dish.Steps);
+                    db.Dishes.Remove(dish);
+                    deletedCount++;
+                }
+            }
+            await db.SaveChangesAsync(ct);
+            await tx.CommitAsync(ct);
+            return Ok(new { deletedCount, archivedCount, total = ids.Count });
+        }
+        catch (Exception ex)
+        {
+            await tx.RollbackAsync(ct);
+            return BadRequest(new { error = "Не удалось удалить выбранные блюда: " + ex.Message });
+        }
+    }
+
+    [HttpPost("clear-all"), HttpDelete("clear-all")]
+    public async Task<IActionResult> ClearAll(CancellationToken ct)
+    {
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        try
+        {
+            var allDishes = await db.Dishes.Include(x => x.Ingredients).Include(x => x.Steps).ToListAsync(ct);
+            var deletedCount = 0;
+            var archivedCount = 0;
+            foreach (var dish in allDishes)
+            {
+                if (await IsReferencedAsync(dish.Id, ct))
+                {
+                    dish.Status = "Inactive";
+                    dish.IsActive = false;
+                    archivedCount++;
+                }
+                else
+                {
+                    db.DishIngredients.RemoveRange(dish.Ingredients);
+                    db.DishSteps.RemoveRange(dish.Steps);
+                    db.Dishes.Remove(dish);
+                    deletedCount++;
+                }
+            }
+            await db.SaveChangesAsync(ct);
+            await tx.CommitAsync(ct);
+            return Ok(new { deletedCount, archivedCount, total = allDishes.Count });
+        }
+        catch (Exception ex)
+        {
+            await tx.RollbackAsync(ct);
+            return BadRequest(new { error = "Не удалось очистить каталог блюд: " + ex.Message });
+        }
+    }
     private static string? Validate(DishInput i){var ingredients=i.Ingredients??[];var steps=i.Steps??[];var badRecipe= i.DefaultPortionGrams is null or <=0||ingredients.Count==0||ingredients.Any(x=>string.IsNullOrWhiteSpace(x.Name)||x.Name.Length>150||x.Quantity<=0||string.IsNullOrWhiteSpace(x.Unit)||x.Unit.Length>30)||steps.Count==0||steps.Any(string.IsNullOrWhiteSpace)||steps.Any(x=>x.Length>1500);return string.IsNullOrWhiteSpace(i.Name)||i.Name.Length>160?"Название блюда обязательно и не длиннее 160 символов.":i.CookingTime<0?"Время приготовления не может быть отрицательным.":i.CookingLossPercent is <0 or >=100?"Потери при приготовлении задаются от 0 до 100%.":i.Status is not ("Ready" or "NeedsCompletion" or "Inactive")?"Неизвестный статус блюда.":i.Status=="Ready"&&badRecipe?"Для готового блюда нужны масса выхода, ингредиенты с количеством и единицами и технология приготовления.":ingredients.GroupBy(x=>x.Name.Trim().ToUpperInvariant()+"|"+x.Unit.Trim().ToUpperInvariant()).Any(g=>g.Count()>1)?"Одинаковые ингредиенты с одинаковыми единицами передайте одной строкой.":new[]{i.CaloriesPer100Grams,i.ProteinPer100Grams,i.FatPer100Grams,i.CarbohydratesPer100Grams}.Any(x=>x<0)?"Нутриентные значения не могут быть отрицательными.":null;}
 }
+public sealed record BulkDeleteDishesInput(List<int> DishIds);
 public sealed record DishIngredientInput(string Name,decimal Quantity,string Unit);
 public sealed record DishInput(string Name,int CategoryId,string? Description,int? CookingTime,decimal? DefaultPortionGrams,decimal? CaloriesPer100Grams,decimal? ProteinPer100Grams,decimal? FatPer100Grams,decimal? CarbohydratesPer100Grams,string? Source,List<DishIngredientInput>? Ingredients=null,List<string>? Steps=null,decimal? CookingLossPercent=null,string Status="NeedsCompletion");
 
@@ -139,7 +243,7 @@ public sealed class MenuPlansController(FamilyRecipesContext db,MenuGenerationSe
         return name;
     }
     /// <summary>Calling this endpoint is the user's explicit confirmation to persist a generated plan.</summary>
-    [HttpPost] public async Task<IActionResult> Create(CreateMenuInput input,CancellationToken ct){if(string.IsNullOrWhiteSpace(input.Name)||input.Name.Length>160)return BadRequest(new{error="Укажите название плана до 160 символов."});MenuPreview preview;try{preview=await generator.Preview(input.StartDate,input.EndDate,ct);}catch(MenuGenerationException e){return Conflict(new{error=e.Message});}await using var tx=await db.Database.BeginTransactionAsync(ct);var plan=new MenuPlan{Name=await UniqueNameAsync(input.Name,input.StartDate,input.EndDate,ct),StartDate=input.StartDate,EndDate=input.EndDate,Status="Confirmed",Entries=preview.Entries.Select(e=>new MenuEntry{Date=e.Date,MealTypeId=db.MealTypes.Where(t=>t.Name==e.Meal).Select(t=>t.Id).First(),DishId=e.DishId,PortionGramsPerPerson=e.PortionGramsPerPerson,PlannedServings=e.PlannedServings,GroupId=e.GroupId,PreparationBatchId=e.PreparationBatchId,IsReheated=e.IsReheated,IsLocked=e.IsLocked,MemberPortions=e.MemberPortions.Select(p=>new MenuEntryMemberPortion{FamilyMemberId=p.FamilyMemberId,PortionGrams=p.Grams}).ToList()}).ToList()};db.MenuPlans.Add(plan);await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return CreatedAtAction(nameof(Get),new{id=plan.Id},new{id=plan.Id,name=plan.Name,startDate=plan.StartDate,endDate=plan.EndDate,status=plan.Status,entries=preview.Entries});}
+    [HttpPost] public async Task<IActionResult> Create(CreateMenuInput input,CancellationToken ct){if(string.IsNullOrWhiteSpace(input.Name)||input.Name.Length>160)return BadRequest(new{error="Укажите название плана до 160 символов."});MenuPreview preview;try{preview=await generator.Preview(input.StartDate,input.EndDate,ct);}catch(MenuGenerationException e){return Conflict(new{error=e.Message});}await using var tx=await db.Database.BeginTransactionAsync(ct);var plan=new MenuPlan{HouseholdId=db.CurrentHouseholdId??throw new InvalidOperationException("Household context is required."),Name=await UniqueNameAsync(input.Name,input.StartDate,input.EndDate,ct),StartDate=input.StartDate,EndDate=input.EndDate,Status="Confirmed",Entries=preview.Entries.Select(e=>new MenuEntry{Date=e.Date,MealTypeId=db.MealTypes.Where(t=>t.Name==e.Meal).Select(t=>t.Id).First(),DishId=e.DishId,PortionGramsPerPerson=e.PortionGramsPerPerson,PlannedServings=e.PlannedServings,GroupId=e.GroupId,PreparationBatchId=e.PreparationBatchId,IsReheated=e.IsReheated,IsLocked=e.IsLocked,MemberPortions=e.MemberPortions.Select(p=>new MenuEntryMemberPortion{FamilyMemberId=p.FamilyMemberId,PortionGrams=p.Grams}).ToList()}).ToList()};db.MenuPlans.Add(plan);await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return CreatedAtAction(nameof(Get),new{id=plan.Id},new{id=plan.Id,name=plan.Name,startDate=plan.StartDate,endDate=plan.EndDate,status=plan.Status,entries=preview.Entries});}
     /// <summary>
     /// Builds a proposal for an existing plan without touching it. The user reviews the result and
     /// only then calls regenerate, so an old plan is never destroyed before the new one is accepted.

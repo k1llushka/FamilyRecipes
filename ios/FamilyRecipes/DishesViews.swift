@@ -4,16 +4,32 @@ import SwiftUI
 
 struct DishesView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.colorScheme) private var scheme
 
     @State private var query = ""
     @State private var categoryFilter: Int?
-    @State private var readyOnly = false
+    @State private var statusFilter = 0 // 0: Все, 1: Готовые, 2: Черновики, 3: Архив
     @State private var showEditor = false
     @State private var editingDish: Dish?
 
+    // Multi-selection
+    @State private var isSelecting = false
+    @State private var selectedDishIds: Set<Int> = []
+    @State private var showDeleteSelectedConfirm = false
+    @State private var showClearAllConfirm = false
+
     private var filtered: [Dish] {
         model.dishes.filter { dish in
-            if readyOnly && !dish.isReady { return false }
+            switch statusFilter {
+            case 1:
+                if !dish.isReady { return false }
+            case 2:
+                if dish.status != "NeedsCompletion" { return false }
+            case 3:
+                if dish.status != "Inactive" { return false }
+            default:
+                if dish.status == "Inactive" { return false }
+            }
             if let categoryFilter, dish.categoryId != categoryFilter { return false }
             if !query.trimmed.isEmpty {
                 let needle = query.trimmed.lowercased()
@@ -26,9 +42,9 @@ struct DishesView: View {
         }
     }
 
-    private var grouped: [(category: String, dishes: [Dish])] {
+    private var grouped: [(category: String, items: [Dish])] {
         Dictionary(grouping: filtered) { $0.category ?? "Без категории" }
-            .map { (category: $0.key, dishes: $0.value.sorted { $0.name < $1.name }) }
+            .map { (category: $0.key, items: $0.value.sorted { $0.name < $1.name }) }
             .sorted { $0.category < $1.category }
     }
 
@@ -44,8 +60,20 @@ struct DishesView: View {
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)
-                .background(Theme.card(.light), in: RoundedRectangle(cornerRadius: Theme.Radius.s, style: .continuous))
+                .background(Theme.cardAlt(scheme), in: RoundedRectangle(cornerRadius: Theme.Radius.s, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: Theme.Radius.s, style: .continuous)
+                        .stroke(Theme.hairline(scheme), lineWidth: 1)
+                )
             }
+
+            Picker("Статус", selection: $statusFilter) {
+                Text("Все").tag(0)
+                Text("Готовые").tag(1)
+                Text("Черновики").tag(2)
+                Text("Архив").tag(3)
+            }
+            .pickerStyle(.segmented)
 
             FilterChips(
                 items: model.categories.map(\.id),
@@ -53,70 +81,172 @@ struct DishesView: View {
                 selection: $categoryFilter
             )
 
-            Toggle(isOn: $readyOnly) {
-                Text("Только готовые к меню")
-                    .font(Theme.body(14))
-            }
-            .tint(Theme.terracotta)
+            HStack(spacing: Theme.Spacing.s) {
+                Button {
+                    editingDish = nil
+                    showEditor = true
+                } label: {
+                    Label("Добавить блюдо", systemImage: "plus.circle.fill")
+                }
+                .buttonStyle(PrimaryButtonStyle())
 
-            Button {
-                editingDish = nil
-                showEditor = true
-            } label: {
-                Label("Добавить блюдо", systemImage: "plus.circle.fill")
+                Button {
+                    isSelecting.toggle()
+                    if !isSelecting { selectedDishIds.removeAll() }
+                } label: {
+                    Text(isSelecting ? "Готово" : "Выбрать")
+                }
+                .buttonStyle(SecondaryButtonStyle())
+                .frame(width: 100)
             }
-            .buttonStyle(PrimaryButtonStyle())
+
+            if isSelecting {
+                Card {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+                        HStack {
+                            Text("Выбрано: \(selectedDishIds.count)")
+                                .font(Theme.heading(15))
+                            Spacer()
+                            Button(selectedDishIds.count == filtered.count ? "Снять всё" : "Выбрать все") {
+                                if selectedDishIds.count == filtered.count {
+                                    selectedDishIds.removeAll()
+                                } else {
+                                    selectedDishIds = Set(filtered.map(\.id))
+                                }
+                            }
+                            .font(Theme.caption(13))
+                            .foregroundStyle(Theme.terracotta)
+                        }
+
+                        HStack(spacing: Theme.Spacing.s) {
+                            Button("Удалить выбранные") {
+                                showDeleteSelectedConfirm = true
+                            }
+                            .buttonStyle(PrimaryButtonStyle())
+                            .disabled(selectedDishIds.isEmpty)
+
+                            Button("Очистить всё") {
+                                showClearAllConfirm = true
+                            }
+                            .buttonStyle(SecondaryButtonStyle())
+                            .tint(Theme.danger)
+                        }
+                    }
+                }
+                .confirmationDialog("Удалить выбранные блюда (\(selectedDishIds.count) шт.)?",
+                                    isPresented: $showDeleteSelectedConfirm, titleVisibility: .visible) {
+                    Button("Удалить / В архив", role: .destructive) {
+                        let ids = Array(selectedDishIds)
+                        Task {
+                            await model.bulkDeleteDishes(ids: ids)
+                            selectedDishIds.removeAll()
+                            isSelecting = false
+                        }
+                    }
+                    Button("Отмена", role: .cancel) {}
+                }
+                .confirmationDialog("Очистить весь каталог блюд? Используемые в меню блюда уйдут в архив, остальные будут удалены.",
+                                    isPresented: $showClearAllConfirm, titleVisibility: .visible) {
+                    Button("Очистить каталог", role: .destructive) {
+                        Task {
+                            await model.clearAllDishes()
+                            selectedDishIds.removeAll()
+                            isSelecting = false
+                        }
+                    }
+                    Button("Отмена", role: .cancel) {}
+                }
+            }
 
             if grouped.isEmpty {
                 Card {
-                    EmptyStateView(icon: "fork.knife", title: "Ничего не найдено",
-                                   message: "Измените фильтры или добавьте новое блюдо.")
+                    EmptyStateView(
+                        icon: "fork.knife",
+                        title: "Ничего не найдено",
+                        message: "Измените фильтры или добавьте новое блюдо."
+                    )
                 }
             }
 
             ForEach(grouped, id: \.category) { group in
                 SectionTitle(group.category)
-                ForEach(group.dishes) { dish in
-                    NavigationLink {
-                        DishDetailView(dish: dish)
-                    } label: {
+                ForEach(group.items) { dish in
+                    if isSelecting {
                         Card {
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack(alignment: .top) {
+                            HStack(spacing: Theme.Spacing.m) {
+                                Button {
+                                    if selectedDishIds.contains(dish.id) {
+                                        selectedDishIds.remove(dish.id)
+                                    } else {
+                                        selectedDishIds.insert(dish.id)
+                                    }
+                                } label: {
+                                    Image(systemName: selectedDishIds.contains(dish.id) ? "checkmark.circle.fill" : "circle")
+                                        .font(.system(size: 22))
+                                        .foregroundStyle(selectedDishIds.contains(dish.id) ? Theme.terracotta : Color.secondary)
+                                }
+                                .buttonStyle(.plain)
+
+                                VStack(alignment: .leading, spacing: 4) {
                                     Text(dish.name)
                                         .font(Theme.heading(16))
                                         .foregroundStyle(.primary)
-                                    Spacer(minLength: Theme.Spacing.s)
-                                    Pill(text: dish.isReady ? "Готово" : "Черновик",
-                                         color: dish.isReady ? Theme.sage : Theme.amber)
+                                    Text(Fmt.grams(dish.defaultPortionGrams))
+                                        .font(Theme.caption(11))
+                                        .foregroundStyle(.secondary)
                                 }
-                                HStack(spacing: Theme.Spacing.m) {
-                                    if let portion = dish.defaultPortionGrams {
-                                        Label(Fmt.grams(portion), systemImage: "scalemass")
-                                    }
-                                    if let time = dish.cookingTime, time > 0 {
-                                        Label("\(time) мин", systemImage: "clock")
-                                    }
-                                    if dish.ingredientCount > 0 {
-                                        Label("\(dish.ingredientCount)", systemImage: "list.bullet")
-                                    }
-                                    if let kcal = dish.caloriesPer100Grams {
-                                        Label(Fmt.kcal(kcal), systemImage: "flame")
-                                    }
-                                }
-                                .font(Theme.caption(11))
-                                .foregroundStyle(.secondary)
-                                .labelStyle(.titleAndIcon)
+                                Spacer()
+                                Pill(
+                                    text: dish.status == "Inactive" ? "Архив" : (dish.isReady ? "Готово" : "Черновик"),
+                                    color: dish.status == "Inactive" ? Color.gray : (dish.isReady ? Theme.sage : Theme.amber)
+                                )
                             }
                         }
+                    } else {
+                        NavigationLink {
+                            DishDetailView(dish: dish)
+                        } label: {
+                            Card {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    HStack(alignment: .top) {
+                                        Text(dish.name)
+                                            .font(Theme.heading(16))
+                                            .foregroundStyle(.primary)
+                                        Spacer(minLength: Theme.Spacing.s)
+                                        Pill(
+                                            text: dish.status == "Inactive" ? "Архив" : (dish.isReady ? "Готово" : "Черновик"),
+                                            color: dish.status == "Inactive" ? Color.gray : (dish.isReady ? Theme.sage : Theme.amber)
+                                        )
+                                    }
+                                    HStack(spacing: Theme.Spacing.m) {
+                                        if let portion = dish.defaultPortionGrams {
+                                            Label(Fmt.grams(portion), systemImage: "scalemass")
+                                        }
+                                        if let time = dish.cookingTime, time > 0 {
+                                            Label("\(time) мин", systemImage: "clock")
+                                        }
+                                        if dish.ingredientCount > 0 {
+                                            Label("\(dish.ingredientCount)", systemImage: "list.bullet")
+                                        }
+                                        if let kcal = dish.caloriesPer100Grams {
+                                            Label(Fmt.kcal(kcal), systemImage: "flame")
+                                        }
+                                    }
+                                    .font(Theme.caption(11))
+                                    .foregroundStyle(.secondary)
+                                    .labelStyle(.titleAndIcon)
+                                }
+                            }
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }
         .sheet(isPresented: $showEditor) {
             DishEditor(dish: editingDish)
                 .environmentObject(model)
+                .appSheetStyle()
         }
         .refreshable { await model.loadAll() }
     }
@@ -138,8 +268,11 @@ struct DishDetailView: View {
     var body: some View {
         Page(title: current.name, subtitle: current.category) {
             HStack(spacing: Theme.Spacing.m) {
-                StatTile(value: current.isReady ? "Готово" : "Черновик",
-                         label: "статус", tint: current.isReady ? Theme.sage : Theme.amber)
+                StatTile(
+                    value: current.status == "Inactive" ? "Архив" : (current.isReady ? "Готово" : "Черновик"),
+                    label: "статус",
+                    tint: current.status == "Inactive" ? Color.gray : (current.isReady ? Theme.sage : Theme.amber)
+                )
                 StatTile(value: Fmt.grams(current.defaultPortionGrams), label: "порция")
                 StatTile(value: Fmt.kcal(current.caloriesPer100Grams), label: "на 100 г", tint: Theme.amber)
             }
@@ -159,15 +292,16 @@ struct DishDetailView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.s) {
                     Text("Пищевая ценность на 100 г")
                         .font(Theme.heading(15))
-                    HStack(spacing: Theme.Spacing.m) {
-                        StatTile(value: Fmt.kcal(current.caloriesPer100Grams), label: "ккал", tint: Theme.amber)
-                        StatTile(value: Fmt.grams(current.proteinPer100Grams), label: "белки", tint: Theme.sage)
-                        StatTile(value: Fmt.grams(current.fatPer100Grams), label: "жиры", tint: Theme.terracotta)
-                        StatTile(value: Fmt.grams(current.carbohydratesPer100Grams), label: "углеводы", tint: Theme.terracottaSoft)
-                    }
-                    if current.caloriesPer100Grams == nil {
-                        Text("Калорийность не указана — блюдо не участвует в расчёте КБЖУ.")
-                            .font(Theme.caption(11))
+                    if current.caloriesPer100Grams != nil || current.proteinPer100Grams != nil || current.fatPer100Grams != nil || current.carbohydratesPer100Grams != nil {
+                        HStack(spacing: Theme.Spacing.m) {
+                            StatTile(value: Fmt.kcal(current.caloriesPer100Grams), label: "ккал", tint: Theme.amber)
+                            StatTile(value: Fmt.grams(current.proteinPer100Grams), label: "белки", tint: Theme.sage)
+                            StatTile(value: Fmt.grams(current.fatPer100Grams), label: "жиры", tint: Theme.terracotta)
+                            StatTile(value: Fmt.grams(current.carbohydratesPer100Grams), label: "углеводы", tint: Theme.terracottaSoft)
+                        }
+                    } else {
+                        Text("Нет данных")
+                            .font(Theme.body(14))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -233,13 +367,21 @@ struct DishDetailView: View {
                 }
                 .buttonStyle(SecondaryButtonStyle())
 
-                Button {
-                    Task { await model.setDishStatus(current.id, status: current.isReady ? "NeedsCompletion" : "Ready") }
-                } label: {
-                    Label(current.isReady ? "В черновик" : "Отметить готовым",
-                          systemImage: current.isReady ? "arrow.uturn.backward" : "checkmark.seal")
+                if current.status == "Inactive" {
+                    Button {
+                        Task { await model.setDishStatus(current.id, status: "Ready") }
+                    } label: {
+                        Label("Восстановить", systemImage: "arrow.uturn.backward.circle")
+                    }
+                    .buttonStyle(SecondaryButtonStyle())
+                } else {
+                    Button {
+                        Task { await model.setDishStatus(current.id, status: "Inactive") }
+                    } label: {
+                        Label("В архив", systemImage: "archivebox")
+                    }
+                    .buttonStyle(SecondaryButtonStyle())
                 }
-                .buttonStyle(SecondaryButtonStyle())
             }
 
             Button(role: .destructive) {
@@ -258,6 +400,7 @@ struct DishDetailView: View {
         .sheet(isPresented: $showEditor) {
             DishEditor(dish: current)
                 .environmentObject(model)
+                .appSheetStyle()
         }
     }
 }
@@ -397,18 +540,18 @@ struct DishEditor: View {
                                     .font(Theme.body(14))
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 8)
-                                    .background(RoundedRectangle(cornerRadius: Theme.Radius.s).fill(Color.primary.opacity(0.05)))
+                                    .background(RoundedRectangle(cornerRadius: Theme.Radius.s).fill(Theme.cardAlt(scheme)))
                                 TextField("100", text: $newQuantity)
                                     .keyboardType(.decimalPad)
                                     .frame(width: 54)
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 8)
-                                    .background(RoundedRectangle(cornerRadius: Theme.Radius.s).fill(Color.primary.opacity(0.05)))
+                                    .background(RoundedRectangle(cornerRadius: Theme.Radius.s).fill(Theme.cardAlt(scheme)))
                                 TextField("г", text: $newUnit)
                                     .frame(width: 40)
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 8)
-                                    .background(RoundedRectangle(cornerRadius: Theme.Radius.s).fill(Color.primary.opacity(0.05)))
+                                    .background(RoundedRectangle(cornerRadius: Theme.Radius.s).fill(Theme.cardAlt(scheme)))
                                 Button {
                                     addIngredient()
                                 } label: {
@@ -485,6 +628,7 @@ struct DishEditor: View {
                     showOFF = false
                 }
                 .environmentObject(model)
+                .appSheetStyle()
             }
             .onAppear(perform: load)
         }
@@ -577,7 +721,7 @@ struct OpenFoodFactsSearchView: View {
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)
-                .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: Theme.Radius.s))
+                .background(Theme.cardAlt(scheme), in: RoundedRectangle(cornerRadius: Theme.Radius.s))
                 .padding(.horizontal, Theme.Spacing.l)
 
                 Button {

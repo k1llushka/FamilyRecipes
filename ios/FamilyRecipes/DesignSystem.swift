@@ -107,12 +107,12 @@ enum Fmt {
     }
 
     static func kcal(_ value: Decimal?) -> String {
-        guard let value else { return "—" }
+        guard let value else { return "Нет данных" }
         return "\(Int((value as NSDecimalNumber).doubleValue.rounded())) ккал"
     }
 
     static func grams(_ value: Decimal?) -> String {
-        guard let value else { return "—" }
+        guard let value else { return "Нет данных" }
         return "\(quantity(value)) г"
     }
 
@@ -467,6 +467,7 @@ struct FilterChips<T: Hashable>: View {
 
 /// Small labelled text field used inside cards instead of Form rows.
 struct LabeledField: View {
+    @Environment(\.colorScheme) private var scheme
     var title: String
     var placeholder: String
     @Binding var text: String
@@ -479,6 +480,7 @@ struct LabeledField: View {
                 .foregroundStyle(.secondary)
             TextField(placeholder, text: $text)
                 .font(Theme.body(15))
+                .foregroundStyle(.primary)
                 .keyboardType(keyboard)
                 .textInputAutocapitalization(keyboard == .emailAddress ? .never : .sentences)
                 .autocorrectionDisabled(keyboard == .emailAddress || keyboard == .URL)
@@ -486,7 +488,11 @@ struct LabeledField: View {
                 .padding(.vertical, 10)
                 .background(
                     RoundedRectangle(cornerRadius: Theme.Radius.s, style: .continuous)
-                        .fill(Color.primary.opacity(0.05))
+                        .fill(Theme.cardAlt(scheme))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: Theme.Radius.s, style: .continuous)
+                        .stroke(Theme.hairline(scheme), lineWidth: 1)
                 )
         }
     }
@@ -494,6 +500,7 @@ struct LabeledField: View {
 
 /// Rounded numeric field with a unit suffix.
 struct UnitField: View {
+    @Environment(\.colorScheme) private var scheme
     var placeholder: String
     @Binding var text: String
     var unit: String
@@ -503,15 +510,39 @@ struct UnitField: View {
             TextField(placeholder, text: $text)
                 .keyboardType(.decimalPad)
                 .font(Theme.body(15))
-            Text(unit)
-                .font(Theme.caption(12))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
+            if !unit.isEmpty {
+                Text(unit)
+                    .font(Theme.caption(12))
+                    .foregroundStyle(.secondary)
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .background(
             RoundedRectangle(cornerRadius: Theme.Radius.s, style: .continuous)
-                .fill(Color.primary.opacity(0.05))
+                .fill(Theme.cardAlt(scheme))
         )
+        .overlay(
+            RoundedRectangle(cornerRadius: Theme.Radius.s, style: .continuous)
+                .stroke(Theme.hairline(scheme), lineWidth: 1)
+        )
+    }
+}
+
+struct AppSheetModifier: ViewModifier {
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        content
+            .preferredColorScheme(model.preferredScheme)
+            .presentationBackground(Theme.pageBackground(scheme))
+    }
+}
+
+extension View {
+    func appSheetStyle() -> some View {
+        modifier(AppSheetModifier())
     }
 }

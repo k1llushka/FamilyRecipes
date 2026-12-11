@@ -129,8 +129,13 @@ object ApiClient {
     private val refreshLock=Any()
     private val http=OkHttpClient.Builder().connectTimeout(10,TimeUnit.SECONDS).readTimeout(25,TimeUnit.SECONDS).writeTimeout(20,TimeUnit.SECONDS).retryOnConnectionFailure(true)
         .addInterceptor { chain ->
-            val token=AndroidSessionStore.load(AppContext.app,json)?.accessToken
-            val request=chain.request().newBuilder().apply { if(token!=null)header("Authorization","Bearer $token") }.build()
+            val path = chain.request().url.encodedPath
+            val isAuthRequest = path.endsWith("/login") || path.endsWith("/register")
+            val session = if (isAuthRequest) null else AndroidSessionStore.load(AppContext.app, json)
+            val token = session?.accessToken
+            val request = chain.request().newBuilder().apply {
+                if (token != null) header("Authorization", "Bearer $token")
+            }.build()
             chain.proceed(request)
         }
         .authenticator(object:Authenticator {

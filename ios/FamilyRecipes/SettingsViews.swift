@@ -298,6 +298,37 @@ struct BudgetView: View {
                 .padding(.horizontal, Theme.Spacing.m)
                 .background(Theme.card(scheme), in: RoundedRectangle(cornerRadius: Theme.Radius.m, style: .continuous))
 
+                if let monthly = summary.monthlyBudget, monthly > 0 {
+                    Card {
+                        VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+                            Text("Использование лимита").font(Theme.heading(15))
+                            GeometryReader { geo in
+                                let total = Double(truncating: monthly as NSDecimalNumber)
+                                let actualVal = Double(truncating: summary.actualCost as NSDecimalNumber)
+                                let estVal = summary.estimatedCost.map { Double(truncating: $0 as NSDecimalNumber) } ?? actualVal
+                                let usedRatio = min(1.0, max(0.0, estVal / max(1.0, total)))
+                                ZStack(alignment: .leading) {
+                                    Capsule().fill(Color.primary.opacity(0.08))
+                                    Capsule()
+                                        .fill(usedRatio >= 1.0 ? Theme.danger : Theme.sage)
+                                        .frame(width: max(6, geo.size.width * usedRatio))
+                                }
+                            }
+                            .frame(height: 10)
+
+                            HStack {
+                                Text("Остаток: \(Fmt.rubles(summary.remainingBudget ?? 0))")
+                                    .font(Theme.caption(12))
+                                    .foregroundStyle((summary.remainingBudget ?? 0) < 0 ? Theme.danger : Theme.sage)
+                                Spacer()
+                                Text("\(Int(min(100, max(0, (Double(truncating: summary.actualCost as NSDecimalNumber) / Double(truncating: monthly as NSDecimalNumber)) * 100))))%")
+                                    .font(Theme.caption(12))
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+
                 if summary.isOverBudget {
                     Card {
                         HStack(spacing: Theme.Spacing.s) {
@@ -402,7 +433,7 @@ struct ImportView: View {
                             row("Составов блюд", result.compositionRows)
                             row("Закупок", result.shoppingRows)
                             row("Недельных позиций", result.weeklyRows)
-                            row("Незавершённых блюд", result.incompleteDishes)
+                            row("Незавершённых блюд", result.draftDishesCount)
                         }
                     }
                 }

@@ -65,25 +65,41 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddDbContext<FamilyRecipesContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("FamilyRecipes")));
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
-    .AllowAnyHeader().AllowAnyMethod().WithOrigins(builder.Configuration["Android:Origin"] ?? "http://10.0.2.2")));
+    .AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
 var app = builder.Build();
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<FamilyRecipesContext>();
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    var databaseAvailable = false;
+    const int databaseConnectAttempts = 30;
+    for (var attempt = 1; attempt <= databaseConnectAttempts; attempt++)
+    {
+        try
+        {
+            databaseAvailable = await db.Database.CanConnectAsync();
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning("SQL Server is not ready yet (attempt {Attempt}/{MaxAttempts}, {ErrorType}).", attempt, databaseConnectAttempts, ex.GetType().Name);
+        }
+        if (databaseAvailable) break;
+        if (attempt < databaseConnectAttempts) await Task.Delay(TimeSpan.FromSeconds(2));
+    }
+    if (!databaseAvailable)
+    {
+        logger.LogCritical("CRITICAL: FamilyRecipes SQL Server database is unavailable after {Attempts} attempts.", databaseConnectAttempts);
+        throw new InvalidOperationException("FamilyRecipes SQL Server database is unavailable.");
+    }
     try
     {
-        if (!await db.Database.CanConnectAsync())
-        {
-            logger.LogCritical("CRITICAL: FamilyRecipes SQL Server database is unavailable. Check connection string and ensure SQL Server is accessible from the container via host.docker.internal.");
-            throw new InvalidOperationException("FamilyRecipes SQL Server database is unavailable.");
-        }
         var schemaReady = await db.Database.SqlQuery<int>($"SELECT CASE WHEN COL_LENGTH(N'dbo.SourceImportBatches',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.MenuEntries',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.ShoppingItems',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.DishIngredients',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.AppSettings',N'HouseholdId') IS NOT NULL AND OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NOT NULL THEN 1 ELSE 0 END AS [Value]").SingleAsync();
         if (schemaReady != 1)
         {
             logger.LogCritical("CRITICAL: Database schema is not ready for tenant isolation. Missing required tenant columns (HouseholdId) or HouseholdMenuGenerationRules table. Apply migrations 007-009 before starting the API.");
             throw new InvalidOperationException("Database schema is not ready for tenant isolation. Apply the reviewed SQL migrations before starting the API.");
         }
+        await FamilyRecipes.Api.Services.DishCatalogSeeder.SeedAsync(db);
     }
     catch (Exception ex) when (ex is not InvalidOperationException)
     {

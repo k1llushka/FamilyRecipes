@@ -8,7 +8,8 @@ using FamilyRecipes.Api.Services;
 namespace FamilyRecipes.Api.Controllers;
 
 public sealed record ShoppingListInput(string Name,DateOnly StartDate,DateOnly EndDate,int? MenuPlanId);
-public sealed record AddManualShoppingItemInput(string Name,decimal Quantity,string Unit,int? IngredientId=null);
+public sealed record AddManualShoppingItemInput(string Name,decimal Quantity,string Unit,int? IngredientId=null,decimal? UnitPrice=null);
+public sealed record UpdateManualShoppingItemInput(string Name,decimal Quantity,string Unit,decimal? UnitPrice,bool IsPurchased);
 public sealed record PantryInput(int IngredientId,decimal Quantity,string Unit,DateOnly? ExpirationDate);
 public sealed record PlanningItemUpdate(decimal AvailableQuantity,bool IsAvailable,bool IsPurchased,decimal? ActualPrice,string? Note);
 
@@ -47,9 +48,9 @@ public sealed class PlanningShoppingController(FamilyRecipesContext db):Controll
             var plan=await db.MenuPlans.AsNoTracking().Include(x=>x.Entries).ThenInclude(x=>x.Dish).ThenInclude(x=>x!.Ingredients).FirstOrDefaultAsync(x=>x.Id==planId,ct);
             if(plan is null)return NotFound(new{error="План меню не найден."});
             items=(await BuildFromPlanAsync(plan,input.StartDate,input.EndDate,ct)).Select(x=>x.Item).ToList();
+            if(items.Count==0)return Conflict(new{error="Из выбранного плана не удалось рассчитать продукты: в меню нет блюд с ингредиентами за этот период."});
         }
-        if(items.Count==0)return Conflict(new{error="Из выбранного плана не удалось рассчитать продукты: в меню нет блюд с ингредиентами за этот период."});
-        var list=new PlanningShoppingList{Name=input.Name.Trim(),StartDate=input.StartDate,EndDate=input.EndDate,MenuPlanId=input.MenuPlanId,Items=items,TotalEstimatedCost=items.All(x=>x.EstimatedPrice.HasValue)?items.Sum(x=>x.EstimatedPrice!.Value):null};
+        var list=new PlanningShoppingList{HouseholdId=db.CurrentHouseholdId??throw new InvalidOperationException("Household context is required."),Name=input.Name.Trim(),StartDate=input.StartDate,EndDate=input.EndDate,MenuPlanId=input.MenuPlanId,Items=items,TotalEstimatedCost=items.Count>0&&items.All(x=>x.EstimatedPrice.HasValue)?items.Sum(x=>x.EstimatedPrice!.Value):null};
         db.PlanningShoppingLists.Add(list);await db.SaveChangesAsync(ct);
         // Mirror the GET projection: the client decodes this payload into the same DTO, and
         // `name`/`category` are required there, so the created list must carry them too.
@@ -77,6 +78,7 @@ public sealed class PlanningShoppingController(FamilyRecipesContext db):Controll
         if(input.Name.Trim().Length>150||input.Unit.Trim().Length>30)return BadRequest(new{error="Название до 150 символов, единица до 30."});
         var list=await db.PlanningShoppingLists.Include(x=>x.Items).FirstOrDefaultAsync(x=>x.Id==id,ct);
         if(list is null)return NotFound(new{error="Список покупок не найден."});
+        await using var tx=await db.Database.BeginTransactionAsync(ct);
         var name=input.Name.Trim();
         var unit=IngredientClassifier.NormalizeUnit(input.Unit);
         var catalogItem=input.IngredientId is int givenId
@@ -84,17 +86,33 @@ public sealed class PlanningShoppingController(FamilyRecipesContext db):Controll
             : await db.IngredientCatalog.FirstOrDefaultAsync(x=>x.Name.ToLower()==name.ToLower(),ct);
         if(catalogItem is null)
         {
-            catalogItem=new CatalogIngredient{Name=name,DefaultUnit=unit,IsActive=true};
+            catalogItem=new CatalogIngredient{HouseholdId=db.CurrentHouseholdId??throw new InvalidOperationException("Household context is required."),Name=name,DefaultUnit=unit,IsActive=true};
             var category=IngredientClassifier.Classify(name);
             if(category is not null)catalogItem.Category=await db.IngredientCategories.FirstOrDefaultAsync(x=>x.Name==category,ct);
             db.IngredientCatalog.Add(catalogItem);
             await db.SaveChangesAsync(ct);
         }
-        var item=new PlanningShoppingListItem{ShoppingListId=id,IngredientId=catalogItem.Id,RequiredQuantity=input.Quantity,AvailableQuantity=0,Unit=unit,IsAvailable=false,IsPurchased=false,IsManual=true};
+        if(input.UnitPrice<0)return BadRequest(new{error="Цена не может быть отрицательной."});
+        var item=new PlanningShoppingListItem{ShoppingListId=id,IngredientId=catalogItem.Id,RequiredQuantity=input.Quantity,AvailableQuantity=0,Unit=unit,EstimatedPrice=input.UnitPrice is decimal unitPrice?decimal.Round(unitPrice*input.Quantity,2,MidpointRounding.AwayFromZero):null,IsAvailable=false,IsPurchased=false,IsManual=true};
         db.PlanningShoppingListItems.Add(item);
         await db.SaveChangesAsync(ct);
         await RefreshTotalsAsync(id,ct);
+        await tx.CommitAsync(ct);
         return Ok(new{id=item.Id,ingredientId=item.IngredientId,name=catalogItem.Name,requiredQuantity=item.RequiredQuantity,availableQuantity=item.AvailableQuantity,purchaseQuantity=item.PurchaseQuantity,unit=item.Unit,isAvailable=item.IsAvailable,isPurchased=item.IsPurchased,isManual=item.IsManual,note=item.Note});
+    }
+
+    [HttpPut("{listId:int}/items/{itemId:int}")]
+    public async Task<IActionResult> UpdateManualItem(int listId,int itemId,UpdateManualShoppingItemInput input,CancellationToken ct)
+    {
+        if(string.IsNullOrWhiteSpace(input.Name)||input.Name.Trim().Length>150||input.Quantity<=0||string.IsNullOrWhiteSpace(input.Unit)||input.Unit.Trim().Length>30||input.UnitPrice<0)return BadRequest(new{error="Проверьте название, положительное количество, единицу и цену."});
+        await using var tx=await db.Database.BeginTransactionAsync(ct);
+        var item=await db.PlanningShoppingListItems.FirstOrDefaultAsync(x=>x.Id==itemId&&x.ShoppingListId==listId&&x.IsManual,ct);
+        if(item is null)return NotFound(new{error="Ручная позиция не найдена."});
+        var name=input.Name.Trim();var unit=IngredientClassifier.NormalizeUnit(input.Unit);
+        var ingredient=await db.IngredientCatalog.FirstOrDefaultAsync(x=>x.Name.ToLower()==name.ToLower(),ct);
+        if(ingredient is null){ingredient=new CatalogIngredient{HouseholdId=db.CurrentHouseholdId??throw new InvalidOperationException("Household context is required."),Name=name,DefaultUnit=unit};db.IngredientCatalog.Add(ingredient);await db.SaveChangesAsync(ct);}
+        item.IngredientId=ingredient.Id;item.RequiredQuantity=input.Quantity;item.Unit=unit;item.EstimatedPrice=input.UnitPrice is decimal price?decimal.Round(price*input.Quantity,2,MidpointRounding.AwayFromZero):null;item.IsPurchased=input.IsPurchased;
+        await db.SaveChangesAsync(ct);await RefreshTotalsAsync(listId,ct);await tx.CommitAsync(ct);return NoContent();
     }
 
     /// <summary>Re-reads the linked plan and rebuilds the basket, keeping manual notes.</summary>

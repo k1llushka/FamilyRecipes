@@ -4,7 +4,7 @@
             "outputFile": "ru.familyrecipes.app-mergeDebugResources-53:/values-v21/values-v21.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\kasae\\.gradle\\caches\\9.6.0\\transforms\\168dbdf0c858b78deea2d870eb171905\\transformed\\core-1.15.0\\res\\values-v21\\values-v21.xml",
+                    "source": "/Users/kiluuu/.gradle/caches/9.6.0/transforms/46f9066b4ecf2e4036dad30e6679adde/transformed/core-1.15.0/res/values-v21/values-v21.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,13",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4",

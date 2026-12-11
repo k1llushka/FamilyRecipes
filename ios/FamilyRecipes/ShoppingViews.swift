@@ -5,44 +5,81 @@ import UIKit
 
 struct ShoppingView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.colorScheme) private var scheme
 
+    @State private var creationMode = 0 // 0: Из меню, 1: Свой список
     @State private var selectedPlanId: Int?
     @State private var listName = ""
 
+    // For custom list mode
+    @State private var customName = ""
+    @State private var customStartDate = Date()
+    @State private var customEndDate = Calendar.current.date(byAdding: .day, value: 7, to: Date()) ?? Date()
+
     var body: some View {
         Page(title: "Покупки", subtitle: "Списки считаются из меню и остатков в кладовой") {
-            // Build a list from a saved plan
             Card {
-                VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-                    Text("Новый список из плана")
-                        .font(Theme.heading(16))
+                VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+                    Picker("Тип списка", selection: $creationMode) {
+                        Text("Из меню").tag(0)
+                        Text("Свой список").tag(1)
+                    }
+                    .pickerStyle(.segmented)
 
-                    if model.plans.isEmpty {
-                        Text("Сначала сохраните план меню на вкладке «Меню».")
-                            .font(Theme.caption(12))
-                            .foregroundStyle(.secondary)
-                    } else {
-                        Picker("План", selection: Binding(
-                            get: { selectedPlanId ?? model.plans.first?.id ?? 0 },
-                            set: { selectedPlanId = $0 }
-                        )) {
-                            ForEach(model.plans) { plan in
-                                Text("\(plan.name) · \(Fmt.shortRange(plan.startDate, plan.endDate))").tag(plan.id)
+                    if creationMode == 0 {
+                        // From menu plan
+                        if model.plans.isEmpty {
+                            Text("Сохраните план меню на вкладке «Меню», чтобы сформировать список.")
+                                .font(Theme.caption(12))
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Picker("План меню", selection: Binding(
+                                get: { selectedPlanId ?? model.plans.first?.id ?? 0 },
+                                set: { selectedPlanId = $0 }
+                            )) {
+                                ForEach(model.plans) { plan in
+                                    Text("\(plan.name) · \(Fmt.shortRange(plan.startDate, plan.endDate))").tag(plan.id)
+                                }
                             }
-                        }
-                        .pickerStyle(.menu)
-                        .tint(Theme.terracotta)
+                            .pickerStyle(.menu)
+                            .tint(Theme.terracotta)
 
-                        LabeledField(title: "Название списка", placeholder: "Покупки на неделю", text: $listName)
+                            LabeledField(title: "Название списка", placeholder: "Покупки на неделю", text: $listName)
+
+                            Button {
+                                guard let plan = model.plans.first(where: { $0.id == (selectedPlanId ?? model.plans.first?.id ?? 0) }) else { return }
+                                Task {
+                                    await model.createShoppingList(name: listName, plan: plan)
+                                    listName = ""
+                                }
+                            } label: {
+                                Label("Рассчитать продукты", systemImage: "cart.badge.plus")
+                            }
+                            .buttonStyle(PrimaryButtonStyle())
+                            .disabled(model.isLoading)
+                        }
+                    } else {
+                        // Custom standalone list
+                        LabeledField(title: "Название списка", placeholder: "Например, Продукты на праздник", text: $customName)
+                        HStack(spacing: Theme.Spacing.s) {
+                            DatePicker("С", selection: $customStartDate, displayedComponents: .date)
+                                .font(Theme.body(14))
+                            DatePicker("По", selection: $customEndDate, displayedComponents: .date)
+                                .font(Theme.body(14))
+                        }
 
                         Button {
-                            guard let plan = model.plans.first(where: { $0.id == (selectedPlanId ?? model.plans.first?.id ?? 0) }) else { return }
                             Task {
-                                await model.createShoppingList(name: listName, plan: plan)
-                                listName = ""
+                                await model.createShoppingList(
+                                    name: customName,
+                                    startDate: customStartDate,
+                                    endDate: customEndDate,
+                                    menuPlanId: nil
+                                )
+                                customName = ""
                             }
                         } label: {
-                            Label("Рассчитать продукты", systemImage: "cart.badge.plus")
+                            Label("Создать список", systemImage: "plus.circle.fill")
                         }
                         .buttonStyle(PrimaryButtonStyle())
                         .disabled(model.isLoading)
@@ -54,7 +91,7 @@ struct ShoppingView: View {
             if model.lists.isEmpty {
                 Card {
                     EmptyStateView(icon: "cart", title: "Списков нет",
-                                   message: "Сформируйте список из сохранённого меню — продукты и цены подтянутся автоматически.")
+                                   message: "Сформируйте список из сохранённого меню или создайте свой список покупок.")
                 }
             } else {
                 ForEach(model.lists) { list in
@@ -168,6 +205,15 @@ struct ShoppingListView: View {
                     .buttonStyle(SecondaryButtonStyle())
                 }
 
+                if list.purchasedCount > 0 {
+                    Button {
+                        Task { await model.transferPurchasedToPantry(listId: listId) }
+                    } label: {
+                        Label("Списать купленное в кладовую", systemImage: "shippingbox.and.arrow.backward")
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                }
+
                 if grouped.isEmpty {
                     Card {
                         EmptyStateView(icon: "basket", title: "Список пуст",
@@ -200,15 +246,19 @@ struct ShoppingListView: View {
         .sheet(isPresented: $showManualSheet) {
             ManualItemSheet(listId: listId)
                 .environmentObject(model)
-                .presentationDetents([.medium])
+                .appSheetStyle()
+                .presentationDetents([.large])
         }
         .sheet(item: $editingItem) { item in
             ItemEditorSheet(listId: listId, item: item)
                 .environmentObject(model)
+                .appSheetStyle()
                 .presentationDetents([.medium])
         }
         .sheet(isPresented: $showCopied) {
             ShareTextView(text: copiedText)
+                .environmentObject(model)
+                .appSheetStyle()
         }
     }
 
@@ -295,12 +345,14 @@ struct ShoppingListView: View {
 struct ManualItemSheet: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
 
     let listId: Int
 
     @State private var name = ""
     @State private var quantity = "1"
     @State private var unit = "шт"
+    @State private var unitPrice = ""
 
     var body: some View {
         NavigationStack {
@@ -315,11 +367,24 @@ struct ManualItemSheet: View {
                         Text("Единица").font(Theme.caption(12)).foregroundStyle(.secondary)
                         TextField("шт", text: $unit)
                             .font(Theme.body(15))
+                            .foregroundStyle(.primary)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 10)
-                            .background(RoundedRectangle(cornerRadius: Theme.Radius.s).fill(Color.primary.opacity(0.05)))
+                            .background(
+                                RoundedRectangle(cornerRadius: Theme.Radius.s)
+                                    .fill(Theme.cardAlt(scheme))
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: Theme.Radius.s)
+                                    .stroke(Theme.hairline(scheme), lineWidth: 1)
+                            )
                     }
                     .frame(width: 110)
+                }
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Цена за единицу · необязательно").font(Theme.caption(12)).foregroundStyle(.secondary)
+                    UnitField(placeholder: "—", text: $unitPrice, unit: "₽")
                 }
 
                 Button("Добавить в список") {
@@ -328,7 +393,7 @@ struct ManualItemSheet: View {
                         return
                     }
                     Task {
-                        await model.addManualItem(listId: listId, name: name, quantity: value, unit: unit)
+                        await model.addManualItem(listId: listId, name: name, quantity: value, unit: unit, unitPrice: Fmt.parseDecimal(unitPrice))
                         dismiss()
                     }
                 }
@@ -338,6 +403,7 @@ struct ManualItemSheet: View {
                 Spacer()
             }
             .padding(Theme.Spacing.l)
+            .background(Theme.pageBackground(scheme).ignoresSafeArea())
             .navigationTitle("Своя позиция")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -350,6 +416,7 @@ struct ManualItemSheet: View {
 struct ItemEditorSheet: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
 
     let listId: Int
     let item: PlanningListItem
@@ -357,14 +424,36 @@ struct ItemEditorSheet: View {
     @State private var available = ""
     @State private var price = ""
     @State private var note = ""
+    @State private var manualName = ""
+    @State private var manualQuantity = ""
+    @State private var manualUnit = ""
+    @State private var unitPrice = ""
 
     var body: some View {
         NavigationStack {
             VStack(spacing: Theme.Spacing.m) {
-                HStack {
-                    Text(item.name).font(Theme.heading(17))
-                    Spacer()
-                    Pill(text: Fmt.quantity(item.requiredQuantity, unit: item.unit), color: Theme.terracotta)
+                if item.isManual == true {
+                    LabeledField(title: "Продукт", placeholder: "Название", text: $manualName)
+                    HStack(spacing: Theme.Spacing.s) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Количество").font(Theme.caption(12)).foregroundStyle(.secondary)
+                            UnitField(placeholder: "1", text: $manualQuantity, unit: manualUnit)
+                        }
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Единица").font(Theme.caption(12)).foregroundStyle(.secondary)
+                            TextField("шт", text: $manualUnit).font(Theme.body(15)).padding(10).background(Theme.cardAlt(scheme), in: RoundedRectangle(cornerRadius: Theme.Radius.s))
+                        }.frame(width: 110)
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Цена за единицу").font(Theme.caption(12)).foregroundStyle(.secondary)
+                        UnitField(placeholder: "—", text: $unitPrice, unit: "₽")
+                    }
+                } else {
+                    HStack {
+                        Text(item.name).font(Theme.heading(17))
+                        Spacer()
+                        Pill(text: Fmt.quantity(item.requiredQuantity, unit: item.unit), color: Theme.terracotta)
+                    }
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -381,22 +470,28 @@ struct ItemEditorSheet: View {
                     Text("Комментарий").font(Theme.caption(12)).foregroundStyle(.secondary)
                     TextField("Например, безлактозное", text: $note, axis: .vertical)
                         .font(Theme.body(15))
+                        .foregroundStyle(.primary)
                         .lineLimit(1...3)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 10)
-                        .background(RoundedRectangle(cornerRadius: Theme.Radius.s).fill(Color.primary.opacity(0.05)))
+                        .background(
+                            RoundedRectangle(cornerRadius: Theme.Radius.s)
+                                .fill(Theme.cardAlt(scheme))
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: Theme.Radius.s)
+                                .stroke(Theme.hairline(scheme), lineWidth: 1)
+                        )
                 }
 
                 Button("Сохранить") {
                     let availableValue = Fmt.parseDecimal(available) ?? item.availableQuantity
                     Task {
-                        await model.updateItem(
-                            item,
-                            available: availableValue,
-                            purchased: item.isPurchased,
-                            price: Fmt.parseDecimal(price),
-                            note: note
-                        )
+                        if item.isManual == true, let quantity = Fmt.parseDecimal(manualQuantity), quantity > 0 {
+                            await model.updateManualItem(item, listId: listId, name: manualName, quantity: quantity, unit: manualUnit, unitPrice: Fmt.parseDecimal(unitPrice), purchased: item.isPurchased)
+                        } else {
+                            await model.updateItem(item, available: availableValue, purchased: item.isPurchased, price: Fmt.parseDecimal(price), note: note)
+                        }
                         dismiss()
                     }
                 }
@@ -415,6 +510,7 @@ struct ItemEditorSheet: View {
                 Spacer()
             }
             .padding(Theme.Spacing.l)
+            .background(Theme.pageBackground(scheme).ignoresSafeArea())
             .navigationTitle("Позиция списка")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -424,6 +520,10 @@ struct ItemEditorSheet: View {
                 available = Fmt.quantity(item.availableQuantity)
                 price = item.actualPrice.map { Fmt.quantity($0) } ?? ""
                 note = item.note ?? ""
+                manualName = item.name
+                manualQuantity = Fmt.quantity(item.requiredQuantity)
+                manualUnit = item.unit
+                unitPrice = item.requiredQuantity > 0 ? item.estimatedPrice.map { Fmt.quantity($0 / item.requiredQuantity) } ?? "" : ""
             }
         }
     }
@@ -432,6 +532,7 @@ struct ItemEditorSheet: View {
 /// Shows the plain-text shopping list so it can be copied or shared.
 struct ShareTextView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
     let text: String
 
     var body: some View {
@@ -439,10 +540,12 @@ struct ShareTextView: View {
             ScrollView {
                 Text(text)
                     .font(.system(.body, design: .monospaced))
+                    .foregroundStyle(.primary)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(Theme.Spacing.l)
             }
+            .background(Theme.pageBackground(scheme).ignoresSafeArea())
             .navigationTitle("Список покупок")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

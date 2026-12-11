@@ -118,9 +118,20 @@ struct MenuView: View {
                 }
             }
         }
-        .onChange(of: start) { _, _ in model.preview = nil }
-        .onChange(of: days) { _, _ in model.preview = nil }
+        .onAppear { updateDefaultPlanName() }
+        .onChange(of: start) { _, _ in
+            model.preview = nil
+            updateDefaultPlanName()
+        }
+        .onChange(of: days) { _, _ in
+            model.preview = nil
+            updateDefaultPlanName()
+        }
         .refreshable { await model.loadAll() }
+    }
+
+    private func updateDefaultPlanName() {
+        planName = "Меню на \(Fmt.shortRange(start.apiDate, end.apiDate))"
     }
 
     @ViewBuilder
@@ -173,7 +184,7 @@ struct MenuView: View {
 
                 if !isRegeneration {
                     Divider().overlay(Theme.hairline(scheme))
-                    LabeledField(title: "Название плана", placeholder: "Меню семьи", text: $planName)
+                    LabeledField(title: "Название плана", placeholder: "Меню на неделю", text: $planName)
                     Button {
                         Task { await model.savePreview(name: planName) }
                     } label: {
@@ -197,6 +208,7 @@ struct MenuPlanDetailView: View {
 
     @State private var nutrition: NutritionSummary?
     @State private var showDeleteConfirm = false
+    @State private var replacingEntry: PlannedDish?
 
     private var plan: MenuPlanDetail? {
         model.selectedPlan?.id == planId ? model.selectedPlan : nil
@@ -260,22 +272,38 @@ struct MenuPlanDetailView: View {
                                             .foregroundStyle(.secondary)
                                     }
                                     Spacer(minLength: 0)
-                                    if let entryId = entry.entryId {
+                                    HStack(spacing: 8) {
                                         Button {
-                                            Task {
-                                                await model.setEntryLocked(
-                                                    planId: planId, entryId: entryId,
-                                                    locked: !(entry.isLocked ?? false)
-                                                )
-                                            }
+                                            replacingEntry = entry
                                         } label: {
-                                            Image(systemName: entry.isLocked == true ? "lock.fill" : "lock.open")
-                                                .font(.system(size: 13, weight: .semibold))
-                                                .foregroundStyle(entry.isLocked == true ? Theme.amber : Color.secondary)
-                                                .frame(width: 32, height: 32)
-                                                .background(Circle().fill(Color.primary.opacity(0.06)))
+                                            Text("Заменить")
+                                                .font(Theme.caption(11))
+                                                .foregroundStyle(Theme.terracotta)
+                                                .padding(.horizontal, 8)
+                                                .padding(.vertical, 4)
+                                                .background(
+                                                    Capsule().stroke(Theme.terracotta.opacity(0.4), lineWidth: 1)
+                                                )
                                         }
                                         .buttonStyle(.plain)
+
+                                        if let entryId = entry.entryId {
+                                            Button {
+                                                Task {
+                                                    await model.setEntryLocked(
+                                                        planId: planId, entryId: entryId,
+                                                        locked: !(entry.isLocked ?? false)
+                                                    )
+                                                }
+                                            } label: {
+                                                Image(systemName: entry.isLocked == true ? "lock.fill" : "lock.open")
+                                                    .font(.system(size: 13, weight: .semibold))
+                                                    .foregroundStyle(entry.isLocked == true ? Theme.amber : Color.secondary)
+                                                    .frame(width: 32, height: 32)
+                                                    .background(Circle().fill(Color.primary.opacity(0.06)))
+                                            }
+                                            .buttonStyle(.plain)
+                                        }
                                     }
                                 }
 
@@ -373,5 +401,113 @@ struct MenuPlanDetailView: View {
             await model.loadPlan(planId)
             nutrition = await model.nutrition(planId: planId)
         }
+        .sheet(item: $replacingEntry) { entry in
+            if let entryId = entry.entryId {
+                ReplaceDishSheet(
+                    planId: planId,
+                    entryId: entryId,
+                    currentDishName: entry.dish,
+                    categoryName: entry.category
+                )
+                .environmentObject(model)
+            }
+        }
+    }
+}
+
+// MARK: - Replace Dish Sheet
+
+struct ReplaceDishSheet: View {
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
+
+    let planId: Int
+    let entryId: Int
+    let currentDishName: String
+    let categoryName: String?
+
+    @State private var search = ""
+
+    private var availableDishes: [Dish] {
+        model.dishes.filter { dish in
+            guard dish.isReady else { return false }
+            if let categoryName, !categoryName.isEmpty {
+                if (dish.category ?? "").caseInsensitiveCompare(categoryName) != .orderedSame {
+                    return false
+                }
+            }
+            if !search.trimmed.isEmpty {
+                return dish.name.lowercased().contains(search.trimmed.lowercased())
+            }
+            return true
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: Theme.Spacing.m) {
+                HStack(spacing: 6) {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                    TextField("Поиск блюда для замены", text: $search)
+                        .font(Theme.body(15))
+                        .autocorrectionDisabled()
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(Theme.cardAlt(scheme), in: RoundedRectangle(cornerRadius: Theme.Radius.s))
+                .padding(.horizontal, Theme.Spacing.l)
+
+                if availableDishes.isEmpty {
+                    Card {
+                        EmptyStateView(
+                            icon: "fork.knife",
+                            title: "Нет подходящих блюд",
+                            message: "В категории «\(categoryName ?? "Общая")» больше нет готовых блюд."
+                        )
+                    }
+                    .padding(.horizontal, Theme.Spacing.l)
+                } else {
+                    List(availableDishes) { dish in
+                        Button {
+                            Task {
+                                await model.replaceEntryDish(planId: planId, entryId: entryId, dishId: dish.id)
+                                dismiss()
+                            }
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(dish.name)
+                                        .font(Theme.heading(15))
+                                        .foregroundStyle(.primary)
+                                    if let kcal = dish.caloriesPer100Grams {
+                                        Text("\(Fmt.kcal(kcal)) на 100 г")
+                                            .font(Theme.caption(11))
+                                            .foregroundStyle(Theme.amber)
+                                    }
+                                }
+                                Spacer()
+                                if dish.name == currentDishName {
+                                    Pill(text: "Текущее", color: Theme.sage)
+                                } else {
+                                    Pill(text: "Выбрать", color: Theme.terracotta)
+                                }
+                            }
+                        }
+                    }
+                    .listStyle(.plain)
+                    .scrollContentBackground(.hidden)
+                }
+            }
+            .background(Theme.pageBackground(scheme).ignoresSafeArea())
+            .navigationTitle("Замена блюда")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Отмена") { dismiss() }
+                }
+            }
+        }
+        .appSheetStyle()
     }
 }

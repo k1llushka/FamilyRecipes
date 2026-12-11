@@ -6,11 +6,13 @@ using System.Xml.Linq;
 namespace FamilyRecipes.Api.Services;
 
 public sealed record WorkbookScheduleRow(int SourceRow,string SourceColumn,DateOnly? PlannedDate,string MealTypeKey,string RawText,string? DishName,string? PreparationNote,string CategoryKey);
-public sealed record WorkbookCompositionRow(int SourceRow,string Name,string Composition,string? PreparationTime);
+public sealed record WorkbookCompositionRow(int SourceRow,string Name,string Composition,string? PreparationTime,decimal? Calories=null,decimal? Protein=null,decimal? Fat=null,decimal? Carbs=null);
 public sealed record WorkbookShoppingRow(int SourceRow,string? Category,string ProductName,string? RawQuantity,decimal? Quantity,string? Unit,decimal? UnitPrice,string? Formula,decimal? CalculatedLineTotal);
 public sealed record WorkbookWeeklyRow(int SourceRow,int WeekNumber,string WeekLabel,string ProductName,string QuantityText,string? Purpose);
 public sealed record WorkbookDishReference(string Name,string CategoryKey);
-public sealed record ParsedWorkbook(IReadOnlyList<WorkbookScheduleRow> Schedule,IReadOnlyList<WorkbookCompositionRow> Compositions,IReadOnlyList<WorkbookShoppingRow> Shopping,IReadOnlyList<WorkbookWeeklyRow> Weekly,decimal? MonthlyTotal,string? MonthlyTotalFormula,IReadOnlyList<WorkbookDishReference> Dishes);
+public sealed record WorkbookRecipeInfo(string Name,string CategoryName,decimal TotalMassGrams,decimal? Calories,decimal? Protein,decimal? Fat,decimal? Carbs);
+public sealed record WorkbookRecipeIngredient(string DishName,string IngredientName,decimal Quantity4Portions,string Unit);
+public sealed record ParsedWorkbook(IReadOnlyList<WorkbookScheduleRow> Schedule,IReadOnlyList<WorkbookCompositionRow> Compositions,IReadOnlyList<WorkbookShoppingRow> Shopping,IReadOnlyList<WorkbookWeeklyRow> Weekly,decimal? MonthlyTotal,string? MonthlyTotalFormula,IReadOnlyList<WorkbookDishReference> Dishes,IReadOnlyList<WorkbookRecipeInfo> Recipes,IReadOnlyList<WorkbookRecipeIngredient> RecipeIngredients);
 
 /// <summary>Read-only parser for the established Family Recipes workbook layout. It never executes Excel formulas.</summary>
 public sealed class WorkbookImportParser
@@ -55,10 +57,23 @@ public sealed class WorkbookImportParser
             throw new InvalidDataException("Workbook contains no worksheets.");
         }
 
+        Dictionary<(int Row,int Col),Cell>? FindSheetByKeyword(params string[] keywords)
+        {
+            foreach(var kv in sheets)
+            {
+                if(keywords.Any(kw=>kv.Key.Contains(kw,StringComparison.OrdinalIgnoreCase)))
+                    return kv.Value;
+            }
+            return null;
+        }
+
         var month=FindSheet(0,"месяц","на месяц","меню");
         var salads=FindSheet(1,"салат");
         var monthlyShopping=FindSheet(2,"покуп","список покупок","список");
         var weeklyShopping=FindSheet(3,"недел","спсиок по неделям","недели");
+
+        var recipesSheet = FindSheetByKeyword("рецептур", "кбжу");
+        var ingredientsSheet = FindSheetByKeyword("состав рецептур");
 
         var schedule=new List<WorkbookScheduleRow>();
         var dishes=new Dictionary<string,WorkbookDishReference>(StringComparer.OrdinalIgnoreCase);
@@ -77,18 +92,77 @@ public sealed class WorkbookImportParser
             }
         }
 
+        var recipes = new List<WorkbookRecipeInfo>();
+        if (recipesSheet is not null)
+        {
+            foreach (var rowNo in Rows(recipesSheet).Where(x => x >= 2))
+            {
+                var name = Text(Get(recipesSheet, rowNo, 1));
+                if (string.IsNullOrWhiteSpace(name)) continue;
+                var cat = Text(Get(recipesSheet, rowNo, 2));
+                var totalMass = Decimal(Get(recipesSheet, rowNo, 4)) ?? 1000m;
+                var cal = ParseDecimalVal(Get(recipesSheet, rowNo, 13));
+                var p = ParseDecimalVal(Get(recipesSheet, rowNo, 14));
+                var f = ParseDecimalVal(Get(recipesSheet, rowNo, 15));
+                var c = ParseDecimalVal(Get(recipesSheet, rowNo, 16));
+                recipes.Add(new WorkbookRecipeInfo(name, cat, totalMass, cal, p, f, c));
+                var categoryKey = MapCategoryKey(cat);
+                dishes[$"{categoryKey}|{name}"] = new WorkbookDishReference(name, categoryKey);
+            }
+        }
+
+        var recipeIngredients = new List<WorkbookRecipeIngredient>();
+        if (ingredientsSheet is not null)
+        {
+            foreach (var rowNo in Rows(ingredientsSheet).Where(x => x >= 2))
+            {
+                var dishName = Text(Get(ingredientsSheet, rowNo, 1));
+                if (string.IsNullOrWhiteSpace(dishName)) continue;
+                var ingName = Text(Get(ingredientsSheet, rowNo, 2));
+                if (string.IsNullOrWhiteSpace(ingName)) continue;
+                var qty4 = Decimal(Get(ingredientsSheet, rowNo, 3)) ?? 0m;
+                recipeIngredients.Add(new WorkbookRecipeIngredient(dishName, ingName, qty4, "г"));
+            }
+        }
+
         var compositionRows=new List<WorkbookCompositionRow>();
+        int nameCol = 2, compCol = 3, timeCol = 4;
+        int? calCol = null, pCol = null, fCol = null, cCol = null;
+
+        for (int col = 1; col <= 20; col++)
+        {
+            var header = Text(Get(salads, 1, col)).ToLowerInvariant();
+            if (string.IsNullOrWhiteSpace(header)) continue;
+            if (header.Contains("назв") || header.Contains("блюдо") || header.Contains("наимен")) nameCol = col;
+            else if (header.Contains("состав") || header.Contains("ингред") || header.Contains("рецепт")) compCol = col;
+            else if (header.Contains("время")) timeCol = col;
+            else if (header.Contains("ккал") || header.Contains("калори") || header.Contains("энерг") || header.Contains("kcal")) calCol = col;
+            else if (header.Contains("белк") || header.Contains("белок") || header.Equals("б", StringComparison.OrdinalIgnoreCase) || header.Contains("protein")) pCol = col;
+            else if (header.Contains("жир") || header.Equals("ж", StringComparison.OrdinalIgnoreCase) || header.Contains("fat")) fCol = col;
+            else if (header.Contains("углев") || header.Equals("у", StringComparison.OrdinalIgnoreCase) || header.Contains("carbs") || header.Contains("carbohydrate")) cCol = col;
+        }
+
+        if (calCol is null && Get(salads, 1, 5) != Cell.Empty) calCol = 5;
+        if (pCol is null && Get(salads, 1, 6) != Cell.Empty) pCol = 6;
+        if (fCol is null && Get(salads, 1, 7) != Cell.Empty) fCol = 7;
+        if (cCol is null && Get(salads, 1, 8) != Cell.Empty) cCol = 8;
+
         foreach(var rowNo in Rows(salads).Where(x=>x>=2))
         {
-            var name=Text(Get(salads,rowNo,2));
-            var composition=Text(Get(salads,rowNo,3));
-            var time=Text(Get(salads,rowNo,4));
+            var name=Text(Get(salads,rowNo,nameCol));
+            var composition=Text(Get(salads,rowNo,compCol));
+            var time=Text(Get(salads,rowNo,timeCol));
+            var calories = calCol.HasValue ? ParseDecimalVal(Get(salads, rowNo, calCol.Value)) : null;
+            var protein = pCol.HasValue ? ParseDecimalVal(Get(salads, rowNo, pCol.Value)) : null;
+            var fat = fCol.HasValue ? ParseDecimalVal(Get(salads, rowNo, fCol.Value)) : null;
+            var carbs = cCol.HasValue ? ParseDecimalVal(Get(salads, rowNo, cCol.Value)) : null;
+
             if(name.Length==0)continue;
             if(name.Length>160)name=name[..160];
             if(composition.Length>1000)composition=composition[..1000];
             if(time.Length>100)time=time[..100];
             dishes[$"Salads|{name}"]=new WorkbookDishReference(name,"Salads");
-            compositionRows.Add(new WorkbookCompositionRow(rowNo,name,composition,time.Length==0?null:time));
+            compositionRows.Add(new WorkbookCompositionRow(rowNo,name,composition,time.Length==0?null:time,calories,protein,fat,carbs));
         }
 
         var shoppingRows=new List<WorkbookShoppingRow>();
@@ -133,7 +207,17 @@ public sealed class WorkbookImportParser
             weeklyRows.Add(new WorkbookWeeklyRow(rowNo,weekNumber,weekLabel,product,quantity,purpose.Length==0?null:purpose));
         }
 
-        return new ParsedWorkbook(schedule,compositionRows,shoppingRows,weeklyRows,monthlyTotal,monthlyFormula,dishes.Values.ToList());
+        return new ParsedWorkbook(schedule,compositionRows,shoppingRows,weeklyRows,monthlyTotal,monthlyFormula,dishes.Values.ToList(),recipes,recipeIngredients);
+    }
+
+    private static string MapCategoryKey(string rawCategory)
+    {
+        var lower = rawCategory.Trim().ToLowerInvariant();
+        if (lower.Contains("завтрак")) return "Breakfasts";
+        if (lower.Contains("обед")) return "Soups";
+        if (lower.Contains("ужин")) return "Mains";
+        if (lower.Contains("салат")) return "Salads";
+        return "Mains";
     }
 
     private static XDocument ReadXml(ZipArchive archive,string path)
@@ -211,6 +295,21 @@ public sealed class WorkbookImportParser
     {
         if(decimal.TryParse(cell.Value,NumberStyles.Number,CultureInfo.InvariantCulture,out var value))return value;
         if(decimal.TryParse(cell.Value,NumberStyles.Number,CultureInfo.GetCultureInfo("ru-RU"),out value))return value;
+        return null;
+    }
+
+    private static decimal? ParseDecimalVal(Cell cell)
+    {
+        if (string.IsNullOrWhiteSpace(cell.Value)) return null;
+        var dec = Decimal(cell);
+        if (dec.HasValue && dec.Value >= 0) return dec.Value;
+        var match = Regex.Match(cell.Value, @"(\d+(?:[.,]\d+)?)", RegexOptions.CultureInvariant);
+        if (match.Success)
+        {
+            var str = match.Groups[1].Value.Replace(',', '.');
+            if (decimal.TryParse(str, NumberStyles.Number, CultureInfo.InvariantCulture, out var v) && v >= 0)
+                return v;
+        }
         return null;
     }
 

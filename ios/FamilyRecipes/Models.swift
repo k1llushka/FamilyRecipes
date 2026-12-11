@@ -316,17 +316,40 @@ struct PlanningList: Codable, Identifiable {
     var purchasedCount: Int { items?.filter(\.isPurchased).count ?? 0 }
 }
 
+struct ReplaceDishInput: Codable {
+    let dishId: Int
+}
+
+struct BulkDeleteDishesInput: Codable {
+    let dishIds: [Int]
+}
+
+struct BulkDeleteResponse: Codable {
+    let deletedCount: Int
+    let archivedCount: Int
+    let total: Int
+}
+
 struct ShoppingListCreate: Codable {
     let name: String
     let startDate: String
     let endDate: String
-    let menuPlanId: Int
+    let menuPlanId: Int?
 }
 
 struct ManualShoppingItemInput: Codable {
     let name: String
     let quantity: Decimal
     let unit: String
+    let unitPrice: Decimal?
+}
+
+struct ManualShoppingItemUpdate: Codable {
+    let name: String
+    let quantity: Decimal
+    let unit: String
+    let unitPrice: Decimal?
+    let isPurchased: Bool
 }
 
 struct PlanningItemUpdate: Codable {
@@ -453,7 +476,9 @@ struct ImportBatch: Codable {
     let compositionRows: Int
     let shoppingRows: Int
     let weeklyRows: Int
-    let incompleteDishes: Int
+    let importedDishesCount: Int
+    let readyDishesCount: Int
+    let draftDishesCount: Int
 
     var id: Int { batchId }
 }
@@ -515,7 +540,12 @@ struct OpenFoodFactsSearchResponse: Codable {
 
 // MARK: - Errors
 
-struct APIError: Codable, Error { let error: String }
+struct APIError: Decodable, Error {
+    let error: String?
+    let title: String?
+    let detail: String?
+    var message: String? { error ?? detail ?? title }
+}
 struct EmptyResponse: Decodable {}
 
 // MARK: - Helpers

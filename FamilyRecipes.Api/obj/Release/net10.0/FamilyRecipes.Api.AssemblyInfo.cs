@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FamilyRecipes.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+783551a6da3c4f3f9634dd6092e3a0322214c2ce")]
 [assembly: System.Reflection.AssemblyProductAttribute("FamilyRecipes.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FamilyRecipes.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
