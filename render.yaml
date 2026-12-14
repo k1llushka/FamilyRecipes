@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: familyrecipes-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: DATABASE_PROVIDER
+        value: PostgreSQL
+      - key: ConnectionStrings__FamilyRecipes
+        sync: false
+      - key: Auth__SigningKey
+        sync: false

@@ -1,0 +1,18 @@
+10:public sealed record RegisterInput(string Email,string Password,string DisplayName,string HouseholdName);
+11:public sealed record LoginInput(string Email,string Password);
+12:public sealed record RefreshInput(string RefreshToken,int? HouseholdId=null);
+13:public sealed record HouseholdInput(string Name);
+14:public sealed record InviteInput(string Email);
+16:public sealed record UpdateProfileInput(string DisplayName);
+21:    [AllowAnonymous,HttpPost("register")]
+23:    [AllowAnonymous,HttpPost("login")]
+25:    [AllowAnonymous,HttpPost("refresh")]
+27:    [Authorize,HttpPost("logout")]
+29:    [Authorize,HttpGet("me")]
+=== households ===
+16:    [HttpGet]
+19:    [HttpGet("{id:int}/members")]
+26:    [HttpPost]
+35:    [HttpPost("{id:int}/invites")]
+45:    [HttpPost("invites/accept")]
+56:    [HttpPost("{id:int}/leave")]

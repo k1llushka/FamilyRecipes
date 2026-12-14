@@ -1,0 +1,61 @@
+=== PlanningController routes ===
+16:[ApiController,Route("api/family-members")]
+20:    [HttpGet] public async Task<IActionResult> Get(CancellationToken ct){var members=await db.FamilyMembers.AsNoTracking().Include(x=>x.Portions).T
+21:    [HttpPost] public async Task<IActionResult> Create(FamilyMemberInput input,CancellationToken ct){if(string.IsNullOrWhiteSpace(input.Name)||inpu
+22:    [HttpPatch("{id:int}/active")] public async Task<IActionResult> SetActive(int id,[FromBody]bool isActive,CancellationToken ct){var m=await db.F
+23:    [HttpPut("{id:int}")] public async Task<IActionResult> Update(int id,FamilyMemberInput input,CancellationToken ct){if(string.IsNullOrWhiteSpace
+24:    [HttpDelete("{id:int}")] public async Task<IActionResult> Delete(int id,CancellationToken ct){var member=await db.FamilyMembers.Include(x=>x.Po
+25:    [HttpPut("{id:int}/dish-portions/{dishId:int}")] public async Task<IActionResult> SetDishPortion(int id,int dishId,DishPortionInput input,Cance
+26:    [HttpDelete("{id:int}/dish-portions/{dishId:int}")] public async Task<IActionResult> RemoveDishPortion(int id,int dishId,CancellationToken ct){
+29:[ApiController,Route("api/dishes")]
+33:    [HttpGet] public async Task<IActionResult> Get([FromQuery]int? categoryId,CancellationToken ct){var q=db.Dishes.AsNoTracking().Include(x=>x.Cat
+34:    [HttpGet("categories")] public async Task<IActionResult> Categories(CancellationToken ct)=>Ok(await db.DishCategories.AsNoTracking().Where(x=>x
+35:    [HttpPost] public async Task<IActionResult> Create(DishInput input,CancellationToken ct){var error=Validate(input);if(error is not null)return 
+36:    [HttpPut("{id:int}/recipe")] public async Task<IActionResult> UpdateRecipe(int id,DishInput input,CancellationToken ct){var error=Validate(inpu
+37:    [HttpPut("{id:int}/status")] public async Task<IActionResult> SetStatus(int id,[FromBody]string status,CancellationToken ct){if(status is not (
+38:    [HttpDelete("{id:int}")] public async Task<IActionResult> Delete(int id,CancellationToken ct){var dish=await db.Dishes.FirstOrDefaultAsync(x=>x
+44:[ApiController,Route("api/planning/ingredients")]
+48:    [HttpGet] public async Task<IActionResult> Get(CancellationToken ct)=>Ok(await db.IngredientCatalog.AsNoTracking().Include(x=>x.Category).Order
+49:    [HttpGet("categories")] public async Task<IActionResult> Categories(CancellationToken ct)=>Ok(await db.IngredientCategories.AsNoTracking().Orde
+50:    [HttpPut("{id:int}/category")] public async Task<IActionResult> SetCategory(int id,[FromBody]int? categoryId,CancellationToken ct){var row=awai
+51:    [HttpPut("{id:int}/price")] public async Task<IActionResult> SetPrice(int id,IngredientPriceInput input,CancellationToken ct){if(input.AverageP
+55:[ApiController,Route("api/menu")]
+59:    [HttpGet("rules")] public async Task<IActionResult> Rules(CancellationToken ct)=>Ok((await ruleProvider.LoadAsync(ct)).Values.OrderBy(x=>x.Sort
+60:    [HttpPut("rules/{mealTypeId:int}")] public async Task<IActionResult> UpdateRule(int mealTypeId,MenuGenerationRuleInput input,CancellationToken 
+61:    [HttpPost("generate")] public async Task<IActionResult> Preview(GenerateMenuInput input,CancellationToken ct){try{return Ok(await generator.Pre
+65:[ApiController,Route("api/menu-plans")]
+69:    [HttpGet]
+87:    [HttpGet("{id:int}")]
+142:    [HttpPost] public async Task<IActionResult> Create(CreateMenuInput input,CancellationToken ct){if(string.IsNullOrWhiteSpace(input.Name)||input
+147:    [HttpPost("{planId:int}/regenerate-preview")]
+164:    [HttpPost("{planId:int}/regenerate")]
+179:    }    [HttpPost("{planId:int}/entries/{entryId:int}/replace")] public async Task<IActionResult> ReplaceBatch(int planId,int entryId,ReplaceDish
+180:    [HttpPatch("{planId:int}/entries/{entryId:int}/lock")] public async Task<IActionResult> SetLocked(int planId,int entryId,[FromBody]bool isLock
+181:    [HttpDelete("{id:int}")] public async Task<IActionResult> DeletePlan(int id,CancellationToken ct){var plan=await db.MenuPlans.FindAsync([id],c
+=== Settings ===
+8:public sealed record BudgetInput(decimal? MonthlyBudget,string Currency,decimal? WeeklyBudget=null);
+9:public sealed record NutritionInput(bool IsCaloriesEnabled,bool IsMacrosEnabled,decimal? DailyCalorieTarget,decimal? ProteinTarget,decimal? FatTarget,decimal? CarbohydratesTarget);
+11:[ApiController,Route("api/planning/settings")]
+15:    [HttpGet("budget")] public async Task<IActionResult> Budget(CancellationToken ct)=>Ok(await db.BudgetSettings.AsNoTracking().OrderBy(x=>x.Id).FirstOrDefaultAsync(ct)??new BudgetSetting());
+16:    [HttpPut("budget")] public async Task<IActionResult> SetBudget(BudgetInput input,CancellationToken ct){if(input.MonthlyBudget<0||input.WeeklyBudget<0||string.IsNullOrWhiteSpace(input.Currency)||input.Currency.Leng
+17:    [HttpGet("nutrition")] public async Task<IActionResult> Nutrition(CancellationToken ct)=>Ok(await db.NutritionSettings.AsNoTracking().OrderBy(x=>x.Id).FirstOrDefaultAsync(ct)??new NutritionSetting());
+18:    [HttpPut("nutrition")] public async Task<IActionResult> SetNutrition(NutritionInput input,CancellationToken ct){if(new[]{input.DailyCalorieTarget,input.ProteinTarget,input.FatTarget,input.CarbohydratesTarget}.Any(
+=== BudgetSummary ===
+7:[ApiController,Route("api/planning/budget")]
+11:    [HttpGet("summary")]
+=== MenuNutrition ===
+8:[ApiController,Route("api/menu-plans/{planId:int}/nutrition")]
+12:    [HttpGet]
+=== Imports ===
+9:[ApiController,Authorize,ServiceFilter(typeof(RequireActiveHouseholdFilter)),Route("api/imports")]
+12:    [HttpPost("excel"),Consumes("multipart/form-data"),RequestSizeLimit(15_000_000)]
+28:    [HttpGet]
+32:    [HttpGet("{id:int}")]
+=== Households ===
+11:[ApiController, Authorize, Route("api/households")]
+16:    [HttpGet]
+19:    [HttpGet("{id:int}/members")]
+26:    [HttpPost]
+35:    [HttpPost("{id:int}/invites")]
+45:    [HttpPost("invites/accept")]
+56:    [HttpPost("{id:int}/leave")]

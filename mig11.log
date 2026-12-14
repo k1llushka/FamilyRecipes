@@ -1,0 +1,44 @@
+=== 011 file ===
+total 141
+drwxr-xr-x 1 kasae 197609     0 Dec  9 12:17 .
+drwxr-xr-x 1 kasae 197609     0 Dec  7 11:23 ..
+-rw-r--r-- 1 kasae 197609 13338 Dec  5 12:11 001_family_meal_planning.sql
+-rw-r--r-- 1 kasae 197609  7500 Dec  5 12:35 002_excel_import_and_menu_rules.sql
+-rw-r--r-- 1 kasae 197609  3392 Dec  5 14:06 003_ingredient_categories.sql
+-rw-r--r-- 1 kasae 197609  3138 Dec  5 14:11 004_identity_and_households.sql
+-rw-r--r-- 1 kasae 197609  2914 Dec  5 14:29 0051_legacy_tenant_audit.sql
+-rw-r--r-- 1 kasae 197609  2715 Dec  5 14:24 0052_transfer_legacy_tenant.sql
+-rw-r--r-- 1 kasae 197609  1820 Dec  5 14:16 005_tenant_isolation.sql
+-rw-r--r-- 1 kasae 197609   515 Dec  5 14:37 006_tenant_fk_synthetic_test.sql
+-rw-r--r-- 1 kasae 197609  1565 Dec  5 14:24 006_tenant_foreign_keys.sql
+-rw-r--r-- 1 kasae 197609 19622 Dec  5 15:24 007_tenant_import_batches.sql
+-rw-r--r-- 1 kasae 197609 29475 Dec  5 15:34 008_tenant_relationships.sql
+-rw-r--r-- 1 kasae 197609  7125 Dec  5 16:28 009_household_preferences.sql
+-rw-r--r-- 1 kasae 197609 13310 Dec  9 12:13 010_backfill_dishes_from_recipes.sql
+-rw-r--r-- 1 kasae 197609   828 Dec  9 12:25 011_shopping_item_note.sql
+=== content ===
+﻿/*
+  FamilyRecipes: 011 - optional comment column for shopping list items.
+
+  Why: the clients let the user attach a note to a shopping item ("take the lactose-free
+  one", "check the expiry date"). PlanningShoppingListItem had no such column, so the
+  note could not be persisted and the client could only keep it in memory.
+
+  Additive only: the column is nullable, existing rows are untouched, nothing is dropped.
+  Must stay UTF-8 with BOM so sqlcmd reads the Cyrillic comments correctly.
+*/
+USE FamilyRecipesDB;
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+BEGIN TRY
+ BEGIN TRANSACTION;
+
+ IF COL_LENGTH(N'dbo.PlanningShoppingListItems', N'Note') IS NULL
+  ALTER TABLE dbo.PlanningShoppingListItems ADD Note nvarchar(300) NULL;
+
+ COMMIT TRANSACTION;
+END TRY
+BEGIN CATCH
+ IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+ THROW;
+END CATCH;

@@ -1,0 +1,56 @@
+=== MenuRuleProvider ===
+using FamilyRecipes.Api.Data;
+using Microsoft.EntityFrameworkCore;
+
+namespace FamilyRecipes.Api.Services;
+
+public sealed record EffectiveMenuRule(
+    int MealTypeId,
+    string Key,
+    string Name,
+    int SortOrder,
+    int PreparationDurationDays,
+    int MaxMonthlyOccurrences,
+    bool IsActive,
+    bool IsHouseholdOverride);
+
+/// <summary>Combines global defaults with the current household's private overrides.</summary>
+public sealed class MenuRuleProvider(FamilyRecipesContext db)
+{
+    public async Task<IReadOnlyDictionary<string, EffectiveMenuRule>> LoadAsync(CancellationToken ct = default)
+    {
+        var types = await db.MealTypes.AsNoTracking().OrderBy(x => x.SortOrder).ToListAsync(ct);
+        var defaults = await db.MenuGenerationRules.AsNoTracking().ToDictionaryAsync(x => x.MealTypeId, ct);
+        var overrides = await db.HouseholdMenuGenerationRules.AsNoTracking().ToDictionaryAsync(x => x.MealTypeId, ct);
+        var result = new Dictionary<string, EffectiveMenuRule>(StringComparer.OrdinalIgnoreCase);
+        foreach (var type in types)
+        {
+            if (overrides.TryGetValue(type.Id, out var personal))
+            {
+                result[type.Key] = new(type.Id, type.Key, type.Name, type.SortOrder,
+                    personal.PreparationDurationDays, personal.MaxMonthlyOccurrences, personal.IsActive, true);
+            }
+            else if (defaults.TryGetValue(type.Id, out var standard))
+            {
+                result[type.Key] = new(type.Id, type.Key, type.Name, type.SortOrder,
+                    standard.PreparationDurationDays, standard.MaxMonthlyOccurrences, standard.IsActive, false);
+            }
+        }
+        return result;
+    }
+}
+=== 009 default rules? ===
+38:    IF OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NULL
+40:        CREATE TABLE dbo.HouseholdMenuGenerationRules
+42:            Id int IDENTITY(1,1) NOT NULL CONSTRAINT PK_HouseholdMenuGenerationRules PRIMARY KEY,
+47:            IsActive bit NOT NULL CONSTRAINT DF_HouseholdMenuGenerationRules_IsActive DEFAULT(1),
+48:            UpdatedAt datetime2 NOT NULL CONSTRAINT DF_HouseholdMenuGenerationRules_UpdatedAt DEFAULT(SYSUTCDATETIME()),
+49:            CONSTRAINT UQ_HouseholdMenuGenerationRules_Household_MealType UNIQUE(HouseholdId,MealTypeId),
+50:            CONSTRAINT CK_HouseholdMenuGenerationRules_Duration CHECK(PreparationDurationDays BETWEEN 1 AND 31),
+51:            CONSTRAINT CK_HouseholdMenuGenerationRules_MonthlyLimit CHECK(MaxMonthlyOccurrences BETWEEN 1 AND 31),
+52:            CONSTRAINT FK_HouseholdMenuGenerationRules_Households FOREIGN KEY(HouseholdId) REFERENCES dbo.Households(Id),
+53:            CONSTRAINT FK_HouseholdMenuGenerationRules_MealTypes FOREIGN KEY(MealTypeId) REFERENCES dbo.MealTypes(Id)
+55:        CREATE INDEX IX_HouseholdMenuGenerationRules_MealType ON dbo.HouseholdMenuGenerationRules(MealTypeId);
+99:    EXEC sys.sp_executesql N'CREATE OR ALTER TRIGGER dbo.TR_HouseholdMenuGenerationRules_HouseholdImmutable ON dbo.HouseholdMenuGenerationRules AFTER UPDATE AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN deleted d ON d.Id=i.Id WHERE i.HouseholdId<>d.HouseholdId) BEGIN RAISERROR(N''Tenant ownership is immutable.'',16,1); RETURN; END; END;';
+108:SELECT DB_NAME() AS DatabaseName,OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') AS HouseholdRulesTableId;
+109:SELECT name,is_disabled,is_not_trusted FROM sys.foreign_keys WHERE parent_object_id=OBJECT_ID(N'dbo.HouseholdMenuGenerationRules');

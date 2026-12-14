@@ -1,0 +1,23 @@
+PASS POST /api/family-members :: (201, {'id': 138, 'name': 'Контракт Тест', 'isActive': True})
+PASS PUT /api/family-members/{id} :: 204
+PASS PATCH /api/family-members/{id}/active (raw bool body) :: 204
+PASS DELETE /api/family-members/{id} :: 204
+PASS POST /api/dishes :: (201, {'id': 1924, 'name': 'Контрактное блюдо', 'status': 'Ready'})
+PASS PUT /api/dishes/{id}/recipe :: 204
+PASS PUT /api/dishes/{id}/status (raw string body) :: 204
+PASS PUT /api/dishes/{id}/status -> Ready :: 204
+PASS DELETE /api/dishes/{id} :: 204
+PASS PATCH /api/menu-plans/{planId}/entries/{id}/lock (raw bool) :: 204
+PASS POST /api/menu-plans/{planId}/entries/{id}/replace :: (400, {'error': 'Заменяйте блюдо вариантом из той же категории.'})
+PASS GET /api/menu-plans/{id}/nutrition :: 200
+PASS POST /api/planning/shopping-lists :: (201, 11)
+PASS POST manual item :: (200, {'id': 240, 'ingredientId': 1383, 'name': 'Сметана', 'requiredQuantity': 1, 'availableQuantity': 0, 'purchaseQuantity': 1.0, 'unit': 'шт.', 'isAvailable': False, 'isPurchased': False, 'isManual': True, 'note': None})
+PASS PATCH shopping item :: 204
+PASS POST recalculate :: 204
+PASS GET copy-text :: (200, 'СПИСОК ПОКУПОК: Контракт-список\r\n10.12.2026–12.12.2026\r\n\r\n- Куриный фарш — 460,6')
+PASS DELETE shopping list :: 204
+PASS GET /api/imports :: 200
+PASS GET /api/households :: 200
+PASS GET /api/menu/rules :: (200, 3)
+
+TOTAL=21 PASS=21 FAIL=0

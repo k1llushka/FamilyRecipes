@@ -1,0 +1,7 @@
+Id
+HouseholdId
+MealTypeId
+PreparationDurationDays
+MaxMonthlyOccurrences
+IsActive
+UpdatedAt

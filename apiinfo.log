@@ -1,0 +1,18 @@
+=== Program.cs key lines ===
+17:builder.Services.AddScoped<RequireActiveHouseholdFilter>();
+67:builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
+103:if (!app.Environment.IsDevelopment()) app.UseHttpsRedirection();
+111:app.UseCors();
+=== appsettings.Development ===
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+=== .env (masked) ===
+COMPOSE_PROJECT_NAME=family-recipes
+CONNECTIONSTRING_FAMILYRECIPES=Server=host.docker.internal,1433;Database=FamilyRecipesDB;User Id=familyapp;Password=RecipeSecret123!;Encrypt=False;TrustServerCertificate=True;
+AUTH_SIGNING_KEY=***

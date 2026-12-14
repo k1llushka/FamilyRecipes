@@ -1,0 +1,8 @@
+Id|int|0|NULL
+Name|nvarchar|0|NULL
+DefaultUnit|nvarchar|0|NULL
+AveragePrice|decimal|1|NULL
+PriceUnit|nvarchar|1|NULL
+IsActive|bit|0|((1))
+CategoryId|int|1|NULL
+HouseholdId|int|1|NULL

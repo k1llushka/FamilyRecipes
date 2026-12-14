@@ -1,0 +1,7 @@
+=== UtilityController ===
+6: [HttpGet("home")] public async Task<IActionResult> Home(){var recipes=await db.Recipes.AsNoTracking().Include(x=>x.Category).OrderByDescending(x=>x.CreatedAt
+7: [HttpGet("ingredients")] public async Task<IActionResult> Ingredients([FromQuery]string? q){q=q?.Trim();var items=db.Ingredients.AsNoTracking().AsQueryable()
+8: [HttpPost("photos")] [RequestSizeLimit(5_000_000)] public async Task<IActionResult> Photo(IFormFile file){if(file.Length==0||file.Length>5_000_000)return Bad
+9: [HttpGet("backup")] public async Task<IActionResult> Export(){var data=new{Version=1,ExportedAt=DateTime.UtcNow,Categories=await db.Categories.AsNoTracking()
+10: [HttpGet("settings")] public async Task<IActionResult> Settings()=>Ok(await db.AppSettings.AsNoTracking().ToDictionaryAsync(x=>x.Key,x=>x.Value));
+=== clone/seed proc ===

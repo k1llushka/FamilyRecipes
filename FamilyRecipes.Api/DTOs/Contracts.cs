@@ -1,0 +1,10 @@
+namespace FamilyRecipes.Api.DTOs;
+public record IngredientInput(string Name, decimal Quantity, string Unit, string? Note);
+public record StepInput(int Order, string Instruction);
+public record RecipeInput(string Name, string? Description, int CategoryId, int CookMinutes, int Servings, string? Difficulty, string? Notes, string? PhotoPath, List<IngredientInput> Ingredients, List<StepInput> Steps);
+public record ShoppingInput(string ProductName, decimal Quantity, string Unit);
+public record ShoppingItemUpdate(decimal Quantity,string Unit,bool IsBought);
+public record ShoppingListUpdate(string Name);
+public record RecipeView(int Id,string Name,string? Description,int? CategoryId,string? Category,int CookMinutes,int Servings,string? Difficulty,string? Notes,string? PhotoPath,DateTime CreatedAt,List<RecipeIngredientView> Ingredients,List<RecipeStepView> Steps);
+public record RecipeIngredientView(string Name,decimal? Quantity,string Unit,string? Note);
+public record RecipeStepView(int Order,string Instruction);

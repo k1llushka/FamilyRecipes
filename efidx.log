@@ -1,0 +1,8 @@
+=== EF index for IngredientCatalog ===
+Entity<CatalogIngredient>().ToTable("IngredientCatalog");
+Entity<CatalogIngredient>().HasAlternateKey("Id","HouseholdId");
+Entity<CatalogIngredient>().HasOne<Household>().WithMany().HasForeignKey("HouseholdId").OnDelete(DeleteBehavior.Restrict);
+Entity<CatalogIngredient>().Property(x=>x.AveragePrice).HasPrecision(12,4);
+Entity<CatalogIngredient>().HasOne(x=>x.Category).WithMany(x=>x.Ingredients).HasForeignKey(x=>x.CategoryId).OnDelete(DeleteBehavior.SetNull);
+
+=== migration 008 index ===

@@ -1,0 +1,5 @@
+=== new CatalogIngredient occurrences ===
+FamilyRecipes.Api/Controllers/PlanningController.cs:35:    [HttpPost] public async Task<IActionResult> Create(DishInput input,CancellationToken ct){var error=Validate(input);if(error is not null)return BadRequest(new{error});if(!await db.DishCategories.AnyAsyn
+FamilyRecipes.Api/Controllers/PlanningController.cs:36:    [HttpPut("{id:int}/recipe")] public async Task<IActionResult> UpdateRecipe(int id,DishInput input,CancellationToken ct){var error=Validate(input);if(error is not null)return BadRequest(new{error});if(!
+FamilyRecipes.Api/Controllers/PlanningShoppingController.cs:84:            catalogItem=new CatalogIngredient{Name=name,DefaultUnit=unit,IsActive=true};
+FamilyRecipes.Api/Services/ExcelWorkbookImportService.cs:119:                var ingredient=new CatalogIngredient{Name=name,DefaultUnit=unit,AveragePrice=null,PriceUnit=null,IsActive=true};

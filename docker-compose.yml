@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api
+    restart: unless-stopped
+    ports:
+      - "5050:80"
+    networks:
+      - familyrecipes-net
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__FamilyRecipes: "Server=sql1,1433;Database=FamilyRecipes_TenantTests_FK;User ID=familyrecipes_testapp;Password=${FAMILYRECIPES_DB_PASSWORD:?Create a local .env with FAMILYRECIPES_DB_PASSWORD};Encrypt=True;TrustServerCertificate=True;Application Name=FamilyRecipes.Api;"
+      Auth__SigningKey: "${AUTH_SIGNING_KEY:?Create a local .env with AUTH_SIGNING_KEY}"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/swagger/index.html"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+networks:
+  familyrecipes-net:
+    external: true
+    name: familyrecipes-net

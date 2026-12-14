@@ -1,0 +1,29 @@
+[OK] /api/auth/me vs AccountResponse
+[OK]   households[] vs HouseholdChoice
+[OK] /api/family-members vs FamilyMember
+    server-only (ignored by DTO): ['createdAt']
+[MISMATCH]   portions[] vs MemberPortion
+    DTO-only (would be nil/undecodable): ['id']
+[MISMATCH] /api/dishes vs Dish
+    DTO-only (would be nil/undecodable): ['ingredientCount', 'isReady', 'stepCount']
+[MISMATCH]   ingredients[] vs DishIngredient
+    DTO-only (would be nil/undecodable): ['category']
+[MISMATCH]   steps[] vs DishStep
+    DTO-only (would be nil/undecodable): ['id']
+[OK] /api/dishes/categories vs DishCategory
+[OK] /api/planning/ingredients vs CatalogIngredient
+[MISMATCH] /api/planning/pantry vs PantryItem
+    DTO-only (would be nil/undecodable): ['category', 'name']
+    server-only (ignored by DTO): ['updatedAt']
+[OK]   ingredient{} vs IngredientRef
+    server-only (ignored by DTO): ['averagePrice', 'categoryId', 'defaultUnit', 'isActive', 'priceUnit']
+[OK] /api/menu-plans vs MenuPlanSummary
+[MISMATCH] /api/planning/shopping-lists vs PlanningList
+    DTO-only (would be nil/undecodable): ['endDate', 'id', 'items', 'itemsToBuy', 'menuPlanId', 'name', 'purchasedCount', 'startDate', 'status', 'totalActualCost', 'totalEstimatedCost']
+[MISMATCH] /api/planning/settings/budget vs PlanningSettings
+    DTO-only (would be nil/undecodable): ['carbohydratesTarget', 'dailyCalorieTarget', 'fatTarget', 'isCaloriesEnabled', 'isMacrosEnabled', 'proteinTarget']
+    server-only (ignored by DTO): ['id', 'updatedAt']
+[OK] /api/planning/budget/summary vs BudgetSummary
+[OK] /api/imports vs ImportHistoryItem
+
+RESULT: 7 MISMATCH(ES)

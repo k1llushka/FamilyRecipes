@@ -1,0 +1,9 @@
+=== android kotlin files ===
+ru/familyrecipes/app/data/ApiClient.kt
+ru/familyrecipes/app/data/PlanningModels.kt
+ru/familyrecipes/app/data/PlanningRepository.kt
+ru/familyrecipes/app/MainActivity.kt
+ru/familyrecipes/app/ui/PlanningScreens.kt
+ru/familyrecipes/app/viewmodel/PlanningViewModel.kt
+=== count ===
+6
