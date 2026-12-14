@@ -99,7 +99,6 @@ fun ShoppingScreen(state: UiState, vm: AppViewModel) {
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SecondaryActionButton("Новый список", onClick = { showCreate = !showCreate })
-                SecondaryActionButton("Обновить", onClick = { vm.refreshAll() })
             }
         }
 

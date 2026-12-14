@@ -50,7 +50,7 @@ fun PantryScreen(state: UiState, vm: AppViewModel) {
         item { Spacer(Modifier.height(AppSpacing.s)) }
         item { Text("Кладовая", style = AppTypography.title(), color = AppColors.TerracottaDeep) }
         item { Text("Что уже есть дома — это учитывается в списке покупок", style = AppTypography.body(14), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.68f)) }
-        item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { SecondaryActionButton("Добавить продукт", onClick = { showAdd = true }) ; SecondaryActionButton("Обновить", onClick = { vm.refreshAll() }) } }
+        item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { SecondaryActionButton("Добавить продукт", onClick = { showAdd = true }) } }
 
         if (state.loading && state.pantry.isEmpty()) item { LoadingBlock() }
         state.error?.let { item { ErrorBlock(it) { vm.refreshAll() } } }

@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -68,17 +70,14 @@ fun DishesScreen(state: UiState, vm: AppViewModel) {
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SecondaryActionButton("Добавить блюдо", onClick = { creating = true })
-                SecondaryActionButton("Обновить", onClick = { vm.refreshAll() })
             }
         }
         item { AppTextField(query, { query = it }, label = "Поиск", placeholder = "Название блюда") }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = categoryId == null, onClick = { categoryId = null }, label = { Text("Все") })
                 FilterChip(selected = onlyReady, onClick = { onlyReady = !onlyReady }, label = { Text("Готовые") })
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-                state.categories.take(6).forEach { cat ->
+                state.categories.forEach { cat ->
                     FilterChip(selected = categoryId == cat.id, onClick = { categoryId = if (categoryId == cat.id) null else cat.id }, label = { Text(cat.name) })
                 }
             }
@@ -93,14 +92,20 @@ fun DishesScreen(state: UiState, vm: AppViewModel) {
 
         items(filtered, key = { it.id }) { dish ->
             AppCard {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                     Column(Modifier.weight(1f)) {
                         Text(dish.name, style = AppTypography.heading(15))
-                        Text(listOfNotNull(dish.category, dish.cookingTime?.let { "$it мин" }, dish.defaultPortionGrams?.let { Fmt.grams(it) }).joinToString(" · "), style = AppTypography.caption(12), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f))
+                        Text(
+                            listOfNotNull(dish.category, dish.cookingTime?.let { "$it мин" }, dish.defaultPortionGrams?.let { Fmt.grams(it) }).joinToString(" · "),
+                            style = AppTypography.caption(12),
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
+                        )
                         Text(if (dish.isReady) "Готово" else "Нужно доработать", style = AppTypography.caption(11), color = if (dish.isReady) AppColors.Sage else AppColors.Amber)
                     }
-                    IconButton(onClick = { editing = dish }) { Icon(Icons.Outlined.Edit, contentDescription = "Редактировать") }
-                    IconButton(onClick = { vm.deleteDish(dish.id) }) { Icon(Icons.Outlined.Delete, contentDescription = "Удалить") }
+                    Row {
+                        IconButton(onClick = { editing = dish }) { Icon(Icons.Outlined.Edit, contentDescription = "Редактировать") }
+                        IconButton(onClick = { vm.deleteDish(dish.id) }) { Icon(Icons.Outlined.Delete, contentDescription = "Удалить") }
+                    }
                 }
             }
         }
@@ -193,7 +198,7 @@ private fun DishEditorDialog(
                 item { AppTextField(name, { name = it }, label = "Название") }
                 item {
                     Text("Категория", style = AppTypography.caption(12), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         categories.forEach { cat -> FilterChip(selected = categoryId == cat.id, onClick = { categoryId = cat.id }, label = { Text(cat.name) }) }
                     }
                 }

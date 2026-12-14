@@ -23,13 +23,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ru.familyrecipes.app.UiState
+import ru.familyrecipes.app.data.ApiClient
 import ru.familyrecipes.app.ui.components.AppCard
 import ru.familyrecipes.app.ui.components.AppTextField
 import ru.familyrecipes.app.ui.components.AppTopBrand
 import ru.familyrecipes.app.ui.components.PrimaryActionButton
+import ru.familyrecipes.app.ui.components.SecondaryActionButton
 import ru.familyrecipes.app.ui.theme.AppSpacing
 import ru.familyrecipes.app.ui.theme.AppTypography
 
@@ -112,6 +115,7 @@ fun AuthScreen(
             }
         }
 
-        Text("Данные хранятся на вашем сервере FamilyRecipes.", style = AppTypography.caption(11), color = androidx.compose.material3.MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), textAlign = TextAlign.Center)
+        val context = LocalContext.current
+        Text("Сервер: ${ApiClient.baseUrl(context)}", style = AppTypography.caption(11), color = androidx.compose.material3.MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), textAlign = TextAlign.Center)
     }
 }

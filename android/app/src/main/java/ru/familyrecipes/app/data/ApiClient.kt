@@ -127,7 +127,14 @@ object ApiClient {
     fun baseUrl(context: Context): String {
         val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val saved = prefs.getString(URL_KEY, null)
-        return if (saved.isNullOrBlank()) DEFAULT_URL else runCatching { normalized(saved) }.getOrDefault(DEFAULT_URL)
+        val resolved = if (saved.isNullOrBlank()) DEFAULT_URL else runCatching { normalized(saved) }.getOrDefault(DEFAULT_URL)
+        // Migrate old emulator/local default from previous Android build to production API.
+        if (resolved == "http://10.0.2.2:5050/" || resolved == "http://localhost:5050/") {
+            prefs.edit().putString(URL_KEY, DEFAULT_URL).apply()
+            cachedUrl = null; cachedApi = null
+            return DEFAULT_URL
+        }
+        return resolved
     }
 
     fun setBaseUrl(context: Context, value: String) {
@@ -189,7 +196,10 @@ object ApiClient {
                 else -> message ?: "Ошибка запроса (${error.code()})."
             }
         }
-        is IOException -> "Нет связи с сервером. Проверьте интернет и адрес API."
+        is IOException -> {
+            val detail = error.localizedMessage?.takeIf { it.isNotBlank() }?.let { ": $it" } ?: ""
+            "Нет связи с сервером$detail"
+        }
         else -> error.message?.takeIf { it.isNotBlank() } ?: "Не удалось выполнить запрос."
     }
 
