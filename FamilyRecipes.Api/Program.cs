@@ -74,14 +74,14 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-var connectionString = builder.Configuration.GetConnectionString("FamilyRecipes")
-                       ?? builder.Configuration["CONNECTIONSTRING_FAMILYRECIPES"];
-
-builder.Services.AddDbContext<FamilyRecipesContext>(options =>
+builder.Services.AddDbContext<FamilyRecipesContext>((serviceProvider, options) =>
 {
-    if (!string.IsNullOrWhiteSpace(connectionString))
+    var config = serviceProvider.GetRequiredService<IConfiguration>();
+    var connStr = config.GetConnectionString("FamilyRecipes")
+                  ?? config["CONNECTIONSTRING_FAMILYRECIPES"];
+    if (!string.IsNullOrWhiteSpace(connStr))
     {
-        options.UseSqlServer(connectionString);
+        options.UseSqlServer(connStr);
     }
 });
 
@@ -93,10 +93,13 @@ var app = builder.Build();
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    var configuration = scope.ServiceProvider.GetRequiredService<IConfiguration>();
+    var connectionString = configuration.GetConnectionString("FamilyRecipes")
+                           ?? configuration["CONNECTIONSTRING_FAMILYRECIPES"];
 
     if (string.IsNullOrWhiteSpace(connectionString))
     {
-        logger.LogCritical("CRITICAL: Connection string 'FamilyRecipes' (or 'ConnectionStrings__FamilyRecipes' / 'CONNECTIONSTRING_FAMILYRECIPES') is missing or empty.");
+        logger.LogCritical("CRITICAL: Connection string 'FamilyRecipes' (or 'ConnectionStrings__FamilyRecipes' / 'CONNECTIONSTRING_FAMILYRECIPES') is not configured or is empty.");
         throw new InvalidOperationException("Connection string 'FamilyRecipes' is missing or empty.");
     }
 

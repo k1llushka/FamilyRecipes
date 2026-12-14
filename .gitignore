@@ -1,1 +1,16 @@
+# Environment files
 .env
+
+# Build outputs
+**/bin/
+**/obj/
+
+# IDE / Editor files
+.vs/
+.idea/
+*.user
+*.suo
+
+# Test results and coverage
+**/TestResults/
+*.useros
