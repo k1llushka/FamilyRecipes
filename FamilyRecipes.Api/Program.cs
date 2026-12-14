@@ -5,12 +5,23 @@ using FamilyRecipes.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Microsoft.Data.SqlClient;
+using System.Net.Sockets;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Configure HTTP port listening for Render / container hosting
+var portVar = builder.Configuration["PORT"] ?? Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrWhiteSpace(portVar) && int.TryParse(portVar, out var port))
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
+
 var configuredSigningKey = builder.Configuration["Auth:SigningKey"];
 const string developmentSigningKey = "development-only-change-this-signing-key-32-chars";
 if (!builder.Environment.IsDevelopment() && (string.IsNullOrWhiteSpace(configuredSigningKey) || configuredSigningKey == developmentSigningKey || Encoding.UTF8.GetByteCount(configuredSigningKey) < 32))
     throw new InvalidOperationException("Production requires Auth:SigningKey with at least 32 bytes from a secret store.");
+
 builder.Services.AddControllers();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<TenantContext>();
@@ -62,35 +73,69 @@ builder.Services.AddSwaggerGen(options =>
         }
     });
 });
+
+var connectionString = builder.Configuration.GetConnectionString("FamilyRecipes")
+                       ?? builder.Configuration["CONNECTIONSTRING_FAMILYRECIPES"];
+
 builder.Services.AddDbContext<FamilyRecipesContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("FamilyRecipes")));
+{
+    if (!string.IsNullOrWhiteSpace(connectionString))
+    {
+        options.UseSqlServer(connectionString);
+    }
+});
+
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
     .AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
+
 var app = builder.Build();
+
 await using (var scope = app.Services.CreateAsyncScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<FamilyRecipesContext>();
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+
+    if (string.IsNullOrWhiteSpace(connectionString))
+    {
+        logger.LogCritical("CRITICAL: Connection string 'FamilyRecipes' (or 'ConnectionStrings__FamilyRecipes' / 'CONNECTIONSTRING_FAMILYRECIPES') is missing or empty.");
+        throw new InvalidOperationException("Connection string 'FamilyRecipes' is missing or empty.");
+    }
+
+    var db = scope.ServiceProvider.GetRequiredService<FamilyRecipesContext>();
     var databaseAvailable = false;
     const int databaseConnectAttempts = 30;
+    string? lastDiagnosticReason = null;
+
     for (var attempt = 1; attempt <= databaseConnectAttempts; attempt++)
     {
         try
         {
-            databaseAvailable = await db.Database.CanConnectAsync();
+            var conn = db.Database.GetDbConnection();
+            await conn.OpenAsync();
+            await conn.CloseAsync();
+            databaseAvailable = true;
         }
         catch (Exception ex)
         {
-            logger.LogWarning("SQL Server is not ready yet (attempt {Attempt}/{MaxAttempts}, {ErrorType}).", attempt, databaseConnectAttempts, ex.GetType().Name);
+            databaseAvailable = false;
+            var (category, message) = ClassifyDatabaseException(ex);
+            lastDiagnosticReason = $"[{category}] {message}";
+            logger.LogWarning(
+                "SQL Server is not ready yet (attempt {Attempt}/{MaxAttempts}). Reason: [{Category}] {Message}",
+                attempt, databaseConnectAttempts, category, message);
         }
+
         if (databaseAvailable) break;
         if (attempt < databaseConnectAttempts) await Task.Delay(TimeSpan.FromSeconds(2));
     }
+
     if (!databaseAvailable)
     {
-        logger.LogCritical("CRITICAL: FamilyRecipes SQL Server database is unavailable after {Attempts} attempts.", databaseConnectAttempts);
-        throw new InvalidOperationException("FamilyRecipes SQL Server database is unavailable.");
+        logger.LogCritical(
+            "CRITICAL: FamilyRecipes SQL Server database is unavailable after {Attempts} attempts. Last error: {LastError}",
+            databaseConnectAttempts, lastDiagnosticReason ?? "Unknown connection failure");
+        throw new InvalidOperationException($"FamilyRecipes SQL Server database is unavailable. Last error: {lastDiagnosticReason}");
     }
+
     try
     {
         var schemaReady = await db.Database.SqlQuery<int>($"SELECT CASE WHEN COL_LENGTH(N'dbo.SourceImportBatches',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.MenuEntries',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.ShoppingItems',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.DishIngredients',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.AppSettings',N'HouseholdId') IS NOT NULL AND OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NOT NULL THEN 1 ELSE 0 END AS [Value]").SingleAsync();
@@ -107,22 +152,26 @@ await using (var scope = app.Services.CreateAsyncScope())
         throw;
     }
 }
+
 app.UseExceptionHandler(error => error.Run(async context =>
 {
-    var exception=context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;
+    var exception = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;
     context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("ApiExceptionHandler")
-        .LogError(exception,"Unhandled API request failed at {RequestPath}",context.Request.Path);
+        .LogError(exception, "Unhandled API request failed at {RequestPath}", context.Request.Path);
     context.Response.StatusCode = StatusCodes.Status500InternalServerError;
     context.Response.ContentType = "application/problem+json";
     await context.Response.WriteAsJsonAsync(new { title = "Внутренняя ошибка сервера", status = 500 });
 }));
+
 if (!app.Environment.IsDevelopment()) app.UseHttpsRedirection();
+
 var recipeImageRoot = new[]
 {
     Path.Combine(builder.Environment.ContentRootPath, "wwwroot"),
     Path.Combine(builder.Environment.ContentRootPath, "FamilyRecipes.Api", "wwwroot"),
     Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", "..", "..", "..", "FamilyRecipes.Api", "wwwroot"))
 }.FirstOrDefault(Directory.Exists) ?? throw new DirectoryNotFoundException("Не найдена папка FamilyRecipes.Api/wwwroot.");
+
 app.UseStaticFiles(new StaticFileOptions { FileProvider = new PhysicalFileProvider(recipeImageRoot) });
 app.UseCors();
 if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
@@ -130,5 +179,58 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();
+
+static (string Category, string Message) ClassifyDatabaseException(Exception ex)
+{
+    if (ex is SqlException sqlEx)
+    {
+        switch (sqlEx.Number)
+        {
+            case 18456:
+                return ("AuthenticationFailed", "SQL Server login failed. Invalid username or password.");
+            case 4060:
+                return ("DatabaseNotFound", "Specified database cannot be opened or does not exist on SQL Server.");
+            case -1:
+            case -2:
+            case 26:
+            case 53:
+            case 10060:
+            case 10061:
+                return ("HostUnreachable", "SQL Server host is unreachable, connection timed out, or port 1433 is closed.");
+            case 20:
+                return ("TlsCertificateError", "Encryption or SSL/TLS certificate validation failed when connecting to SQL Server.");
+            default:
+                if (sqlEx.Message.Contains("certificate", StringComparison.OrdinalIgnoreCase) ||
+                    sqlEx.Message.Contains("SSL", StringComparison.OrdinalIgnoreCase) ||
+                    sqlEx.Message.Contains("trust", StringComparison.OrdinalIgnoreCase))
+                {
+                    return ("TlsCertificateError", "Encryption or SSL/TLS certificate validation failed.");
+                }
+                if (sqlEx.Message.Contains("login failed", StringComparison.OrdinalIgnoreCase))
+                {
+                    return ("AuthenticationFailed", "SQL Server login failed.");
+                }
+                return ("SqlError", $"SQL Exception (Number {sqlEx.Number}): {SanitizeMessage(sqlEx.Message)}");
+        }
+    }
+
+    if (ex is SocketException or TimeoutException)
+    {
+        return ("HostUnreachable", "Network error or timeout when connecting to SQL Server host.");
+    }
+
+    return (ex.GetType().Name, SanitizeMessage(ex.Message));
+}
+
+static string SanitizeMessage(string rawMessage)
+{
+    if (string.IsNullOrWhiteSpace(rawMessage)) return "No detail available.";
+    var sanitized = System.Text.RegularExpressions.Regex.Replace(
+        rawMessage,
+        @"(Password|Pwd|Secret)\s*=\s*[^;]+",
+        "$1=*****",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    return sanitized;
+}
 
 public partial class Program { }
