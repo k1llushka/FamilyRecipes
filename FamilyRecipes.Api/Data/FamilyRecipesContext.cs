@@ -74,7 +74,7 @@ public sealed class FamilyRecipesContext(DbContextOptions<FamilyRecipesContext> 
         b.Entity<Household>().ToTable("Households"); b.Entity<Household>().HasOne(x=>x.Owner).WithMany().HasForeignKey(x=>x.OwnerUserId).OnDelete(DeleteBehavior.Restrict);
         b.Entity<HouseholdMembership>().ToTable("HouseholdMemberships"); b.Entity<HouseholdMembership>().HasKey(x=>new{x.HouseholdId,x.UserId}); b.Entity<HouseholdMembership>().HasOne(x=>x.Household).WithMany(x=>x.Members).HasForeignKey(x=>x.HouseholdId).OnDelete(DeleteBehavior.Cascade); b.Entity<HouseholdMembership>().HasOne(x=>x.User).WithMany(x=>x.Memberships).HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.Cascade);
         b.Entity<RefreshSession>().ToTable("RefreshSessions"); b.Entity<RefreshSession>().HasIndex(x=>x.TokenHash).IsUnique(); b.Entity<RefreshSession>().HasOne(x=>x.User).WithMany().HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.Cascade);
-        b.Entity<HouseholdInvite>().ToTable("HouseholdInvites"); b.Entity<HouseholdInvite>().HasIndex(x=>x.TokenHash).IsUnique(); b.Entity<HouseholdInvite>().HasOne(x=>x.Household).WithMany().HasForeignKey(x=>x.HouseholdId).OnDelete(DeleteBehavior.Cascade);
+        b.Entity<HouseholdInvite>().ToTable("HouseholdInvites"); b.Entity<HouseholdInvite>().HasIndex(x=>x.TokenHash).IsUnique(); b.Entity<HouseholdInvite>().HasOne(x=>x.Household).WithMany().HasForeignKey(x=>x.HouseholdId).OnDelete(DeleteBehavior.Cascade); b.Entity<HouseholdInvite>().HasOne<AppUser>().WithMany().HasForeignKey(x => x.CreatedByUserId).OnDelete(DeleteBehavior.Restrict);
         // This SQL Server database predates the current API. Keep its column names and rows intact.
         b.Entity<Category>().Property(x => x.Id).HasColumnName("CategoryID");
         b.Entity<Ingredient>().Property(x => x.Id).HasColumnName("IngredientID");
@@ -96,6 +96,7 @@ public sealed class FamilyRecipesContext(DbContextOptions<FamilyRecipesContext> 
         b.Entity<RecipeStep>().HasIndex(x => new { x.RecipeId, x.Order }).IsUnique();
         b.Entity<RecipeStep>().HasOne(x => x.Recipe).WithMany(x => x.Steps).HasForeignKey(x => new { x.RecipeId, x.HouseholdId }).HasPrincipalKey("Id", "HouseholdId").OnDelete(DeleteBehavior.Cascade);
         b.Entity<Recipe>().HasAlternateKey("Id", "HouseholdId");
+        b.Entity<Recipe>().HasOne<Household>().WithMany().HasForeignKey("HouseholdId").OnDelete(DeleteBehavior.Restrict);
         b.Entity<Recipe>().HasOne(x => x.Category).WithMany(x => x.Recipes).HasForeignKey(x => x.CategoryId).OnDelete(DeleteBehavior.Restrict);
         b.Entity<ShoppingList>().HasAlternateKey("Id", "HouseholdId"); b.Entity<ShoppingList>().HasOne<Household>().WithMany().HasForeignKey("HouseholdId").OnDelete(DeleteBehavior.Restrict);
         b.Entity<ShoppingItem>().HasOne(x => x.ShoppingList).WithMany(x => x.Items).HasForeignKey(x => new { x.ShoppingListId, x.HouseholdId }).HasPrincipalKey("Id", "HouseholdId").OnDelete(DeleteBehavior.Cascade);

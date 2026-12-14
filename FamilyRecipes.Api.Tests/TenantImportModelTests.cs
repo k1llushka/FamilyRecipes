@@ -128,4 +128,26 @@ public sealed class TenantImportModelTests
         Assert.NotNull(dishEntity);
         Assert.NotEmpty(dishEntity.GetDeclaredQueryFilters());
     }
+
+    [Fact]
+    public void Recipe_And_HouseholdInvite_Relationships_AreConfiguredCorrectly()
+    {
+        var options = new DbContextOptionsBuilder<FamilyRecipesContext>()
+            .UseSqlServer("Server=localhost;Database=ModelOnly;Trusted_Connection=True;TrustServerCertificate=True")
+            .Options;
+        using var db = new FamilyRecipesContext(options, new TenantContext(new HttpContextAccessor()));
+
+        var recipeEntity = db.Model.FindEntityType(typeof(Recipe))!;
+        var recipeFk = recipeEntity.GetForeignKeys().Single(fk => fk.PrincipalEntityType.ClrType == typeof(Household));
+        Assert.Equal(DeleteBehavior.Restrict, recipeFk.DeleteBehavior);
+        Assert.Equal("HouseholdId", recipeFk.Properties.Single().Name);
+
+        var inviteEntity = db.Model.FindEntityType(typeof(HouseholdInvite))!;
+        var inviteFk = inviteEntity.GetForeignKeys().Single(fk => fk.PrincipalEntityType.ClrType == typeof(AppUser));
+        Assert.Equal(DeleteBehavior.Restrict, inviteFk.DeleteBehavior);
+        Assert.Equal("CreatedByUserId", inviteFk.Properties.Single().Name);
+
+        var totalFks = db.Model.GetEntityTypes().Sum(e => e.GetForeignKeys().Count());
+        Assert.Equal(51, totalFks);
+    }
 }

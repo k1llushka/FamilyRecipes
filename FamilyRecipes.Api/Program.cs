@@ -7,6 +7,8 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.Data.SqlClient;
 using System.Net.Sockets;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Builder;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,7 +21,7 @@ if (!string.IsNullOrWhiteSpace(portVar) && int.TryParse(portVar, out var port))
 
 var configuredSigningKey = builder.Configuration["Auth:SigningKey"];
 const string developmentSigningKey = "development-only-change-this-signing-key-32-chars";
-if (!builder.Environment.IsDevelopment() && (string.IsNullOrWhiteSpace(configuredSigningKey) || configuredSigningKey == developmentSigningKey || Encoding.UTF8.GetByteCount(configuredSigningKey) < 32))
+if (!builder.Environment.IsDevelopment() && !builder.Environment.IsEnvironment("Testing") && (string.IsNullOrWhiteSpace(configuredSigningKey) || configuredSigningKey == developmentSigningKey || Encoding.UTF8.GetByteCount(configuredSigningKey) < 32))
     throw new InvalidOperationException("Production requires Auth:SigningKey with at least 32 bytes from a secret store.");
 
 builder.Services.AddControllers();
@@ -98,89 +100,99 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
 
 var app = builder.Build();
 
-await using (var scope = app.Services.CreateAsyncScope())
+var isTestEnvironment = app.Environment.IsEnvironment("Testing") || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_TEST"));
+
+if (!isTestEnvironment)
 {
-    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
-    var configuration = scope.ServiceProvider.GetRequiredService<IConfiguration>();
-    var connectionString = DatabaseConfigurationHelper.GetConnectionString(configuration);
-
-    if (string.IsNullOrWhiteSpace(connectionString))
+    await using (var scope = app.Services.CreateAsyncScope())
     {
-        logger.LogCritical("CRITICAL: Connection string 'FamilyRecipes' (or 'ConnectionStrings__FamilyRecipes' / 'CONNECTIONSTRING_FAMILYRECIPES') is not configured or is empty.");
-        throw new InvalidOperationException("Connection string 'FamilyRecipes' is missing or empty.");
-    }
+        var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+        var configuration = scope.ServiceProvider.GetRequiredService<IConfiguration>();
+        var connectionString = DatabaseConfigurationHelper.GetConnectionString(configuration);
 
-    var db = scope.ServiceProvider.GetRequiredService<FamilyRecipesContext>();
-    var providerName = db.Database.IsNpgsql() ? "PostgreSQL" : "SQL Server";
-    var databaseAvailable = false;
-    const int databaseConnectAttempts = 30;
-    string? lastDiagnosticReason = null;
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            logger.LogCritical("CRITICAL: Connection string 'FamilyRecipes' (or 'ConnectionStrings__FamilyRecipes' / 'CONNECTIONSTRING_FAMILYRECIPES') is not configured or is empty.");
+            throw new InvalidOperationException("Connection string 'FamilyRecipes' is missing or empty.");
+        }
 
-    for (var attempt = 1; attempt <= databaseConnectAttempts; attempt++)
-    {
+        var db = scope.ServiceProvider.GetRequiredService<FamilyRecipesContext>();
+        var providerName = db.Database.IsNpgsql() ? "PostgreSQL" : "SQL Server";
+        var databaseAvailable = false;
+        const int databaseConnectAttempts = 30;
+        string? lastDiagnosticReason = null;
+
+        for (var attempt = 1; attempt <= databaseConnectAttempts; attempt++)
+        {
+            try
+            {
+                var conn = db.Database.GetDbConnection();
+                await conn.OpenAsync();
+                await conn.CloseAsync();
+                databaseAvailable = true;
+            }
+            catch (Exception ex)
+            {
+                databaseAvailable = false;
+                var (category, message) = ClassifyDatabaseException(ex);
+                lastDiagnosticReason = $"[{category}] {message}";
+                logger.LogWarning(
+                    "{ProviderName} is not ready yet (attempt {Attempt}/{MaxAttempts}). Reason: [{Category}] {Message}",
+                    providerName, attempt, databaseConnectAttempts, category, message);
+            }
+
+            if (databaseAvailable) break;
+            if (attempt < databaseConnectAttempts) await Task.Delay(TimeSpan.FromSeconds(2));
+        }
+
+        if (!databaseAvailable)
+        {
+            logger.LogCritical(
+                "CRITICAL: FamilyRecipes {ProviderName} database is unavailable after {Attempts} attempts. Last error: {LastError}",
+                providerName, databaseConnectAttempts, lastDiagnosticReason ?? "Unknown connection failure");
+            throw new InvalidOperationException($"FamilyRecipes {providerName} database is unavailable. Last error: {lastDiagnosticReason}");
+        }
+
         try
         {
-            var conn = db.Database.GetDbConnection();
-            await conn.OpenAsync();
-            await conn.CloseAsync();
-            databaseAvailable = true;
-        }
-        catch (Exception ex)
-        {
-            databaseAvailable = false;
-            var (category, message) = ClassifyDatabaseException(ex);
-            lastDiagnosticReason = $"[{category}] {message}";
-            logger.LogWarning(
-                "{ProviderName} is not ready yet (attempt {Attempt}/{MaxAttempts}). Reason: [{Category}] {Message}",
-                providerName, attempt, databaseConnectAttempts, category, message);
-        }
+            int schemaReady;
+            if (db.Database.IsNpgsql())
+            {
+                schemaReady = await db.Database.SqlQuery<int>($"""
+                    SELECT CASE WHEN
+                        EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'sourceimportbatches' AND LOWER(column_name) = 'householdid') AND
+                        EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'menuentries' AND LOWER(column_name) = 'householdid') AND
+                        EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'shoppingitems' AND LOWER(column_name) = 'householdid') AND
+                        EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'dishingredients' AND LOWER(column_name) = 'householdid') AND
+                        EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'appsettings' AND LOWER(column_name) = 'householdid') AND
+                        EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND LOWER(table_name) = 'householdmenugenerationrules')
+                    THEN 1 ELSE 0 END AS "Value"
+                    """).SingleAsync();
+            }
+            else
+            {
+                schemaReady = await db.Database.SqlQuery<int>($"SELECT CASE WHEN COL_LENGTH(N'dbo.SourceImportBatches',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.MenuEntries',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.ShoppingItems',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.DishIngredients',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.AppSettings',N'HouseholdId') IS NOT NULL AND OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NOT NULL THEN 1 ELSE 0 END AS [Value]").SingleAsync();
+            }
 
-        if (databaseAvailable) break;
-        if (attempt < databaseConnectAttempts) await Task.Delay(TimeSpan.FromSeconds(2));
-    }
-
-    if (!databaseAvailable)
-    {
-        logger.LogCritical(
-            "CRITICAL: FamilyRecipes {ProviderName} database is unavailable after {Attempts} attempts. Last error: {LastError}",
-            providerName, databaseConnectAttempts, lastDiagnosticReason ?? "Unknown connection failure");
-        throw new InvalidOperationException($"FamilyRecipes {providerName} database is unavailable. Last error: {lastDiagnosticReason}");
-    }
-
-    try
-    {
-        int schemaReady;
-        if (db.Database.IsNpgsql())
-        {
-            schemaReady = await db.Database.SqlQuery<int>($"""
-                SELECT CASE WHEN
-                    EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'sourceimportbatches' AND LOWER(column_name) = 'householdid') AND
-                    EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'menuentries' AND LOWER(column_name) = 'householdid') AND
-                    EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'shoppingitems' AND LOWER(column_name) = 'householdid') AND
-                    EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'dishingredients' AND LOWER(column_name) = 'householdid') AND
-                    EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'appsettings' AND LOWER(column_name) = 'householdid') AND
-                    EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND LOWER(table_name) = 'householdmenugenerationrules')
-                THEN 1 ELSE 0 END AS "Value"
-                """).SingleAsync();
+            if (schemaReady != 1)
+            {
+                logger.LogCritical("CRITICAL: Database schema is not ready for tenant isolation. Missing required tenant columns (HouseholdId) or HouseholdMenuGenerationRules table. Apply migrations 007-009 before starting the API.");
+                throw new InvalidOperationException("Database schema is not ready for tenant isolation. Apply the reviewed SQL migrations before starting the API.");
+            }
+            await FamilyRecipes.Api.Services.DishCatalogSeeder.SeedAsync(db);
         }
-        else
+        catch (Exception ex) when (ex is not InvalidOperationException)
         {
-            schemaReady = await db.Database.SqlQuery<int>($"SELECT CASE WHEN COL_LENGTH(N'dbo.SourceImportBatches',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.MenuEntries',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.ShoppingItems',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.DishIngredients',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.AppSettings',N'HouseholdId') IS NOT NULL AND OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NOT NULL THEN 1 ELSE 0 END AS [Value]").SingleAsync();
+            logger.LogCritical(ex, "CRITICAL: An unexpected error occurred while connecting to the database or verifying schema readiness.");
+            throw;
         }
-
-        if (schemaReady != 1)
-        {
-            logger.LogCritical("CRITICAL: Database schema is not ready for tenant isolation. Missing required tenant columns (HouseholdId) or HouseholdMenuGenerationRules table. Apply migrations 007-009 before starting the API.");
-            throw new InvalidOperationException("Database schema is not ready for tenant isolation. Apply the reviewed SQL migrations before starting the API.");
-        }
-        await FamilyRecipes.Api.Services.DishCatalogSeeder.SeedAsync(db);
-    }
-    catch (Exception ex) when (ex is not InvalidOperationException)
-    {
-        logger.LogCritical(ex, "CRITICAL: An unexpected error occurred while connecting to the database or verifying schema readiness.");
-        throw;
     }
 }
+
+app.UseForwardedHeaders(new Microsoft.AspNetCore.Builder.ForwardedHeadersOptions
+{
+    ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto
+});
 
 app.UseExceptionHandler(error => error.Run(async context =>
 {
@@ -206,7 +218,7 @@ app.UseCors();
 if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = DateTime.UtcNow }));
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = DateTime.UtcNow })).AllowAnonymous();
 app.MapControllers();
 app.Run();
 

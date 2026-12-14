@@ -153,4 +153,17 @@ public sealed class DatabaseProviderConfigurationTests
         Assert.Contains("CONVERT(decimal(12,3),0)", sqlComputedSql);
         Assert.Contains("CAST(0 AS decimal(12,3))", pgComputedSql);
     }
+
+    [Fact]
+    public async Task Health_Endpoint_Is_Accessible_Without_Authentication()
+    {
+        using var factory = new TestApiHost.Factory("Server=localhost;Database=ModelOnly;Trusted_Connection=True;TrustServerCertificate=True");
+        using var client = factory.CreateClient();
+        var response = await client.GetAsync("/health");
+        Assert.Equal(System.Net.HttpStatusCode.OK, response.StatusCode);
+        var content = await response.Content.ReadAsStringAsync();
+        Assert.Contains("healthy", content);
+        Assert.DoesNotContain("Password", content, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Server=", content, StringComparison.OrdinalIgnoreCase);
+    }
 }
