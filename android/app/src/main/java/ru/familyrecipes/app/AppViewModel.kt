@@ -241,6 +241,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         } catch (t: Throwable) { fail(t) }
     }
     fun openPlan(planId: Int) = viewModelScope.launch {
+        if (planId <= 0) { state = state.copy(selectedPlan = null, menuNutrition = null); return@launch }
         state = state.copy(loading = true, error = null)
         try {
             val detail = repo.plan(planId)
@@ -248,6 +249,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             state = state.copy(loading = false, selectedPlan = detail, menuNutrition = nutrition)
         } catch (t: Throwable) { fail(t) }
     }
+    fun closePlan() { state = state.copy(selectedPlan = null, menuNutrition = null, regeneratePreview = null) }
     fun regeneratePreview(planId: Int) = viewModelScope.launch {
         state = state.copy(saving = true, busyMessage = "Готовим новый вариант…", error = null)
         try { state = state.copy(saving = false, busyMessage = null, regeneratePreview = repo.regeneratePreview(planId)) }

@@ -48,7 +48,9 @@ fun HomeScreen(
     onOpenMenu: () -> Unit,
     onOpenShopping: () -> Unit,
     onOpenPantry: () -> Unit,
-    onOpenDishes: () -> Unit
+    onOpenDishes: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenFamily: () -> Unit
 ) {
     LaunchedEffect(Unit) { if (state.plans.isEmpty() && !state.loading) vm.refreshAll(silent = true) }
     val today = LocalDate.now().toString()
@@ -119,10 +121,11 @@ fun HomeScreen(
         }
 
         SectionTitle("Быстрые действия")
-        QuickRow("Состав семьи", "${state.members.count { it.isActive }} активных участников", Icons.Outlined.Person, onOpenPantry)
+        QuickRow("Состав семьи", "${state.members.count { it.isActive }} активных участников", Icons.Outlined.Person, onOpenFamily)
         QuickRow("Каталог блюд", "${state.dishes.size} блюд, ${state.dishes.count { it.isReady }} готовы", Icons.Outlined.RestaurantMenu, onOpenDishes)
         QuickRow("Покупки", "Списки и товары", Icons.Outlined.ShoppingCart, onOpenShopping)
         QuickRow("Кладовая", "Что уже есть дома", Icons.Outlined.Kitchen, onOpenPantry)
+        QuickRow("Настройки", "Профиль, бюджет, импорт и сервер", Icons.Outlined.Settings, onOpenSettings)
 
         if (state.budget?.monthlyBudget != null) {
             SectionTitle("Бюджет")

@@ -12,8 +12,8 @@
 9-->INJECTED
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:70-131
-11-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:87-129
+11-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:70-131
+11-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:87-129
 12
 13    <permission
 13-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/3c8b2778787078bdb61217d72d05a86b/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
@@ -27,38 +27,38 @@
 17-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/3c8b2778787078bdb61217d72d05a86b/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
 18
 19    <application
-19-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:131-600
+19-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:131-600
 20        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 20-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/3c8b2778787078bdb61217d72d05a86b/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
 21        android:debuggable="true"
 22        android:extractNativeLibs="false"
 22-->INJECTED
 23        android:icon="@mipmap/ic_launcher"
-23-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:209-243
+23-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:209-243
 24        android:label="Семейные рецепты"
-24-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:176-208
+24-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:176-208
 25        android:networkSecurityConfig="@xml/network_security_config"
-25-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:290-350
+25-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:290-350
 26        android:roundIcon="@mipmap/ic_launcher_round"
-26-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:244-289
+26-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:244-289
 27        android:testOnly="true"
 28        android:theme="@style/AppTheme" >
-28-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:144-175
+28-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:144-175
 29        <activity
-29-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:351-586
+29-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:351-586
 30            android:name="ru.familyrecipes.app.MainActivity"
-30-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:361-409
+30-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:361-409
 31            android:exported="true" >
-31-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:410-433
+31-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:410-433
 32            <intent-filter>
-32-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:434-575
+32-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:434-575
 33                <action android:name="android.intent.action.MAIN" />
-33-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:449-500
-33-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:457-498
+33-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:449-500
+33-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:457-498
 34
 35                <category android:name="android.intent.category.LAUNCHER" />
-35-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:500-559
-35-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:510-557
+35-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:500-559
+35-->/Users/kiluuu/FamilyRecipes-recovery/android/app/src/main/AndroidManifest.xml:1:510-557
 36            </intent-filter>
 37        </activity>
 38

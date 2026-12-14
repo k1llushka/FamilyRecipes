@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -35,9 +36,11 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import ru.familyrecipes.app.ui.screens.AuthScreen
 import ru.familyrecipes.app.ui.screens.DishesScreen
+import ru.familyrecipes.app.ui.screens.FamilyScreen
 import ru.familyrecipes.app.ui.screens.HomeScreen
 import ru.familyrecipes.app.ui.screens.MenuScreen
 import ru.familyrecipes.app.ui.screens.PantryScreen
+import ru.familyrecipes.app.ui.screens.SettingsScreen
 import ru.familyrecipes.app.ui.screens.ShoppingScreen
 import ru.familyrecipes.app.ui.theme.AppColors
 import ru.familyrecipes.app.ui.theme.AppTypography
@@ -71,7 +74,6 @@ fun FamilyRecipesApp(vm: AppViewModel) {
     }
     LaunchedEffect(state.error) {
         val msg = state.error ?: return@LaunchedEffect
-        // errors are shown inline on screens too; snackbar gives immediate feedback
         snackbar.showSnackbar(msg)
         vm.clearError()
     }
@@ -86,6 +88,8 @@ fun FamilyRecipesApp(vm: AppViewModel) {
     }
 
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    var showSettings by rememberSaveable { mutableStateOf(false) }
+    var showFamily by rememberSaveable { mutableStateOf(false) }
     val tabs = listOf(
         TabItem("Главная", Icons.Outlined.Home),
         TabItem("Меню", Icons.Outlined.CalendarMonth),
@@ -103,7 +107,7 @@ fun FamilyRecipesApp(vm: AppViewModel) {
                 tabs.forEachIndexed { index, item ->
                     NavigationBarItem(
                         selected = tab == index,
-                        onClick = { tab = index },
+                        onClick = { tab = index; showSettings = false; showFamily = false },
                         icon = { Icon(item.icon, contentDescription = item.label) },
                         label = { Text(item.label, style = AppTypography.caption(11), maxLines = 1) },
                         colors = NavigationBarItemDefaults.colors(
@@ -117,12 +121,22 @@ fun FamilyRecipesApp(vm: AppViewModel) {
         }
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            when (tab) {
-                0 -> HomeScreen(state = state, vm = vm, onOpenMenu = { tab = 1 }, onOpenShopping = { tab = 2 }, onOpenPantry = { tab = 3 }, onOpenDishes = { tab = 4 })
-                1 -> MenuScreen(state = state, vm = vm)
-                2 -> ShoppingScreen(state = state, vm = vm)
-                3 -> PantryScreen(state = state, vm = vm)
-                4 -> DishesScreen(state = state, vm = vm)
+            when {
+                showSettings -> SettingsScreen(state = state, vm = vm, onClose = { showSettings = false })
+                showFamily -> FamilyScreen(state = state, vm = vm, onBack = { showFamily = false })
+                tab == 0 -> HomeScreen(
+                    state = state, vm = vm,
+                    onOpenMenu = { tab = 1 },
+                    onOpenShopping = { tab = 2 },
+                    onOpenPantry = { tab = 3 },
+                    onOpenDishes = { tab = 4 },
+                    onOpenSettings = { showSettings = true },
+                    onOpenFamily = { showFamily = true }
+                )
+                tab == 1 -> MenuScreen(state = state, vm = vm)
+                tab == 2 -> ShoppingScreen(state = state, vm = vm)
+                tab == 3 -> PantryScreen(state = state, vm = vm)
+                tab == 4 -> DishesScreen(state = state, vm = vm)
             }
         }
     }
