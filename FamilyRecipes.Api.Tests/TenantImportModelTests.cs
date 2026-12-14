@@ -107,4 +107,25 @@ public sealed class TenantImportModelTests
         Assert.Contains(rule.GetForeignKeys(), fk => fk.PrincipalEntityType.ClrType == typeof(Household)
             && fk.Properties.Select(x => x.Name).SequenceEqual(new[] { "HouseholdId" }));
     }
+
+    [Fact]
+    public void PostgreSQL_ModelBuildsAndConfiguresComputedColumnsAndTenantFiltersCorrectly()
+    {
+        var options = new DbContextOptionsBuilder<FamilyRecipesContext>()
+            .UseNpgsql("Host=localhost;Database=ModelOnly;Username=postgres;Password=postgres")
+            .Options;
+        using var db = new FamilyRecipesContext(options, new TenantContext(new HttpContextAccessor()));
+        var itemEntity = db.Model.FindEntityType(typeof(PlanningShoppingListItem))!;
+        var purchaseQty = itemEntity.FindProperty(nameof(PlanningShoppingListItem.PurchaseQuantity))!;
+
+        Assert.NotNull(purchaseQty);
+        var computedSql = purchaseQty.GetComputedColumnSql();
+        Assert.NotNull(computedSql);
+        Assert.Contains("CAST(0 AS decimal(12,3))", computedSql);
+        Assert.Contains("\"RequiredQuantity\"", computedSql);
+
+        var dishEntity = db.Model.FindEntityType(typeof(Dish))!;
+        Assert.NotNull(dishEntity);
+        Assert.NotEmpty(dishEntity.GetDeclaredQueryFilters());
+    }
 }

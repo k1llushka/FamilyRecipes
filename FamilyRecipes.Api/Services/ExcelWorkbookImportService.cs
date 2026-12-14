@@ -45,7 +45,15 @@ public sealed class ExcelWorkbookImportService(FamilyRecipesContext db, TenantCo
 
         await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
         var lockResource = $"FamilyRecipes.ExcelImport:{householdId}:{hash}";
-        await db.Database.ExecuteSqlInterpolatedAsync($"DECLARE @lockResult int; EXEC @lockResult=sys.sp_getapplock @Resource={lockResource},@LockMode=N'Exclusive',@LockOwner=N'Transaction',@LockTimeout=15000; IF @lockResult<0 THROW 58100,'Could not acquire the workbook import lock.',1;", ct);
+        if (db.Database.IsNpgsql())
+        {
+            var lockKey = GetLockKey64(lockResource);
+            await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock({lockKey});", ct);
+        }
+        else
+        {
+            await db.Database.ExecuteSqlInterpolatedAsync($"DECLARE @lockResult int; EXEC @lockResult=sys.sp_getapplock @Resource={lockResource},@LockMode=N'Exclusive',@LockOwner=N'Transaction',@LockTimeout=15000; IF @lockResult<0 THROW 58100,'Could not acquire the workbook import lock.',1;", ct);
+        }
 
         var existing = await db.SourceImportBatches.AsNoTracking().FirstOrDefaultAsync(x => x.HouseholdId == householdId && x.SourceFile == sourceFile && x.SourceHash == hash, ct);
         if (existing is not null)
@@ -306,5 +314,11 @@ public sealed class ExcelWorkbookImportService(FamilyRecipesContext db, TenantCo
 
         var isReady = ingredients.Count > 0 && steps.Count > 0 && portionGrams > 0;
         return (ingredients, steps, cookTime, portionGrams, calories, protein, fat, carbs, isReady);
+    }
+
+    private static long GetLockKey64(string resource)
+    {
+        var hashBytes = SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(resource));
+        return BitConverter.ToInt64(hashBytes, 0);
     }
 }

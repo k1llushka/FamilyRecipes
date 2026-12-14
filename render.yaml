@@ -7,6 +7,8 @@ services:
     envVars:
       - key: ASPNETCORE_ENVIRONMENT
         value: Production
+      - key: DATABASE_PROVIDER
+        value: PostgreSQL
       - key: ConnectionStrings__FamilyRecipes
         sync: false
       - key: Auth__SigningKey

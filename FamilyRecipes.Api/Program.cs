@@ -77,11 +77,19 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddDbContext<FamilyRecipesContext>((serviceProvider, options) =>
 {
     var config = serviceProvider.GetRequiredService<IConfiguration>();
-    var connStr = config.GetConnectionString("FamilyRecipes")
-                  ?? config["CONNECTIONSTRING_FAMILYRECIPES"];
+    var provider = DatabaseConfigurationHelper.GetDatabaseProvider(config);
+    var connStr = DatabaseConfigurationHelper.GetConnectionString(config);
+
     if (!string.IsNullOrWhiteSpace(connStr))
     {
-        options.UseSqlServer(connStr);
+        if (provider == "PostgreSQL")
+        {
+            options.UseNpgsql(connStr);
+        }
+        else
+        {
+            options.UseSqlServer(connStr);
+        }
     }
 });
 
@@ -94,8 +102,7 @@ await using (var scope = app.Services.CreateAsyncScope())
 {
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
     var configuration = scope.ServiceProvider.GetRequiredService<IConfiguration>();
-    var connectionString = configuration.GetConnectionString("FamilyRecipes")
-                           ?? configuration["CONNECTIONSTRING_FAMILYRECIPES"];
+    var connectionString = DatabaseConfigurationHelper.GetConnectionString(configuration);
 
     if (string.IsNullOrWhiteSpace(connectionString))
     {
@@ -104,6 +111,7 @@ await using (var scope = app.Services.CreateAsyncScope())
     }
 
     var db = scope.ServiceProvider.GetRequiredService<FamilyRecipesContext>();
+    var providerName = db.Database.IsNpgsql() ? "PostgreSQL" : "SQL Server";
     var databaseAvailable = false;
     const int databaseConnectAttempts = 30;
     string? lastDiagnosticReason = null;
@@ -123,8 +131,8 @@ await using (var scope = app.Services.CreateAsyncScope())
             var (category, message) = ClassifyDatabaseException(ex);
             lastDiagnosticReason = $"[{category}] {message}";
             logger.LogWarning(
-                "SQL Server is not ready yet (attempt {Attempt}/{MaxAttempts}). Reason: [{Category}] {Message}",
-                attempt, databaseConnectAttempts, category, message);
+                "{ProviderName} is not ready yet (attempt {Attempt}/{MaxAttempts}). Reason: [{Category}] {Message}",
+                providerName, attempt, databaseConnectAttempts, category, message);
         }
 
         if (databaseAvailable) break;
@@ -134,14 +142,32 @@ await using (var scope = app.Services.CreateAsyncScope())
     if (!databaseAvailable)
     {
         logger.LogCritical(
-            "CRITICAL: FamilyRecipes SQL Server database is unavailable after {Attempts} attempts. Last error: {LastError}",
-            databaseConnectAttempts, lastDiagnosticReason ?? "Unknown connection failure");
-        throw new InvalidOperationException($"FamilyRecipes SQL Server database is unavailable. Last error: {lastDiagnosticReason}");
+            "CRITICAL: FamilyRecipes {ProviderName} database is unavailable after {Attempts} attempts. Last error: {LastError}",
+            providerName, databaseConnectAttempts, lastDiagnosticReason ?? "Unknown connection failure");
+        throw new InvalidOperationException($"FamilyRecipes {providerName} database is unavailable. Last error: {lastDiagnosticReason}");
     }
 
     try
     {
-        var schemaReady = await db.Database.SqlQuery<int>($"SELECT CASE WHEN COL_LENGTH(N'dbo.SourceImportBatches',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.MenuEntries',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.ShoppingItems',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.DishIngredients',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.AppSettings',N'HouseholdId') IS NOT NULL AND OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NOT NULL THEN 1 ELSE 0 END AS [Value]").SingleAsync();
+        int schemaReady;
+        if (db.Database.IsNpgsql())
+        {
+            schemaReady = await db.Database.SqlQuery<int>($"""
+                SELECT CASE WHEN
+                    EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'sourceimportbatches' AND LOWER(column_name) = 'householdid') AND
+                    EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'menuentries' AND LOWER(column_name) = 'householdid') AND
+                    EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'shoppingitems' AND LOWER(column_name) = 'householdid') AND
+                    EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'dishingredients' AND LOWER(column_name) = 'householdid') AND
+                    EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND LOWER(table_name) = 'appsettings' AND LOWER(column_name) = 'householdid') AND
+                    EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND LOWER(table_name) = 'householdmenugenerationrules')
+                THEN 1 ELSE 0 END AS "Value"
+                """).SingleAsync();
+        }
+        else
+        {
+            schemaReady = await db.Database.SqlQuery<int>($"SELECT CASE WHEN COL_LENGTH(N'dbo.SourceImportBatches',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.MenuEntries',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.ShoppingItems',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.DishIngredients',N'HouseholdId') IS NOT NULL AND COL_LENGTH(N'dbo.AppSettings',N'HouseholdId') IS NOT NULL AND OBJECT_ID(N'dbo.HouseholdMenuGenerationRules',N'U') IS NOT NULL THEN 1 ELSE 0 END AS [Value]").SingleAsync();
+        }
+
         if (schemaReady != 1)
         {
             logger.LogCritical("CRITICAL: Database schema is not ready for tenant isolation. Missing required tenant columns (HouseholdId) or HouseholdMenuGenerationRules table. Apply migrations 007-009 before starting the API.");
@@ -180,6 +206,7 @@ app.UseCors();
 if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
 app.UseAuthentication();
 app.UseAuthorization();
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = DateTime.UtcNow }));
 app.MapControllers();
 app.Run();
 
@@ -217,9 +244,39 @@ static (string Category, string Message) ClassifyDatabaseException(Exception ex)
         }
     }
 
+    if (ex is Npgsql.NpgsqlException || ex.GetType().Name.Contains("Npgsql", StringComparison.OrdinalIgnoreCase) || ex.GetType().Name.Contains("Postgres", StringComparison.OrdinalIgnoreCase))
+    {
+        var state = ex.GetType().GetProperty("SqlState")?.GetValue(ex)?.ToString();
+        if (state is not null)
+        {
+            switch (state)
+            {
+                case "28P01":
+                case "28000":
+                    return ("AuthenticationFailed", "PostgreSQL login failed. Invalid username or password.");
+                case "3D000":
+                    return ("DatabaseNotFound", "Specified database does not exist on PostgreSQL server.");
+                case "08000":
+                case "08003":
+                case "08006":
+                case "08001":
+                case "08004":
+                    return ("HostUnreachable", "PostgreSQL host is unreachable or connection timed out.");
+            }
+        }
+        if (ex.Message.Contains("password authentication failed", StringComparison.OrdinalIgnoreCase))
+            return ("AuthenticationFailed", "PostgreSQL login failed. Invalid username or password.");
+        if (ex.Message.Contains("database", StringComparison.OrdinalIgnoreCase) && ex.Message.Contains("does not exist", StringComparison.OrdinalIgnoreCase))
+            return ("DatabaseNotFound", "Specified database does not exist on PostgreSQL server.");
+        if (ex.Message.Contains("SSL", StringComparison.OrdinalIgnoreCase) || ex.Message.Contains("certificate", StringComparison.OrdinalIgnoreCase) || ex.Message.Contains("TLSError", StringComparison.OrdinalIgnoreCase))
+            return ("TlsCertificateError", "Encryption or SSL/TLS certificate validation failed when connecting to PostgreSQL.");
+
+        return ("PostgresError", $"PostgreSQL Exception: {SanitizeMessage(ex.Message)}");
+    }
+
     if (ex is SocketException or TimeoutException)
     {
-        return ("HostUnreachable", "Network error or timeout when connecting to SQL Server host.");
+        return ("HostUnreachable", "Network error or timeout when connecting to database host.");
     }
 
     return (ex.GetType().Name, SanitizeMessage(ex.Message));
