@@ -18,8 +18,8 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<key>APIBaseURL</key>
-	<string>http://192.168.0.6:5050/</string>
+    <key>APIBaseURL</key>
+    <string>https://familyrecipes-api.onrender.com/</string>
 	<key>CFBundleDisplayName</key>
 	<string>Семейные рецепты</string>
 	<key>CFBundleLocalizations</key>

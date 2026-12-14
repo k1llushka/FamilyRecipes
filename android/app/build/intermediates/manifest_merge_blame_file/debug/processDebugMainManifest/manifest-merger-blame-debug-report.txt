@@ -16,20 +16,20 @@
 11-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:87-129
 12
 13    <permission
-13-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/46f9066b4ecf2e4036dad30e6679adde/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
+13-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/3c8b2778787078bdb61217d72d05a86b/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
 14        android:name="ru.familyrecipes.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-14-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/46f9066b4ecf2e4036dad30e6679adde/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
+14-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/3c8b2778787078bdb61217d72d05a86b/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
 15        android:protectionLevel="signature" />
-15-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/46f9066b4ecf2e4036dad30e6679adde/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
+15-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/3c8b2778787078bdb61217d72d05a86b/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
 16
 17    <uses-permission android:name="ru.familyrecipes.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-17-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/46f9066b4ecf2e4036dad30e6679adde/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
-17-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/46f9066b4ecf2e4036dad30e6679adde/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
+17-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/3c8b2778787078bdb61217d72d05a86b/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
+17-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/3c8b2778787078bdb61217d72d05a86b/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
 18
 19    <application
 19-->/Users/kiluuu/FamilyRecipes/android/app/src/main/AndroidManifest.xml:1:131-600
 20        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-20-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/46f9066b4ecf2e4036dad30e6679adde/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
+20-->[androidx.core:core:1.15.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/3c8b2778787078bdb61217d72d05a86b/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
 21        android:debuggable="true"
 22        android:extractNativeLibs="false"
 22-->INJECTED
@@ -63,68 +63,68 @@
 37        </activity>
 38
 39        <provider
-39-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/637652f2b7bdaa1e16c043078efc0752/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+39-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/10c2a18672e8c40777714d1c55c00703/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
 40            android:name="androidx.startup.InitializationProvider"
-40-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/637652f2b7bdaa1e16c043078efc0752/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+40-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/10c2a18672e8c40777714d1c55c00703/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
 41            android:authorities="ru.familyrecipes.app.androidx-startup"
-41-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/637652f2b7bdaa1e16c043078efc0752/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+41-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/10c2a18672e8c40777714d1c55c00703/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
 42            android:exported="false" >
-42-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/637652f2b7bdaa1e16c043078efc0752/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+42-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/10c2a18672e8c40777714d1c55c00703/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
 43            <meta-data
-43-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/637652f2b7bdaa1e16c043078efc0752/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+43-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/10c2a18672e8c40777714d1c55c00703/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
 44                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-44-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/637652f2b7bdaa1e16c043078efc0752/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+44-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/10c2a18672e8c40777714d1c55c00703/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
 45                android:value="androidx.startup" />
-45-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/637652f2b7bdaa1e16c043078efc0752/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+45-->[androidx.emoji2:emoji2:1.3.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/10c2a18672e8c40777714d1c55c00703/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
 46            <meta-data
-46-->[androidx.lifecycle:lifecycle-process:2.8.7] /Users/kiluuu/.gradle/caches/9.6.0/transforms/88c43a13cd47b27b34d7e86295f0529b/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
+46-->[androidx.lifecycle:lifecycle-process:2.8.7] /Users/kiluuu/.gradle/caches/9.6.0/transforms/e1eb9ab725dc8b81fa49fa601ee97ef2/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
 47                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-47-->[androidx.lifecycle:lifecycle-process:2.8.7] /Users/kiluuu/.gradle/caches/9.6.0/transforms/88c43a13cd47b27b34d7e86295f0529b/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
+47-->[androidx.lifecycle:lifecycle-process:2.8.7] /Users/kiluuu/.gradle/caches/9.6.0/transforms/e1eb9ab725dc8b81fa49fa601ee97ef2/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
 48                android:value="androidx.startup" />
-48-->[androidx.lifecycle:lifecycle-process:2.8.7] /Users/kiluuu/.gradle/caches/9.6.0/transforms/88c43a13cd47b27b34d7e86295f0529b/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
+48-->[androidx.lifecycle:lifecycle-process:2.8.7] /Users/kiluuu/.gradle/caches/9.6.0/transforms/e1eb9ab725dc8b81fa49fa601ee97ef2/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
 49            <meta-data
-49-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+49-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
 50                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-50-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+50-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
 51                android:value="androidx.startup" />
-51-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+51-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
 52        </provider>
 53
 54        <receiver
-54-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+54-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
 55            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-55-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+55-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
 56            android:directBootAware="false"
-56-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+56-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
 57            android:enabled="true"
-57-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+57-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
 58            android:exported="true"
-58-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+58-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
 59            android:permission="android.permission.DUMP" >
-59-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+59-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
 60            <intent-filter>
-60-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+60-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
 61                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-61-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
-61-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+61-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+61-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
 62            </intent-filter>
 63            <intent-filter>
-63-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+63-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
 64                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-64-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
-64-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+64-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+64-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
 65            </intent-filter>
 66            <intent-filter>
-66-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+66-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
 67                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-67-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
-67-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+67-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+67-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
 68            </intent-filter>
 69            <intent-filter>
-69-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+69-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
 70                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-70-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
-70-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/25d3a51237931498297495db5747dc37/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+70-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+70-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/kiluuu/.gradle/caches/9.6.0/transforms/185cb449babace8373e41a9bb381338b/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
 71            </intent-filter>
 72        </receiver>
 73    </application>
