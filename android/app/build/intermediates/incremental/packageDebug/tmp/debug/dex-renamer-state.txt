@@ -1,4 +1,4 @@
-#Fri Dec 11 13:38:18 MSK 2026
+#Fri Dec 11 16:53:33 MSK 2026
 base.0=/Users/kiluuu/FamilyRecipes/android/app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
 base.1=/Users/kiluuu/FamilyRecipes/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
 base.2=/Users/kiluuu/FamilyRecipes/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/2/classes.dex

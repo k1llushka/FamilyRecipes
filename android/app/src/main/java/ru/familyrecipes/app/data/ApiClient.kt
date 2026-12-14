@@ -124,7 +124,7 @@ private object AndroidSessionStore {
 object ApiClient {
     private const val PREFS="family_recipes_api"
     private const val URL_KEY="base_url"
-    private const val EMULATOR_URL="http://10.0.2.2:5000/"
+    private const val EMULATOR_URL="http://10.0.2.2:5050/"
     private val json=Json { ignoreUnknownKeys=true; explicitNulls=false; coerceInputValues=true }
     private val refreshLock=Any()
     private val http=OkHttpClient.Builder().connectTimeout(10,TimeUnit.SECONDS).readTimeout(25,TimeUnit.SECONDS).writeTimeout(20,TimeUnit.SECONDS).retryOnConnectionFailure(true)
@@ -155,7 +155,14 @@ object ApiClient {
     @Volatile private var cachedRecipes:RecipesApi?=null
     @Volatile private var cachedPlanning:PlanningApi?=null
     @Volatile private var cachedAuth:AuthApi?=null
-    fun baseUrl(context:Context):String=context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).getString(URL_KEY,null)?:EMULATOR_URL
+    fun baseUrl(context:Context):String {
+        val saved = context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).getString(URL_KEY,null)
+        if (saved == null || saved.contains(":5000")) {
+            context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).edit().putString(URL_KEY, EMULATOR_URL).apply()
+            return EMULATOR_URL
+        }
+        return saved
+    }
     fun hasSession(context:Context):Boolean=AndroidSessionStore.load(context,json)!=null
     fun currentHouseholdId(context:Context):Int?=AndroidSessionStore.load(context,json)?.householdId
     fun setBaseUrl(context:Context,value:String){val normalized=value.trim().let{if(it.endsWith("/"))it else "$it/"};require(normalized.startsWith("https://")||normalized==EMULATOR_URL){"Используйте HTTPS. HTTP разрешён только для API на Android Emulator (10.0.2.2)."};require(normalized.toHttpUrlOrNull()!=null){"Введите корректный адрес API."};context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).edit().putString(URL_KEY,normalized).apply();synchronized(this){cachedUrl=null;cachedRecipes=null;cachedPlanning=null;cachedAuth=null}}

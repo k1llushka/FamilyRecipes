@@ -277,7 +277,7 @@ private fun grams(member:FamilyMemberDto,key:String)=member.portions.firstOrNull
         Text("Настройки",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
         Text("API",style=MaterialTheme.typography.titleMedium,modifier=Modifier.padding(top=12.dp))
         OutlinedTextField(url,{url=it},modifier=Modifier.fillMaxWidth(),label={Text("Адрес сервера")},singleLine=true)
-        Text("Для Android Emulator: http://10.0.2.2:5000/. Для устройства задайте HTTPS-адрес сервера.",style=MaterialTheme.typography.bodySmall)
+        Text("Для Android Emulator: http://10.0.2.2:5050/. Для устройства задайте HTTPS-адрес сервера.",style=MaterialTheme.typography.bodySmall)
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){Button(onClick={vm.setApiUrl(context,url)}){Text("Сохранить адрес")};OutlinedButton(onClick=vm::checkConnection){Text("Проверить")}}
         Text(if(s.connected==true)"Соединение установлено" else if(s.connected==false)"Нет соединения" else "Статус не проверен",color=if(s.connected==true)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
         OutlinedButton(onClick=vm::refresh){Text("Обновить данные")}
@@ -317,4 +317,14 @@ private fun grams(member:FamilyMemberDto,key:String)=member.portions.firstOrNull
         OutlinedButton(onClick=onLogout){Text("Выйти")}
         Text("Версия 1.0",Modifier.padding(top=12.dp),style=MaterialTheme.typography.bodySmall)
     }
+}
+
+@Composable fun MenuScreenContent(s:PlanningState,vm:PlanningViewModel) {
+    MainMenuScreen(s, vm)
+}
+@Composable fun ShoppingScreenOnly(s:PlanningState,vm:PlanningViewModel) {
+    ShoppingScreen(s, vm)
+}
+@Composable fun PantryScreenOnly(s:PlanningState,vm:PlanningViewModel) {
+    FamilyScreen(s, vm)
 }

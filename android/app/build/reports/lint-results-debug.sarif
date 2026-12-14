@@ -1,0 +1,2091 @@
+{
+    "$schema" : "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version" : "2.1.0",
+    "runs" : [
+        {
+            "tool": {
+                "driver": {
+                    "name": "Android Lint",
+                    "fullName": "Android Lint (in gradle)",
+                    "version": "9.4.0",
+                    "semanticVersion": "9.4.0",
+                    "organization": "Google",
+                    "informationUri": "https://developer.android.com/studio/write/lint",
+                    "fullDescription": {
+                        "text": "Static analysis originally for Android source code but now performing general analysis"
+                    },
+                    "language": "en-US",
+                    "rules": [
+                        {
+                            "id": "AndroidGradlePluginVersion",
+                            "shortDescription": {
+                                "text": "Obsolete Android Gradle Plugin Version"
+                            },
+                            "fullDescription": {
+                                "text": "This detector looks for usage of the Android Gradle Plugin where the version you are using is not the current stable release. Using older versions is fine, and there are cases where you deliberately want to stick with an older version. However, you may simply not be aware that a more recent version is available, and that is what this lint check helps find."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 70
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "GradleDependency",
+                            "shortDescription": {
+                                "text": "Obsolete Gradle Dependency"
+                            },
+                            "fullDescription": {
+                                "text": "This detector looks for usages of libraries where the version you are using is not the current stable release. Using older versions is fine, and there are cases where you deliberately want to stick with an older version. However, you may simply not be aware that a more recent version is available, and that is what this lint check helps find."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 70
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "IconDuplicates",
+                            "shortDescription": {
+                                "text": "Duplicated icons under different names"
+                            },
+                            "fullDescription": {
+                                "text": "If an icon is repeated under different names, you can consolidate and just use one of the icons and delete the others to make your application smaller. However, duplicated icons usually are not intentional and can sometimes point to icons that were accidentally overwritten or accidentally not updated."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 80
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Icons",
+                                    "Usability"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "IconLauncherShape",
+                            "shortDescription": {
+                                "text": "The launcher icon shape should use a distinct silhouette"
+                            },
+                            "fullDescription": {
+                                "text": "According to the Android Design Guide (https://d.android.com/r/studio-ui/designer/material/iconography) your launcher icons should \"use a distinct silhouette\", a \"three-dimensional, front view, with a slight perspective as if viewed from above, so that users perceive some depth.\"\n\nThe unique silhouette implies that your launcher icon should not be a filled square."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Icons",
+                                    "Usability"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "NewerVersionAvailable",
+                            "shortDescription": {
+                                "text": "Newer Library Versions Available"
+                            },
+                            "fullDescription": {
+                                "text": "This detector checks with a central repository to see if there are newer versions available for the dependencies used by this project. This is similar to the GradleDependency check, which checks for newer versions available in the Android SDK tools and libraries, but this works with any MavenCentral dependency, and connects to the library every time, which makes it more flexible but also much slower.",
+                                "markdown": "This detector checks with a central repository to see if there are newer versions available for the dependencies used by this project. This is similar to the `GradleDependency` check, which checks for newer versions available in the Android SDK tools and libraries, but this works with any MavenCentral dependency, and connects to the library every time, which makes it more flexible but also **much** slower."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 70
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "OldTargetApi",
+                            "shortDescription": {
+                                "text": "Target SDK attribute is not targeting latest version"
+                            },
+                            "fullDescription": {
+                                "text": "When your application or sdk runs on a version of Android that is more recent than your targetSdk specifies that it has been tested with, various compatibility modes kick in. This ensures that your application continues to work, but it may look out of place. For example, if the targetSdk is less than 14, your app may get an option button in the UI.\n\nTo fix this issue, set the targetSdk to the highest available value. Then test your app to make sure everything works correctly. You may want to consult the compatibility notes to see what changes apply to each version you are adding support for: https://developer.android.com/reference/android/os/Build.VERSION_CODES.html as well as follow this guide:\nhttps://developer.android.com/distribute/best-practices/develop/target-sdk.html",
+                                "markdown": "When your application or sdk runs on a version of Android that is more recent than your `targetSdk` specifies that it has been tested with, various compatibility modes kick in. This ensures that your application continues to work, but it may look out of place. For example, if the `targetSdk` is less than 14, your app may get an option button in the UI.\n\nTo fix this issue, set the `targetSdk` to the highest available value. Then test your app to make sure everything works correctly. You may want to consult the compatibility notes to see what changes apply to each version you are adding support for: https://developer.android.com/reference/android/os/Build.VERSION_CODES.html as well as follow this guide:\nhttps://developer.android.com/distribute/best-practices/develop/target-sdk.html"
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "StaticFieldLeak",
+                            "shortDescription": {
+                                "text": "Static Field Leaks"
+                            },
+                            "fullDescription": {
+                                "text": "A static field will leak contexts.\n\nNon-static inner classes have an implicit reference to their outer class. If that outer class is for example a Fragment or Activity, then this reference means that the long-running handler/loader/task will hold a reference to the activity which prevents it from getting garbage collected.\n\nSimilarly, direct field references to activities and fragments from these longer running instances can cause leaks.\n\nViewModel classes should never point to Views or non-application Contexts.",
+                                "markdown": "A static field will leak contexts.\n\nNon-static inner classes have an implicit reference to their outer class. If that outer class is for example a `Fragment` or `Activity`, then this reference means that the long-running handler/loader/task will hold a reference to the activity which prevents it from getting garbage collected.\n\nSimilarly, direct field references to activities and fragments from these longer running instances can cause leaks.\n\nViewModel classes should never point to Views or non-application Contexts."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Performance"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "UseKtx",
+                            "shortDescription": {
+                                "text": "Use KTX extension function"
+                            },
+                            "fullDescription": {
+                                "text": "The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Productivity"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "originalUriBaseIds": {
+                "%SRCROOT%": {
+                    "uri": "file:///Users/kiluuu/FamilyRecipes/"
+                }
+            },
+            "results": [
+                {
+                    "ruleId": "OldTargetApi",
+                    "ruleIndex": 5,
+                    "message": {
+                        "text": "Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details.",
+                        "markdown": "Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 3,
+                                    "startColumn": 70,
+                                    "endLine": 3,
+                                    "endColumn": 82,
+                                    "charOffset": 244,
+                                    "charLength": 12,
+                                    "snippet": {
+                                        "text": "targetSdk=35"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 6,
+                                    "snippet": {
+                                        "text": "plugins { id(\"com.android.application\"); id(\"org.jetbrains.kotlin.plugin.compose\"); kotlin(\"plugin.serialization\") }\nandroid { namespace=\"ru.familyrecipes.app\"; compileSdk=35\n    defaultConfig { applicationId=\"ru.familyrecipes.app\"; minSdk=26; targetSdk=35; versionCode=1; versionName=\"1.0\" }\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Update targetSdkVersion to 37"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 3,
+                                                "startColumn": 80,
+                                                "charOffset": 254,
+                                                "endLine": 3,
+                                                "endColumn": 82,
+                                                "charLength": 2
+                                            },
+                                            "insertedContent": {
+                                                "text": "37\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "de22bca3be50f1d9"
+                    }
+                },
+                {
+                    "ruleId": "AndroidGradlePluginVersion",
+                    "ruleIndex": 0,
+                    "message": {
+                        "text": "A newer version of Gradle than 9.6.0 is available: 9.9.4"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "gradle/wrapper/gradle-wrapper.properties"
+                                },
+                                "region": {
+                                    "startLine": 3,
+                                    "startColumn": 17,
+                                    "endLine": 3,
+                                    "endColumn": 80,
+                                    "charOffset": 81,
+                                    "charLength": 63,
+                                    "snippet": {
+                                        "text": "https\\://services.gradle.org/distributions/gradle-9.6.0-bin.zip"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 6,
+                                    "snippet": {
+                                        "text": "distributionBase=GRADLE_USER_HOME\ndistributionPath=wrapper/dists\ndistributionUrl=https\\://services.gradle.org/distributions/gradle-9.6.0-bin.zip\nnetworkTimeout=10000\nretries=0\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Update to 9.9.4"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "gradle/wrapper/gradle-wrapper.properties"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 3,
+                                                "startColumn": 67,
+                                                "charOffset": 131,
+                                                "endLine": 3,
+                                                "endColumn": 72,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "9.9.4\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "f432da114eda1530"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "A newer version of compileSdk than 35 is available: 37",
+                        "markdown": "A newer version of `compileSdk` than 35 is available: 37"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 2,
+                                    "startColumn": 45,
+                                    "endLine": 2,
+                                    "endColumn": 58,
+                                    "charOffset": 161,
+                                    "charLength": 13,
+                                    "snippet": {
+                                        "text": "compileSdk=35"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 5,
+                                    "snippet": {
+                                        "text": "plugins { id(\"com.android.application\"); id(\"org.jetbrains.kotlin.plugin.compose\"); kotlin(\"plugin.serialization\") }\nandroid { namespace=\"ru.familyrecipes.app\"; compileSdk=35\n    defaultConfig { applicationId=\"ru.familyrecipes.app\"; minSdk=26; targetSdk=35; versionCode=1; versionName=\"1.0\" }\n    compileOptions {\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Set compileSdk to 37"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 2,
+                                                "startColumn": 56,
+                                                "charOffset": 172,
+                                                "endLine": 2,
+                                                "endColumn": 58,
+                                                "charLength": 2
+                                            },
+                                            "insertedContent": {
+                                                "text": "37\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "6861f302503d5c9e"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "A newer version of androidx.activity:activity-compose than 1.10.0 is available: 1.13.0"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 11,
+                                    "startColumn": 69,
+                                    "endLine": 11,
+                                    "endColumn": 112,
+                                    "charOffset": 546,
+                                    "charLength": 43,
+                                    "snippet": {
+                                        "text": "\"androidx.activity:activity-compose:1.10.0\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 9,
+                                    "endLine": 14,
+                                    "snippet": {
+                                        "text": "}\ndependencies {\n    implementation(\"androidx.core:core-ktx:1.15.0\"); implementation(\"androidx.activity:activity-compose:1.10.0\")\n    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 1.13.0"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 11,
+                                                "startColumn": 105,
+                                                "charOffset": 582,
+                                                "endLine": 11,
+                                                "endColumn": 111,
+                                                "charLength": 6
+                                            },
+                                            "insertedContent": {
+                                                "text": "1.13.0\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "12a0f017deb7362a"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 11,
+                                    "startColumn": 20,
+                                    "endLine": 11,
+                                    "endColumn": 51,
+                                    "charOffset": 497,
+                                    "charLength": 31,
+                                    "snippet": {
+                                        "text": "\"androidx.core:core-ktx:1.15.0\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 9,
+                                    "endLine": 14,
+                                    "snippet": {
+                                        "text": "}\ndependencies {\n    implementation(\"androidx.core:core-ktx:1.15.0\"); implementation(\"androidx.activity:activity-compose:1.10.0\")\n    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 1.19.1"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 11,
+                                                "startColumn": 44,
+                                                "charOffset": 521,
+                                                "endLine": 11,
+                                                "endColumn": 50,
+                                                "charLength": 6
+                                            },
+                                            "insertedContent": {
+                                                "text": "1.19.1\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "12a0f017deb7362a"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "A newer version of androidx.compose:compose-bom than 2025.01.00 is available: 2026.12.00"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 12,
+                                    "startColumn": 29,
+                                    "endLine": 12,
+                                    "endColumn": 70,
+                                    "charOffset": 619,
+                                    "charLength": 41,
+                                    "snippet": {
+                                        "text": "\"androidx.compose:compose-bom:2025.01.00\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 10,
+                                    "endLine": 15,
+                                    "snippet": {
+                                        "text": "dependencies {\n    implementation(\"androidx.core:core-ktx:1.15.0\"); implementation(\"androidx.activity:activity-compose:1.10.0\")\n    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n    implementation(\"com.squareup.retrofit2:retrofit:2.11.0\"); implementation(\"com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0\"); implementation(\"com.squareup.okhttp3:okhttp:4.12.0\"); implementation(\"io.coil-kt:coil-compose:2.7.0\"); implementation(\"io.coil-kt:coil-svg:2.7.0\"); implementation(\"androidx.datastore:datastore-preferences:1.1.2\")\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 2026.12.00"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 12,
+                                                "startColumn": 59,
+                                                "charOffset": 649,
+                                                "endLine": 12,
+                                                "endColumn": 69,
+                                                "charLength": 10
+                                            },
+                                            "insertedContent": {
+                                                "text": "2026.12.00\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "db5cb116fb15aeb8"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "A newer version of androidx.navigation:navigation-compose than 2.8.5 is available: 2.10.2"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 12,
+                                    "startColumn": 314,
+                                    "endLine": 12,
+                                    "endColumn": 360,
+                                    "charOffset": 904,
+                                    "charLength": 46,
+                                    "snippet": {
+                                        "text": "\"androidx.navigation:navigation-compose:2.8.5\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 10,
+                                    "endLine": 15,
+                                    "snippet": {
+                                        "text": "dependencies {\n    implementation(\"androidx.core:core-ktx:1.15.0\"); implementation(\"androidx.activity:activity-compose:1.10.0\")\n    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n    implementation(\"com.squareup.retrofit2:retrofit:2.11.0\"); implementation(\"com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0\"); implementation(\"com.squareup.okhttp3:okhttp:4.12.0\"); implementation(\"io.coil-kt:coil-compose:2.7.0\"); implementation(\"io.coil-kt:coil-svg:2.7.0\"); implementation(\"androidx.datastore:datastore-preferences:1.1.2\")\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 2.10.2"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 12,
+                                                "startColumn": 354,
+                                                "charOffset": 944,
+                                                "endLine": 12,
+                                                "endColumn": 359,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "2.10.2\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "db5cb116fb15aeb8"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.7 is available: 2.11.1"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 13,
+                                    "startColumn": 92,
+                                    "endLine": 13,
+                                    "endColumn": 144,
+                                    "charOffset": 1043,
+                                    "charLength": 52,
+                                    "snippet": {
+                                        "text": "\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 11,
+                                    "endLine": 16,
+                                    "snippet": {
+                                        "text": "    implementation(\"androidx.core:core-ktx:1.15.0\"); implementation(\"androidx.activity:activity-compose:1.10.0\")\n    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n    implementation(\"com.squareup.retrofit2:retrofit:2.11.0\"); implementation(\"com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0\"); implementation(\"com.squareup.okhttp3:okhttp:4.12.0\"); implementation(\"io.coil-kt:coil-compose:2.7.0\"); implementation(\"io.coil-kt:coil-svg:2.7.0\"); implementation(\"androidx.datastore:datastore-preferences:1.1.2\")\n}\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 2.11.1"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 13,
+                                                "startColumn": 138,
+                                                "charOffset": 1089,
+                                                "endLine": 13,
+                                                "endColumn": 143,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "2.11.1\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "e5344934f50f4aee"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 13,
+                                    "startColumn": 20,
+                                    "endLine": 13,
+                                    "endColumn": 74,
+                                    "charOffset": 971,
+                                    "charLength": 54,
+                                    "snippet": {
+                                        "text": "\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 11,
+                                    "endLine": 16,
+                                    "snippet": {
+                                        "text": "    implementation(\"androidx.core:core-ktx:1.15.0\"); implementation(\"androidx.activity:activity-compose:1.10.0\")\n    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n    implementation(\"com.squareup.retrofit2:retrofit:2.11.0\"); implementation(\"com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0\"); implementation(\"com.squareup.okhttp3:okhttp:4.12.0\"); implementation(\"io.coil-kt:coil-compose:2.7.0\"); implementation(\"io.coil-kt:coil-svg:2.7.0\"); implementation(\"androidx.datastore:datastore-preferences:1.1.2\")\n}\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 2.11.1"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 13,
+                                                "startColumn": 68,
+                                                "charOffset": 1019,
+                                                "endLine": 13,
+                                                "endColumn": 73,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "2.11.1\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "e5344934f50f4aee"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "A newer version of androidx.datastore:datastore-preferences than 1.1.2 is available: 1.3.0"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 14,
+                                    "startColumn": 307,
+                                    "endLine": 14,
+                                    "endColumn": 355,
+                                    "charOffset": 1551,
+                                    "charLength": 48,
+                                    "snippet": {
+                                        "text": "\"androidx.datastore:datastore-preferences:1.1.2\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 12,
+                                    "endLine": 16,
+                                    "snippet": {
+                                        "text": "    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n    implementation(\"com.squareup.retrofit2:retrofit:2.11.0\"); implementation(\"com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0\"); implementation(\"com.squareup.okhttp3:okhttp:4.12.0\"); implementation(\"io.coil-kt:coil-compose:2.7.0\"); implementation(\"io.coil-kt:coil-svg:2.7.0\"); implementation(\"androidx.datastore:datastore-preferences:1.1.2\")\n}\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 1.3.0"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 14,
+                                                "startColumn": 349,
+                                                "charOffset": 1593,
+                                                "endLine": 14,
+                                                "endColumn": 354,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "1.3.0\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "da2323b144164fe0"
+                    }
+                },
+                {
+                    "ruleId": "NewerVersionAvailable",
+                    "ruleIndex": 4,
+                    "message": {
+                        "text": "A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.9.0 is available: 1.11.0"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 13,
+                                    "startColumn": 162,
+                                    "endLine": 13,
+                                    "endColumn": 218,
+                                    "charOffset": 1113,
+                                    "charLength": 56,
+                                    "snippet": {
+                                        "text": "\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 11,
+                                    "endLine": 16,
+                                    "snippet": {
+                                        "text": "    implementation(\"androidx.core:core-ktx:1.15.0\"); implementation(\"androidx.activity:activity-compose:1.10.0\")\n    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n    implementation(\"com.squareup.retrofit2:retrofit:2.11.0\"); implementation(\"com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0\"); implementation(\"com.squareup.okhttp3:okhttp:4.12.0\"); implementation(\"io.coil-kt:coil-compose:2.7.0\"); implementation(\"io.coil-kt:coil-svg:2.7.0\"); implementation(\"androidx.datastore:datastore-preferences:1.1.2\")\n}\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 1.11.0"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 13,
+                                                "startColumn": 212,
+                                                "charOffset": 1163,
+                                                "endLine": 13,
+                                                "endColumn": 217,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "1.11.0\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "e5344934f50f4aee"
+                    }
+                },
+                {
+                    "ruleId": "NewerVersionAvailable",
+                    "ruleIndex": 4,
+                    "message": {
+                        "text": "A newer version of org.jetbrains.kotlinx:kotlinx-serialization-json than 1.7.3 is available: 1.13.0"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 13,
+                                    "startColumn": 236,
+                                    "endLine": 13,
+                                    "endColumn": 292,
+                                    "charOffset": 1187,
+                                    "charLength": 56,
+                                    "snippet": {
+                                        "text": "\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 11,
+                                    "endLine": 16,
+                                    "snippet": {
+                                        "text": "    implementation(\"androidx.core:core-ktx:1.15.0\"); implementation(\"androidx.activity:activity-compose:1.10.0\")\n    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n    implementation(\"com.squareup.retrofit2:retrofit:2.11.0\"); implementation(\"com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0\"); implementation(\"com.squareup.okhttp3:okhttp:4.12.0\"); implementation(\"io.coil-kt:coil-compose:2.7.0\"); implementation(\"io.coil-kt:coil-svg:2.7.0\"); implementation(\"androidx.datastore:datastore-preferences:1.1.2\")\n}\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 1.13.0"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 13,
+                                                "startColumn": 286,
+                                                "charOffset": 1237,
+                                                "endLine": 13,
+                                                "endColumn": 291,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "1.13.0\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "e5344934f50f4aee"
+                    }
+                },
+                {
+                    "ruleId": "NewerVersionAvailable",
+                    "ruleIndex": 4,
+                    "message": {
+                        "text": "A newer version of com.squareup.okhttp3:okhttp than 4.12.0 is available: 5.5.1"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 14,
+                                    "startColumn": 159,
+                                    "endLine": 14,
+                                    "endColumn": 195,
+                                    "charOffset": 1403,
+                                    "charLength": 36,
+                                    "snippet": {
+                                        "text": "\"com.squareup.okhttp3:okhttp:4.12.0\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 12,
+                                    "endLine": 16,
+                                    "snippet": {
+                                        "text": "    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n    implementation(\"com.squareup.retrofit2:retrofit:2.11.0\"); implementation(\"com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0\"); implementation(\"com.squareup.okhttp3:okhttp:4.12.0\"); implementation(\"io.coil-kt:coil-compose:2.7.0\"); implementation(\"io.coil-kt:coil-svg:2.7.0\"); implementation(\"androidx.datastore:datastore-preferences:1.1.2\")\n}\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 5.5.1"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 14,
+                                                "startColumn": 188,
+                                                "charOffset": 1432,
+                                                "endLine": 14,
+                                                "endColumn": 194,
+                                                "charLength": 6
+                                            },
+                                            "insertedContent": {
+                                                "text": "5.5.1\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "da2323b144164fe0"
+                    }
+                },
+                {
+                    "ruleId": "NewerVersionAvailable",
+                    "ruleIndex": 4,
+                    "message": {
+                        "text": "A newer version of com.squareup.retrofit2:converter-kotlinx-serialization than 2.11.0 is available: 3.0.0"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 14,
+                                    "startColumn": 78,
+                                    "endLine": 14,
+                                    "endColumn": 141,
+                                    "charOffset": 1322,
+                                    "charLength": 63,
+                                    "snippet": {
+                                        "text": "\"com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 12,
+                                    "endLine": 16,
+                                    "snippet": {
+                                        "text": "    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n    implementation(\"com.squareup.retrofit2:retrofit:2.11.0\"); implementation(\"com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0\"); implementation(\"com.squareup.okhttp3:okhttp:4.12.0\"); implementation(\"io.coil-kt:coil-compose:2.7.0\"); implementation(\"io.coil-kt:coil-svg:2.7.0\"); implementation(\"androidx.datastore:datastore-preferences:1.1.2\")\n}\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 3.0.0"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 14,
+                                                "startColumn": 134,
+                                                "charOffset": 1378,
+                                                "endLine": 14,
+                                                "endColumn": 140,
+                                                "charLength": 6
+                                            },
+                                            "insertedContent": {
+                                                "text": "3.0.0\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "da2323b144164fe0"
+                    }
+                },
+                {
+                    "ruleId": "NewerVersionAvailable",
+                    "ruleIndex": 4,
+                    "message": {
+                        "text": "A newer version of com.squareup.retrofit2:retrofit than 2.11.0 is available: 3.0.0"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 14,
+                                    "startColumn": 20,
+                                    "endLine": 14,
+                                    "endColumn": 60,
+                                    "charOffset": 1264,
+                                    "charLength": 40,
+                                    "snippet": {
+                                        "text": "\"com.squareup.retrofit2:retrofit:2.11.0\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 12,
+                                    "endLine": 16,
+                                    "snippet": {
+                                        "text": "    implementation(platform(\"androidx.compose:compose-bom:2025.01.00\")); implementation(\"androidx.compose.ui:ui\"); implementation(\"androidx.compose.ui:ui-tooling-preview\"); implementation(\"androidx.compose.material3:material3\"); implementation(\"androidx.compose.material:material-icons-extended\"); implementation(\"androidx.navigation:navigation-compose:2.8.5\")\n    implementation(\"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7\"); implementation(\"androidx.lifecycle:lifecycle-runtime-compose:2.8.7\"); implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0\"); implementation(\"org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3\")\n    implementation(\"com.squareup.retrofit2:retrofit:2.11.0\"); implementation(\"com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0\"); implementation(\"com.squareup.okhttp3:okhttp:4.12.0\"); implementation(\"io.coil-kt:coil-compose:2.7.0\"); implementation(\"io.coil-kt:coil-svg:2.7.0\"); implementation(\"androidx.datastore:datastore-preferences:1.1.2\")\n}\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 3.0.0"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 14,
+                                                "startColumn": 53,
+                                                "charOffset": 1297,
+                                                "endLine": 14,
+                                                "endColumn": 59,
+                                                "charLength": 6
+                                            },
+                                            "insertedContent": {
+                                                "text": "3.0.0\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "da2323b144164fe0"
+                    }
+                },
+                {
+                    "ruleId": "StaticFieldLeak",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not place Android context classes in static fields (static reference to AppContext which has field app pointing to Context); this is a memory leak",
+                        "markdown": "Do not place Android context classes in static fields (static reference to `AppContext` which has field `app` pointing to `Context`); this is a memory leak"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/java/ru/familyrecipes/app/MainActivity.kt"
+                                },
+                                "region": {
+                                    "startLine": 83,
+                                    "startColumn": 1,
+                                    "endLine": 83,
+                                    "endColumn": 63,
+                                    "charOffset": 6826,
+                                    "charLength": 62,
+                                    "snippet": {
+                                        "text": "object AppContext { lateinit var app:android.content.Context }"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 81,
+                                    "endLine": 86,
+                                    "snippet": {
+                                        "text": "}\n\nobject AppContext { lateinit var app:android.content.Context }\nclass MainActivity:ComponentActivity(){ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);AppContext.app=applicationContext;setContent { val dark=androidx.compose.foundation.isSystemInDarkTheme();MaterialTheme(colorScheme=if(dark)darkColorScheme(primary=Color(0xFFE08A68),secondary=Color(0xFFB4C28A),background=Color(0xFF161210),surface=Color(0xFF211B18)) else lightColorScheme(primary=Color(0xFFC3522E),secondary=Color(0xFF5B7B5B),background=Color(0xFFFFF9F1),surface=Color.White)) { FamilyRecipesApp() } } } }\n\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "a068232a723991c9"
+                    }
+                },
+                {
+                    "ruleId": "StaticFieldLeak",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not place Android context classes in static fields; this is a memory leak"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/java/ru/familyrecipes/app/MainActivity.kt"
+                                },
+                                "region": {
+                                    "startLine": 83,
+                                    "startColumn": 21,
+                                    "endLine": 83,
+                                    "endColumn": 61,
+                                    "charOffset": 6846,
+                                    "charLength": 40,
+                                    "snippet": {
+                                        "text": "lateinit var app:android.content.Context"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 81,
+                                    "endLine": 86,
+                                    "snippet": {
+                                        "text": "}\n\nobject AppContext { lateinit var app:android.content.Context }\nclass MainActivity:ComponentActivity(){ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);AppContext.app=applicationContext;setContent { val dark=androidx.compose.foundation.isSystemInDarkTheme();MaterialTheme(colorScheme=if(dark)darkColorScheme(primary=Color(0xFFE08A68),secondary=Color(0xFFB4C28A),background=Color(0xFF161210),surface=Color(0xFF211B18)) else lightColorScheme(primary=Color(0xFFC3522E),secondary=Color(0xFF5B7B5B),background=Color(0xFFFFF9F1),surface=Color.White)) { FamilyRecipesApp() } } } }\n\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "a068232a723991c9"
+                    }
+                },
+                {
+                    "ruleId": "IconLauncherShape",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Launcher icons should not fill every pixel of their square region; see the design guide for details"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconLauncherShape",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Launcher icons should not fill every pixel of their square region; see the design guide for details"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconLauncherShape",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Launcher icons should not fill every pixel of their square region; see the design guide for details"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconLauncherShape",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Launcher icons should not fill every pixel of their square region; see the design guide for details"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconLauncherShape",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Launcher icons should not fill every pixel of their square region; see the design guide for details"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconLauncherShape",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Launcher icon used as round icon did not have a circular shape"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconLauncherShape",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Launcher icon used as round icon did not have a circular shape"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconLauncherShape",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Launcher icon used as round icon did not have a circular shape"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconLauncherShape",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Launcher icon used as round icon did not have a circular shape"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconLauncherShape",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Launcher icon used as round icon did not have a circular shape"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconDuplicates",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "relatedLocations": [
+                        {
+                            "id": 1,
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconDuplicates",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "relatedLocations": [
+                        {
+                            "id": 1,
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconDuplicates",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "relatedLocations": [
+                        {
+                            "id": 1,
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconDuplicates",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "relatedLocations": [
+                        {
+                            "id": 1,
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "IconDuplicates",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "relatedLocations": [
+                        {
+                            "id": 1,
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function SharedPreferences.edit instead?",
+                        "markdown": "Use the KTX extension function `SharedPreferences.edit` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/java/ru/familyrecipes/app/data/ApiClient.kt"
+                                },
+                                "region": {
+                                    "startLine": 115,
+                                    "startColumn": 9,
+                                    "endLine": 115,
+                                    "endColumn": 91,
+                                    "charOffset": 7635,
+                                    "charLength": 82,
+                                    "snippet": {
+                                        "text": "context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).edit()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 113,
+                                    "endLine": 118,
+                                    "snippet": {
+                                        "text": "        val cipher=Cipher.getInstance(TRANSFORMATION);cipher.init(Cipher.ENCRYPT_MODE,key())\n        val encrypted=cipher.iv+cipher.doFinal(json.encodeToString(session).toByteArray(Charsets.UTF_8))\n        context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).edit()\n            .putString(SESSION_KEY,Base64.encodeToString(encrypted,Base64.NO_WRAP)).apply()\n    }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the edit extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/src/main/java/ru/familyrecipes/app/data/ApiClient.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 115,
+                                                "startColumn": 85,
+                                                "charOffset": 7711,
+                                                "endLine": 115,
+                                                "endColumn": 90,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "edit\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 115,
+                                                "startColumn": 90,
+                                                "charOffset": 7716,
+                                                "endLine": 115,
+                                                "endColumn": 91,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": " {\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 116,
+                                                "startColumn": 13,
+                                                "charOffset": 7730,
+                                                "endLine": 116,
+                                                "endColumn": 14,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": "\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 116,
+                                                "startColumn": 84,
+                                                "charOffset": 7801,
+                                                "endLine": 116,
+                                                "endColumn": 92,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "}\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "831317641a746258"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function SharedPreferences.edit instead?",
+                        "markdown": "Use the KTX extension function `SharedPreferences.edit` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/java/ru/familyrecipes/app/data/ApiClient.kt"
+                                },
+                                "region": {
+                                    "startLine": 120,
+                                    "startColumn": 9,
+                                    "endLine": 120,
+                                    "endColumn": 91,
+                                    "charOffset": 7858,
+                                    "charLength": 82,
+                                    "snippet": {
+                                        "text": "context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).edit()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 118,
+                                    "endLine": 123,
+                                    "snippet": {
+                                        "text": "\n    fun clear(context:Context) {\n        context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).edit().remove(SESSION_KEY).apply()\n    }\n}\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the edit extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/src/main/java/ru/familyrecipes/app/data/ApiClient.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 120,
+                                                "startColumn": 85,
+                                                "charOffset": 7934,
+                                                "endLine": 120,
+                                                "endColumn": 90,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "edit\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 120,
+                                                "startColumn": 90,
+                                                "charOffset": 7939,
+                                                "endLine": 120,
+                                                "endColumn": 91,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": " {\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 120,
+                                                "startColumn": 91,
+                                                "charOffset": 7940,
+                                                "endLine": 120,
+                                                "endColumn": 92,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": "\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 120,
+                                                "startColumn": 111,
+                                                "charOffset": 7960,
+                                                "endLine": 120,
+                                                "endColumn": 119,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "}\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "bdd0cd83cfd8123f"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function SharedPreferences.edit instead?",
+                        "markdown": "Use the KTX extension function `SharedPreferences.edit` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/java/ru/familyrecipes/app/data/ApiClient.kt"
+                                },
+                                "region": {
+                                    "startLine": 161,
+                                    "startColumn": 13,
+                                    "endLine": 161,
+                                    "endColumn": 95,
+                                    "charOffset": 10383,
+                                    "charLength": 82,
+                                    "snippet": {
+                                        "text": "context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).edit()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 159,
+                                    "endLine": 164,
+                                    "snippet": {
+                                        "text": "        val saved = context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).getString(URL_KEY,null)\n        if (saved == null || saved.contains(\":5000\")) {\n            context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).edit().putString(URL_KEY, EMULATOR_URL).apply()\n            return EMULATOR_URL\n        }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the edit extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/src/main/java/ru/familyrecipes/app/data/ApiClient.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 161,
+                                                "startColumn": 89,
+                                                "charOffset": 10459,
+                                                "endLine": 161,
+                                                "endColumn": 94,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "edit\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 161,
+                                                "startColumn": 94,
+                                                "charOffset": 10464,
+                                                "endLine": 161,
+                                                "endColumn": 95,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": " {\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 161,
+                                                "startColumn": 95,
+                                                "charOffset": 10465,
+                                                "endLine": 161,
+                                                "endColumn": 96,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": "\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 161,
+                                                "startColumn": 128,
+                                                "charOffset": 10498,
+                                                "endLine": 161,
+                                                "endColumn": 136,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "}\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "c44b8b8f532e92ed"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function SharedPreferences.edit instead?",
+                        "markdown": "Use the KTX extension function `SharedPreferences.edit` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "android/app/src/main/java/ru/familyrecipes/app/data/ApiClient.kt"
+                                },
+                                "region": {
+                                    "startLine": 168,
+                                    "startColumn": 347,
+                                    "endLine": 168,
+                                    "endColumn": 429,
+                                    "charOffset": 11112,
+                                    "charLength": 82,
+                                    "snippet": {
+                                        "text": "context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).edit()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 166,
+                                    "endLine": 171,
+                                    "snippet": {
+                                        "text": "    fun hasSession(context:Context):Boolean=AndroidSessionStore.load(context,json)!=null\n    fun currentHouseholdId(context:Context):Int?=AndroidSessionStore.load(context,json)?.householdId\n    fun setBaseUrl(context:Context,value:String){val normalized=value.trim().let{if(it.endsWith(\"/\"))it else \"$it/\"};require(normalized.startsWith(\"https://\")||normalized==EMULATOR_URL){\"Используйте HTTPS. HTTP разрешён только для API на Android Emulator (10.0.2.2).\"};require(normalized.toHttpUrlOrNull()!=null){\"Введите корректный адрес API.\"};context.applicationContext.getSharedPreferences(PREFS,Context.MODE_PRIVATE).edit().putString(URL_KEY,normalized).apply();synchronized(this){cachedUrl=null;cachedRecipes=null;cachedPlanning=null;cachedAuth=null}}\n    suspend fun login(context:Context,email:String,password:String):AuthSessionDto { ensure(context);return cachedAuth!!.login(LoginWriteDto(email.trim(),password)).also{AndroidSessionStore.save(context,json,it)} }\n    suspend fun register(context:Context,email:String,password:String,name:String,household:String):AuthSessionDto { ensure(context);return cachedAuth!!.register(RegisterWriteDto(email.trim(),password,name.trim(),household.trim())).also{AndroidSessionStore.save(context,json,it)} }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the edit extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "android/app/src/main/java/ru/familyrecipes/app/data/ApiClient.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 168,
+                                                "startColumn": 423,
+                                                "charOffset": 11188,
+                                                "endLine": 168,
+                                                "endColumn": 428,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "edit\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 168,
+                                                "startColumn": 428,
+                                                "charOffset": 11193,
+                                                "endLine": 168,
+                                                "endColumn": 429,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": " {\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 168,
+                                                "startColumn": 429,
+                                                "charOffset": 11194,
+                                                "endLine": 168,
+                                                "endColumn": 430,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": "\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 168,
+                                                "startColumn": 459,
+                                                "charOffset": 11224,
+                                                "endLine": 168,
+                                                "endColumn": 467,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "}\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "33d0f08ebf509dc3"
+                    }
+                }
+            ]
+        }
+    ]
+}
