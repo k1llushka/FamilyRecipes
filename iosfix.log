@@ -1,0 +1,4 @@
+275:            async let ingredientCats: [IngredientCategory] = request("api/planning/ingredients/categories")
+285:            ingredientCategories = try await cat
+795:        if T.self == EmptyResponse.self { return EmptyResponse() as! T }
+796:        if data.isEmpty { return EmptyResponse() as! T }

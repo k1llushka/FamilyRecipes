@@ -1,0 +1,9 @@
+=== appsettings.json ===
+{
+  "Auth": {
+    "SigningKey": "development-only-change-this-signing-key-32-chars"
+  },
+  "ConnectionStrings": { "FamilyRecipes": "Server=localhost\\SQLEXPRESS;Database=FamilyRecipesDB;Trusted_Connection=True;TrustServerCertificate=True;" },
+  "Logging": { "LogLevel": { "Default": "Information", "Microsoft.AspNetCore": "Warning" } },
+  "AllowedHosts": "*"
+}

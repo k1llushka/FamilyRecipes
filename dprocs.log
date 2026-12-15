@@ -1,0 +1,8 @@
+
+ProcessId cl                                                                                                                              
+--------- --                                                                                                                              
+    26380 "C:\Program Files\dotnet\dotnet.exe" run --project FamilyRecipes.Api/FamilyRecipes.Api.csproj --no-build                        
+    39100 "dotnet" exec "C:\Users\kasae\Downloads\курсовая_НикитаП\FamilyRecipes.Api\bin\CustomOutput\Debug\net10.0\FamilyRecipes.Api.dll"
+
+
+

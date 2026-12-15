@@ -1,0 +1,4 @@
+members 99 used 71
+MISSING model.isAuthenticated <- FamilyRecipesApp.swift
+MISSING model.selectedHouseholdId <- SettingsViews.swift
+ISSUES 2

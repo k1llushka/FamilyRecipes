@@ -1,0 +1,7 @@
+=== AuthService hash ===
+16:    public static string HashPassword(string password){var salt=RandomNumberGenerator.GetBytes(16);var hash=Rfc2898DeriveBytes.Pbkdf2(password,salt,120_000,HashAlgorithmName.SHA256,32);return $"v1:
+17:    public static bool VerifyPassword(string password,string encoded){var p=encoded.Split(':');if(p.Length!=3)return false;var salt=Convert.FromBase64String(p[1]);var expected=Convert.FromBase64Str
+18-    public string IssueAccessToken(AppUser user,int householdId,string role){var key=new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Secret));var creds=new SigningCredentials(key,SecurityAlgorithms
+19-    public async Task<(string Token,DateTime ExpiresAt)> IssueRefreshAsync(AppUser user,CancellationToken ct){var raw=Convert.ToBase64String(RandomNumberGenerator.GetBytes(48));db.RefreshSessions.A
+20-    public static string HashToken(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
+21-    public async Task<(AppUser User,HouseholdMembership Membership)?> ConsumeRefreshAsync(string token,int? requestedHouseholdId,CancellationToken ct)

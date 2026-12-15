@@ -1,0 +1,20 @@
+52-        b.Entity<Category>().Property(x => x.Id).HasColumnName("CategoryID");
+53-        b.Entity<Ingredient>().Property(x => x.Id).HasColumnName("IngredientID");
+54-        b.Entity<RecipeStep>().Property(x => x.Id).HasColumnName("StepID");
+55-        b.Entity<RecipeStep>().Property(x => x.Order).HasColumnName("StepNumber");
+56-        b.Entity<RecipeStep>().Property(x => x.Instruction).HasColumnName("StepText");
+57-        b.Entity<ShoppingList>().Property(x => x.Id).HasColumnName("ListID");
+58-        b.Entity<ShoppingList>().Property(x => x.Name).HasColumnName("Title");
+--
+105:    private System.Linq.Expressions.LambdaExpression BuildTenantFilter(Type type)
+106-    {
+107-        var p = System.Linq.Expressions.Expression.Parameter(type, "e");
+108-        var nullable = type.GetProperty("HouseholdId")?.PropertyType == typeof(int?);
+109-        var household = System.Linq.Expressions.Expression.Call(typeof(EF), nameof(EF.Property), new[] { nullable ? typeof(int?) : typeof(int) }, p, System.Linq.Expressions.Expression.Constant("HouseholdId"));
+110-        var contextExpression = System.Linq.Expressions.Expression.Constant(this, typeof(FamilyRecipesContext));
+111-        var current = System.Linq.Expressions.Expression.Property(contextExpression, nameof(CurrentHouseholdId));
+112-        var request = System.Linq.Expressions.Expression.Property(contextExpression, nameof(HasTenantRequest));
+113-        var scopedValue = nullable ? (System.Linq.Expressions.Expression)current : System.Linq.Expressions.Expression.Call(current, typeof(int?).GetMethod(nameof(Nullable<int>.GetValueOrDefault), Type.EmptyTypes)!);
+114-        return System.Linq.Expressions.Expression.Lambda(System.Linq.Expressions.Expression.OrElse(System.Linq.Expressions.Expression.Not(request), System.Linq.Expressions.Expression.AndAlso(System.Linq.Expressions.Expression.Property(current, "HasValue"), System.Linq.Expressions.Expression.Equal(household, scopedValue))), p);
+115-    }
+116-}

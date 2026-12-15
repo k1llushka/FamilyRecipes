@@ -1,0 +1,3 @@
+IX_IngredientCatalog_HouseholdId|0|HouseholdId
+PK_IngredientCatalog|1|Id
+UQ_IngredientCatalog_Name|1|Name
